@@ -39,6 +39,7 @@ Relative paths below are relative to `mirror/` (prepend `mirror/` for repo-root 
 | Paid panel (Track C) | `paid-panel/PAID-PANEL-2USD-REPORT.md` | — | measured |
 | Cult-of-Eli digest | `cult-of-eli/DIGEST.md` | `cult-of-eli/DIGEST.json` | measured (counts/hashes only) |
 | Wiki page drafts | `wiki-pages/` | 6 drafts | measured |
+| Fleet hotline experiment template + EXP-01 result | `fleet-hotline/README.md` | `fleet-hotline/CHEAT-CARD.md`, `fleet-hotline/RUNBOOK.md`, `fleet-hotline/LESSONS-LEARNED-EXP01.md`, `fleet-hotline/RESULT-HOTLINE-EXP-01.md`, `digests/HOTLINE-EXP-01.md` | measured (n=8, ITERATE) |
 
 ## Externalisation cadence and publication rules
 - Publish sanitized digest rollups + manifest diffs on milestone/seal boundaries (or hourly when actively mutating); not per-change noise.

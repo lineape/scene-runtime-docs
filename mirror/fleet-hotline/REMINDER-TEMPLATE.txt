@@ -1,0 +1,1 @@
+[FLEET-REMINDER id={experiment_id}] T+{reminder_min}min reminder: if you have not yet replied, send your ONE-LINE [FLEET-ACK id={experiment_id} agent=<name> status=<ok|busy|blocked> vote=<A|B|C> checks=<pass|fail|skipped>] DIRECTLY to your originator/domain channel (NOT fleet-general). Window closes T+{deadline_min} min.

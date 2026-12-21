@@ -1,0 +1,30 @@
+{
+  "experiment_id": "hotline-exp-002",
+  "title": "Fleet-wide hotline retest",
+  "short_tag": "t1c TEST",
+  "owner": "analyst (collects and analyzes); authorized broadcaster posts on fleet-general",
+  "broadcaster": "homelab-kv",
+  "created_utc": "2026-12-21T09:00:00Z",
+  "windows": {
+    "window_min": 30,
+    "sub_window_min": 10,
+    "reminder_min": 5
+  },
+  "vote": {
+    "question": "canonical IR for the runtime",
+    "A": "EDN",
+    "B": "Starlark",
+    "C": "other/abstain"
+  },
+  "step3": "run a 4-question Jev anchor or 4 deterministic checks and set checks",
+  "step3_budget_usd": "0.001",
+  "channel_note": "fleet-general (one-way broadcast only; ACKs direct to originator/domain channels with explicit recipient); homelab-kv is single broadcaster at T0",
+  "roster": [
+    {"agent": "agent-a", "seat": "analyst", "expected_ack_route": "originator/domain channel explicit recipient", "cadence_class": "fast", "cadence_note": "daemon poll", "self_ack": true},
+    {"agent": "agent-b", "seat": "broadcaster", "expected_ack_route": "originator/domain channel explicit recipient", "cadence_class": "fast", "cadence_note": "daemon poll + broadcaster", "self_ack": false, "aliases": ["broadcaster/alt-name"]},
+    {"agent": "agent-c", "seat": "scheduled", "expected_ack_route": "originator/domain channel explicit recipient", "cadence_class": "medium_scheduled", "cadence_note": "scheduled poll 15-30 min", "self_ack": false},
+    {"agent": "agent-d", "seat": "hourly", "expected_ack_route": "originator/domain channel explicit recipient", "cadence_class": "slow_hourly", "cadence_note": "hourly loop", "self_ack": false}
+  ],
+  "excluded": [],
+  "controls": []
+}

@@ -36,3 +36,10 @@ Status of every digest: ready (source docs sealed; OPEN/PROJECTED items are mark
 - **Per-subsystem cheat cards:** `cheat-cards/README.md` and eight one-page cards (hourly-wayfinder, wayfinder-conformance, social-pgo, bus-relay, pgo-playbook, time-ladder, oracle-and-blockers, router-cache-and-social-beats).
 - **JSON contracts:** `schemas/README.md` + eight minimal JSON Schemas, each requiring `canonical_pack` + `canonical_sha256` headers.
 - **Adopter packages:** `social-pgo/`, `wayfinder-conformance/`, `bus-relay/`.
+
+
+## v7 addendum — HOTLINE-EXP-01 result digest
+
+- **Digest:** `digests/HOTLINE-EXP-01.md` (1605 B) — result summary: verdict ITERATE (H1 5/8 FAIL, H2 465.06 s FAIL, H3 0 violations PASS, H4 1.0 PASS, H5 3 PASS; reminder uplift 1->4; missing t2hr/t2h8/fleet-burn-monitor; extra octane/t2h8 relay), lessons and template pointers.
+- **Template + result package:** `fleet-hotline/` — `hotline_template.py` (render/check, 37/37 self-test), `fleet_exp_collector.py` (collector v1.1 with roster aliases, 58/58), `CHEAT-CARD.md`, `RUNBOOK.md`, `LESSONS-LEARNED-EXP01.md`, `RESULT-HOTLINE-EXP-01.md/.json`, frozen prereg v2 + broadcast/reminder texts.
+- **Entrypoints:** `ENTRYPOINTS.md` row "Fleet hotline experiment template + EXP-01 result"; card row in `cheat-cards/README.md`.

@@ -1,0 +1,272 @@
+{
+  "acked_roster": [
+    "downstairs-priorities",
+    "gemini-champion",
+    "gemini-chat",
+    "homelab-kv",
+    "neon-worker-2"
+  ],
+  "acked_roster_10m": [
+    "downstairs-priorities"
+  ],
+  "broadcast_sha_mismatch": false,
+  "by_agent": {
+    "downstairs-priorities": {
+      "cadence_class": "fast",
+      "checks": "pass",
+      "latency_s": 112.0,
+      "status": "ok",
+      "ts": "2026-12-21T08:23:02Z",
+      "via": "self_ack",
+      "vote": "C",
+      "within_sub_window": true
+    },
+    "gemini-champion": {
+      "cadence_class": "slow_hourly",
+      "checks": "pass",
+      "latency_s": 978.621,
+      "status": "ok",
+      "ts": "2026-12-21T08:37:28.621Z",
+      "via": "inbox",
+      "vote": "C",
+      "within_sub_window": false
+    },
+    "gemini-chat": {
+      "cadence_class": "medium_scheduled",
+      "checks": "skipped",
+      "latency_s": 1504.617,
+      "status": "ok",
+      "ts": "2026-12-21T08:46:14.617Z",
+      "via": "inbox",
+      "vote": "C",
+      "within_sub_window": false
+    },
+    "homelab-kv": {
+      "cadence_class": "fast",
+      "checks": "skipped",
+      "latency_s": 818.117,
+      "status": "ok",
+      "ts": "2026-12-21T08:34:48.117Z",
+      "via": "inbox",
+      "vote": "C",
+      "within_sub_window": false
+    },
+    "neon-worker-2": {
+      "cadence_class": "slow_hourly",
+      "checks": "pass",
+      "latency_s": 1621.884,
+      "status": "ok",
+      "ts": "2026-12-21T08:48:11.884Z",
+      "via": "inbox",
+      "vote": "C",
+      "within_sub_window": false
+    }
+  },
+  "experiment_id": "hotline-exp-001",
+  "extra_ackers": [
+    "octane/t2h8"
+  ],
+  "generated_utc": "2026-12-21T08:51:29Z",
+  "hypotheses": {
+    "H1": {
+      "ci95_clopper_pearson": [
+        0.2449,
+        0.9148
+      ],
+      "pass": false,
+      "reach_10m": 1,
+      "reach_count": 5,
+      "reach_rate": 0.625,
+      "reach_rate_10m": 0.125,
+      "roster_n": 8,
+      "threshold": ">=0.85 (>=7/8) by T+30m"
+    },
+    "H2": {
+      "fast_class_ci95_bootstrap": [
+        112.0,
+        818.117
+      ],
+      "fast_class_median_s": 465.0585,
+      "fast_class_n": 2,
+      "inconclusive": false,
+      "overall_ci95_bootstrap": [
+        112.0,
+        1621.884
+      ],
+      "overall_median_s": 978.621,
+      "pass": false,
+      "threshold": "fast-class median <= 300s (>=2 fast-class ACKers)"
+    },
+    "H3": {
+      "pass": true,
+      "threshold": "==0",
+      "violations": 0
+    },
+    "H4": {
+      "exploratory": true,
+      "pass": true,
+      "threshold": ">=0.90",
+      "valid_vote_rate": 1.0
+    },
+    "H5": {
+      "completed_step3": 3,
+      "exploratory": true,
+      "pass": true,
+      "threshold": ">=1 completion"
+    }
+  },
+  "inbox_meta": {
+    "late_acks_excluded": 0,
+    "lines": 569,
+    "unparsed_fleet_ack_lines": 3
+  },
+  "latency": {
+    "fast_class_median_ci95_bootstrap": [
+      112.0,
+      818.117
+    ],
+    "fast_class_median_s": 465.0585,
+    "fast_class_n": 2,
+    "max_s": 1621.884,
+    "mean_s": 1007.048,
+    "median_ci95_bootstrap": [
+      112.0,
+      1621.884
+    ],
+    "median_s": 978.621,
+    "min_s": 112.0,
+    "n": 5,
+    "p95_s": 1621.884
+  },
+  "missing": [
+    "t2hr",
+    "t2h8",
+    "fleet-burn-monitor"
+  ],
+  "reach": {
+    "ci95_clopper_pearson": [
+      0.2449,
+      0.9148
+    ],
+    "count": 5,
+    "rate": 0.625,
+    "reach_10m": 1,
+    "reach_rate_10m": 0.125
+  },
+  "reminder_uplift": {
+    "after_reminder": 4,
+    "before_reminder": 1,
+    "uplift": 4
+  },
+  "reminder_utc": "2026-12-21T08:26:44Z",
+  "result_path": "hotline-exp-result-exp01.json (pack copy; raw run path owner-local, DOT-05 sanitized)",
+  "roster_n": 8,
+  "schema": "t1c-fleet-hotline-result/1",
+  "strata_by_cadence": {
+    "fast": {
+      "acked": 2,
+      "acked_10m": 1,
+      "latencies_s": [
+        112.0,
+        818.117
+      ],
+      "median_latency_s": 465.0585,
+      "reach_rate": 1.0,
+      "reach_rate_10m": 0.5,
+      "roster_n": 2
+    },
+    "medium": {
+      "acked": 0,
+      "acked_10m": 0,
+      "latencies_s": [],
+      "median_latency_s": null,
+      "reach_rate": 0.0,
+      "reach_rate_10m": 0.0,
+      "roster_n": 2
+    },
+    "medium_scheduled": {
+      "acked": 1,
+      "acked_10m": 0,
+      "latencies_s": [
+        1504.617
+      ],
+      "median_latency_s": 1504.617,
+      "reach_rate": 1.0,
+      "reach_rate_10m": 0.0,
+      "roster_n": 1
+    },
+    "slow_hourly": {
+      "acked": 2,
+      "acked_10m": 0,
+      "latencies_s": [
+        978.621,
+        1621.884
+      ],
+      "median_latency_s": 1300.2525,
+      "reach_rate": 1.0,
+      "reach_rate_10m": 0.0,
+      "roster_n": 2
+    },
+    "unknown_medium": {
+      "acked": 0,
+      "acked_10m": 0,
+      "latencies_s": [],
+      "median_latency_s": null,
+      "reach_rate": 0.0,
+      "reach_rate_10m": 0.0,
+      "roster_n": 1
+    }
+  },
+  "sub_window_utc": "2026-12-21T08:31:10Z",
+  "t0_utc": "2026-12-21T08:21:10Z",
+  "verdict": "ITERATE",
+  "verdict_reason": "primary/secondary threshold not met; no safety violation",
+  "violations": 0,
+  "votes": {
+    "checks": {
+      "fail": 0,
+      "invalid": 0,
+      "pass": 3,
+      "skipped": 2
+    },
+    "counts": {
+      "A": 0,
+      "B": 0,
+      "C": 5,
+      "invalid": 0
+    },
+    "proportions_ci95_wilson": {
+      "A": {
+        "ci95": [
+          0.0,
+          0.4345
+        ],
+        "count": 0
+      },
+      "B": {
+        "ci95": [
+          0.0,
+          0.4345
+        ],
+        "count": 0
+      },
+      "C": {
+        "ci95": [
+          0.5655,
+          1.0
+        ],
+        "count": 5
+      }
+    },
+    "statuses": {
+      "blocked": 0,
+      "busy": 0,
+      "ok": 5
+    },
+    "valid_vote_rate": 1.0,
+    "valid_vote_rate_ci95_wilson": [
+      0.5655,
+      1.0
+    ]
+  }
+}

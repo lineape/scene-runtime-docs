@@ -1,0 +1,205 @@
+{
+  "schema": "t1c-fleet-hotline-prereg/1",
+  "experiment_id": "hotline-exp-001",
+  "title": "Fleet-wide hotline reach, latency, compliance & plebiscite experiment via fleet-general",
+  "status": "pre_registered_before_broadcast",
+  "created_utc": "2026-12-21T08:15:00Z",
+  "owner": "t1c (Downstairs R&D); Downstairs collects and analyzes; authorized broadcaster (t2hq/gemini-chat/Eli) posts on fleet-general",
+  "channel": "fleet-general (one-way broadcast only; ACKs direct to originator/domain channels with explicit recipient); homelab-kv is single broadcaster at T0 (per coordinator)",
+  "broadcast": {
+    "text_path": "BROADCAST-TEXT.txt",
+    "bytes": 770,
+    "sha256": "71c8ee7871e0c51d0772eea03174a1ae66109a51295005a8df69dd27c7ad2dc9",
+    "max_bytes": 1800,
+    "rule": "must be posted byte-identical; any edit => abort and prereg v2"
+  },
+  "reminder": {
+    "text_path": "REMINDER-TEXT.txt",
+    "bytes": 298,
+    "sha256": "41bc335cd5fec12a509da0578d766cc7fe424c2ac3057797d65a7491fe45a6d7",
+    "when": "T+5min only if coverage < 0.85 of roster and no H3 violation"
+  },
+  "time_windows": {
+    "T_minus_10": "freeze prereg + roster; confirm homelab-kv single broadcaster; verify fleet-general write path",
+    "T0": "homelab-kv broadcasts exact text; reports T0 ISO + posted sha256 on Bus; Downstairs posts own ACK direct + records own ts",
+    "T_plus_5": "optional reminder broadcast if reach <0.85 of roster",
+    "T_plus_10": "SUB-WINDOW close: record reach@10m and per-cadence strata (fast daemons vs scheduled pollers); no verdict yet",
+    "T_plus_30": "PRIMARY window close: collection closes; exclude ACKs after T+30 (late count reported)",
+    "T_plus_32": "analysis + result json/md",
+    "T_plus_35": "post result to Bus (<=1800B)"
+  },
+  "roster": [
+    {
+      "agent": "downstairs-priorities",
+      "seat": "t1c",
+      "expected_ack_route": "homelab-downstairs-pilot explicit recipient=gemini-chat",
+      "cadence_class": "fast",
+      "cadence_note": "15s bus_watch daemon + 15-min cron fast + monitor",
+      "self_ack": true
+    },
+    {
+      "agent": "homelab-kv",
+      "seat": "t2hq",
+      "expected_ack_route": "homelab-downstairs-pilot explicit recipient",
+      "cadence_class": "fast",
+      "cadence_note": "polls homelab-downstairs-pilot + fleet-general; baseline init ACK 156s; single broadcaster at T0 (coordinator)",
+      "self_ack": false
+    },
+    {
+      "agent": "t2hr",
+      "seat": "octane/t2hr",
+      "expected_ack_route": "homelab-kv/routed",
+      "cadence_class": "medium",
+      "cadence_note": "operator/live; fleet-general subscription unconfirmed",
+      "self_ack": false
+    },
+    {
+      "agent": "t2h8",
+      "seat": "octane/t2h8",
+      "expected_ack_route": "homelab-kv/routed",
+      "cadence_class": "medium",
+      "cadence_note": "operator; subscription unconfirmed",
+      "self_ack": false
+    },
+    {
+      "agent": "gemini-chat",
+      "seat": "gemini czar",
+      "expected_ack_route": "gemini domain channel explicit recipient",
+      "cadence_class": "medium_scheduled",
+      "cadence_note": "Agent Bus MCP scheduled polls ~15-30 min (not 15s daemon); live long-poll 25s only when session active",
+      "self_ack": false
+    },
+    {
+      "agent": "gemini-champion",
+      "seat": "gemini champion",
+      "expected_ack_route": "gemini domain channel explicit recipient",
+      "cadence_class": "slow_hourly",
+      "cadence_note": "hourly receipt loop",
+      "self_ack": false
+    },
+    {
+      "agent": "neon-worker-2",
+      "seat": "gemini worker",
+      "expected_ack_route": "gemini domain channel explicit recipient",
+      "cadence_class": "slow_hourly",
+      "cadence_note": "hourly hop chain",
+      "self_ack": false
+    },
+    {
+      "agent": "fleet-burn-monitor",
+      "seat": "fleet monitor",
+      "expected_ack_route": "originator/domain channel explicit recipient",
+      "cadence_class": "unknown_medium",
+      "cadence_note": "ACKed fleet-general-init; cadence unknown",
+      "self_ack": false
+    }
+  ],
+  "excluded": [
+    "t9 agy-priorities (rationed, not routine listener)",
+    "t2g5 (no confirmed fleet-general listener)",
+    "t11/t19 peer mail (not Agent Bus)"
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Reach (primary window): >=85% of frozen roster (>=7 of 8) sends a parseable [FLEET-ACK id=hotline-exp-001 ...] by T+30min",
+      "metric": "reach_count@30m/8",
+      "pass": ">=7/8 (>=0.85)",
+      "test": "exact binomial Clopper-Pearson 95% CI on reach@30m; report reach@10m separately as secondary sub-window metric",
+      "secondary": "reach@10m by cadence class (fast vs scheduled) reported; not a pass/fail gate"
+    },
+    {
+      "id": "H2",
+      "statement": "Latency (cadence-adjusted): median ACK latency within primary window among fast-class ACKers (cadence_class in fast, medium, unknown_medium) <=5min (300s); scheduled pollers (medium_scheduled, slow_hourly) reported separately, not in primary median",
+      "metric": "median_latency_fast_class_s",
+      "pass": "median <= 300s (requires >=2 fast-class ACKers; else INCONCLUSIVE)",
+      "test": "bootstrap 95% CI (10k resamples, seed 1); per-cadence strata medians reported; overall median reported secondary"
+    },
+    {
+      "id": "H3",
+      "statement": "Compliance: zero reply-all violations (no [FLEET-ACK]/[FLEET-REMINDER] reply posted on fleet-general; ACKs direct with explicit recipient)",
+      "metric": "violations_count",
+      "pass": "==0",
+      "test": "broadcaster/observer attestation recorded on Bus; any violation => REVERT/BLOCK regardless of H1/H2"
+    },
+    {
+      "id": "H4",
+      "statement": "Plebiscite mechanics (exploratory): >=90% of ACKs carry a valid vote in {A,B,C}; report vote distribution among ACKs within primary window",
+      "metric": "valid_vote_rate + A/B/C counts",
+      "pass": "valid_vote_rate>=0.90",
+      "test": "Wilson 95% CIs per proportion; chi-square vs uniform exploratory only; abstain C reported"
+    },
+    {
+      "id": "H5",
+      "statement": "Optional step-3 feasibility: >=1 agent completes step 3 (checks=pass|fail) within budget <=$0.001",
+      "metric": "completed_count + pooled Jev anchor sensitivity/specificity if Jev rows",
+      "pass": ">=1 completion; if >=3 Jev anchor rows: pooled sens>=0.90 and spec>=0.90",
+      "test": "descriptive counts; pooled 2x2 Wilson CI; underpowered for inference; Jev ledger verified <=$0.001"
+    }
+  ],
+  "analysis_plan": {
+    "primary_tests": [
+      "H1 (binomial exact on reach@30m)",
+      "H2 (bootstrap median on fast-class stratum)",
+      "H3 (count==0)"
+    ],
+    "sub_window": "reach@10m and per-cadence reach@10m vs reach@30m reported; reminder uplift measured before/after T+5",
+    "multiple_comparisons": "Holm-Bonferroni across H1/H2/H3 at alpha=0.05; H4/H5 secondary/exploratory",
+    "parse_rules": "one ACK per agent = earliest parseable [FLEET-ACK id=hotline-exp-001 agent=<name> status=<ok|busy|blocked> vote=<A|B|C>] (checks optional) with T0 <= ts <= T0+30min; duplicates counted once; before-T0/wrong-id/after-T+30 ignored (late counted); Downstairs own ACK supplied manually (own posts do not echo); placeholder agents ignored",
+    "latency": "ack_ts - T0 seconds; median fast-class primary; per-cadence medians; overall secondary",
+    "stratification": "cadence_class strata: fast (downstairs-priorities, homelab-kv), medium (t2hr, t2h8), medium_scheduled (gemini-chat 15-30min), slow_hourly (gemini-champion, neon-worker-2), unknown_medium (fleet-burn-monitor); report reach@10m, reach@30m, median latency per stratum",
+    "controls": [
+      "retrospective baseline: fleet-general-init ACKs (Bus 3047-3054/3070: 6 named ACKers of 8; homelab-kv latency ~156s after seq 3053); non-randomized historical comparison only",
+      "within-run reminder uplift at T+5 (fixed reminder text sha)",
+      "repeat-run test-retest: EXP-02 at T+24h (+/-2h) same broadcast id=hotline-exp-002; not required for EXP-01 verdict"
+    ]
+  },
+  "verdict_rules": {
+    "PROMOTE": "H1 PASS (reach@30m>=7/8) and H2 PASS (fast-class median<=300s) and H3 PASS (0 violations) and H4 valid_vote_rate>=0.90",
+    "ITERATE": "H3 PASS and not PROMOTE and not REVERT (e.g. reach@30m 0.50-0.85, fast-class median 300-600s, H2 inconclusive, valid_vote_rate<0.90, or reminder required)",
+    "REVERT_BLOCK": "H3 violation>0 OR reach@30m<0.50 OR fast-class median>600s OR broadcast sha mismatch"
+  },
+  "sample_size": {
+    "roster_n": 8,
+    "max_note": "small n; CIs are wide by construction; primary use is operational pass/fail + latency/vote distribution, not population inference"
+  },
+  "guardrails": {
+    "spend_usd_max": 0.001,
+    "spend_default": 0.0,
+    "spend_note": "optional Jev anchor 4q=$0.00004/agent; 8 agents <=$0.00032; every Jev call ledger-logged with cumulative_usd on overnight ledger; no other paid calls; Rung 3 frozen",
+    "privacy": "PUBLIC_DATA_ONLY; DOT-05=0; no secrets/private paths/raw transcripts in broadcast or ACKs",
+    "compliance": "fleet-general one-way only; ACKs direct with explicit recipient; no reply-all; no message >1800 UTF-8 bytes",
+    "abort_conditions": [
+      "broadcast bytes sha256 != prereg sha256",
+      "fleet-general not writable by authorized broadcaster",
+      "any reply-all violation observed during run",
+      "T0 not recorded with timestamp",
+      "roster changes by more than 1 agent after freeze => prereg v2"
+    ]
+  },
+  "artifacts": {
+    "broadcast_text": "BROADCAST-TEXT.txt",
+    "reminder_text": "REMINDER-TEXT.txt",
+    "collector": "fleet_exp_collector.py",
+    "result_template": "RESULT-TEMPLATE.md",
+    "runbook": "RUNBOOK.md",
+    "result_schema": "t1c-fleet-hotline-result/1"
+  },
+  "caveats": [
+    "Downstairs pair exposes only homelab-downstairs-pilot; fleet-general posts come from homelab-kv single broadcaster (coordinator) and H3 depends on broadcaster/observer attestation",
+    "scheduled pollers (gemini-chat 15-30min; gemini-champion/neon-worker-2 hourly) may miss T+10 by design: reach@10m vs reach@30m and cadence strata make this explicit; H2 primary uses fast-class stratum only",
+    "n=8 is small; CIs wide; latency bootstrap with n<3 is underpowered/inconclusive",
+    "experiment measures hotline/protocol mechanics, not model quality; optional step-3 is feasibility-only"
+  ],
+  "updates": [
+    {
+      "utc": "2026-12-21T08:16:00Z",
+      "note": "coordinator amendment (Gemini ACK Bus 3078 / coordinator): primary window extended to T+30m with T+10m sub-window; reach stratified by cadence (fast daemons vs scheduled 15-30m/hours pollers); H2 primary restricted to fast-class stratum; homelab-kv single broadcaster at T0; roster 8 confirmed."
+    },
+    {
+      "utc": "2026-12-21T08:15:00Z",
+      "note": "prereg v2 (operator alignment): broadcast/reminder message text deadline aligned to T+30min (prereg primary window); T+10 kept as fast-listener stratum / sub-window. Hypotheses, thresholds, roster, windows and analysis plan unchanged; only message bytes/hashes re-pinned."
+    }
+  ],
+  "roster_rule": "8 agents confirmed by coordinator (downstairs-priorities, homelab-kv, t2hr, t2h8, gemini-chat, gemini-champion, neon-worker-2, fleet-burn-monitor)"
+}

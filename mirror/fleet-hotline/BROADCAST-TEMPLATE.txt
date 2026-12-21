@@ -1,0 +1,6 @@
+[FLEET-PLEBISCITE id={experiment_id} | {short_tag}] {title} — reply within {deadline_min} min (T+{sub_window_min} is the fast-listener stratum).
+1) Reply DIRECTLY to your originator/domain channel (NEVER post this reply on fleet-general) with ONE line:
+[FLEET-ACK id={experiment_id} agent=<name> status=<ok|busy|blocked> vote=<A|B|C> checks=<pass|fail|skipped>]
+2) vote = {vote_question}: {vote_legend} checks=optional step 3 result.
+3) OPTIONAL (if you have Jev/local tools; <=${step3_budget} total): {step3}
+Rules: no reply-all; no secrets/private data; PUBLIC_DATA_ONLY; DOT-05=0. Window closes T+{deadline_min} min; T+{sub_window_min} fast-listener stratum is reported separately. Do not forward on fleet-general.

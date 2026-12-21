@@ -14,6 +14,7 @@ paths from `mirror/ENTRYPOINTS.md`.
 | `time-ladder.md` | Time ladder: micro 5 s / 10 s / 20 s / 15-min fast / hourly deep | measured / projected |
 | `oracle-and-blockers.md` | Oracle self-F5 next-step tool + five-blockers beat + social_beats_v2 | measured |
 | `router-cache-and-social-beats.md` | Router prefix telemetry (shadow) + social/duty-health beats | measured (shadow) |
+| `../fleet-hotline/CHEAT-CARD.md` | Fleet hotline experiment: template (render/check, collector aliases), EXP-01 result and lessons | measured (n=8, ITERATE) |
 
 Status legend: measured = backed by a recorded run/receipt on 2026-12-21, usually n=1 or one session and
 with caveats; projected = design/target not validated at scale; open = unresolved or pending step.
