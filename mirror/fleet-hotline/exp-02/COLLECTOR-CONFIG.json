@@ -1,0 +1,36 @@
+{
+ "alias_audit": "after collector run: compare result.extra_ackers vs prereg.alias_policy.declared_aliases; unresolved extras => H6 FAIL; check via/relay flags",
+ "broadcast_file": "BROADCAST-TEXT.txt",
+ "broadcast_sha256": "07d011a04140c908a3ed13d03814a53cb198e3ac5ed012bd4c266e019dc16839",
+ "collector_script": "<upstairs-bundles>/t1c-fleet-hotline-template-v3/fleet_exp_collector.py",
+ "command_template": "python3 -B -O -W error fleet_exp_collector.py --prereg PRE-REGISTRATION-FLEET-HOTLINE-EXP-02.json --t0 <T0_ISO> --reminder-ts <T5_ISO> --window-min 30 --sub-window-min 10 --violations <N> --broadcast-file BROADCAST-TEXT.txt --own-ack agent=downstairs-priorities,status=ok,vote=C,checks=skipped,ts=<OWN_ACK_TS> --outdir run-out --strict-exit",
+ "experiment_id": "hotline-exp-002",
+ "inbox_env": "T1C_FLEET_EXP_INBOX",
+ "notes": "collector's fast-class tuple is (fast,medium,unknown_medium); homelab-kv declared broadcaster_self is therefore excluded from H2 primary; second reminder at T+15 is broadcast-only (collector --reminder-ts takes first reminder ts for uplift)",
+ "outdir": "run-out",
+ "own_ack": [],
+ "prereg_path": "PRE-REGISTRATION-FLEET-HOTLINE-EXP-02.json",
+ "primary_reminder_ts_for_uplift": "T+5",
+ "reminder_files": [
+  {
+   "at_min": 5,
+   "path": "REMINDER-TEXT-T5.txt",
+   "sha256": "0e8ad236147f8c157c5d78c61982c610236fd4c565a88ae49792c28b6f00b1c4"
+  },
+  {
+   "at_min": 15,
+   "path": "REMINDER-TEXT-T15.txt",
+   "sha256": "8bd13deecdff9ee8b221b790c6ccb8e04f9d72518167e65dc861203bd3f71b14"
+  }
+ ],
+ "reminder_ts": {
+  "T+15": null,
+  "T+5": null
+ },
+ "schema": "t1c-fleet-hotline-collector-config/1",
+ "strict_exit": true,
+ "sub_window_min": 10,
+ "t0_utc": null,
+ "violations": 0,
+ "window_min": 30
+}

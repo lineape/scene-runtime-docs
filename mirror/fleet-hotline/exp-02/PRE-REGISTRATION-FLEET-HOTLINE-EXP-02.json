@@ -1,0 +1,246 @@
+{
+ "alias_policy": {
+  "declared_aliases": {
+   "octane/t2h8": "t2h8",
+   "octane/t2hr": "t2hr",
+   "t2h8/octane": "t2h8"
+  },
+  "rule": "rosters aliases declared up front; ACK agent field normalized by alias map before matching; unknown/unmatched names reported as unresolved extras (never silently counted)"
+ },
+ "analysis_plan": {
+  "controls": [
+   "retrospective baseline: fleet-general-init ACKs (Bus 3047-3054/3070: 6 named ACKers of 8; homelab-kv latency ~156s); non-randomized historical comparison only",
+   "within-run reminder uplift at T+5 (fixed reminder text sha) and second reminder at T+15",
+   "repeat-run test-retest: EXP-01 -> EXP-02 same roster"
+  ],
+  "latency": "ack_ts - T0 seconds; median fast-class primary (broadcaster_self, medium_scheduled, slow_hourly excluded); per-cadence medians; overall secondary; relayed ACKs flagged and reported separately as upper bound",
+  "multiple_comparisons": "Holm-Bonferroni across H1/H2/H3 at alpha=0.05; H4/H5/H6 secondary/exploratory + integrity gate",
+  "parse_rules": "one ACK per agent = earliest parseable [FLEET-ACK id=hotline-exp-002 agent=<name> status=<ok|busy|blocked> vote=<A|B|C>] (checks optional) with T0 <= ts <= T0+30min; duplicates counted once; before-T0/wrong-id/after-T+30 ignored (late counted); Downstairs own ACK supplied via --own-ack; placeholder agents ignored; agent names normalized via declared alias map before matching",
+  "primary_tests": [
+   "H1 (binomial exact on reach@30m)",
+   "H2 (bootstrap median on fast-class stratum, broadcaster_self excluded)",
+   "H3 (count==0)",
+   "H6 (alias/relay audit)"
+  ],
+  "stratification": "cadence_class strata: fast (downstairs-priorities), medium (t2hr, t2h8), medium_scheduled (gemini-chat), slow_hourly (gemini-champion, neon-worker-2, fleet-burn-monitor), broadcaster_self (homelab-kv); report reach@10m, reach@30m, median latency per stratum",
+  "sub_window": "reach@10m and per-cadence reach@10m vs reach@30m reported; reminder uplift measured before/after T+5 reminder (first reminder timestamp as --reminder-ts)"
+ },
+ "based_on": "HOTLINE-EXP-001 ITERATE (reach@30m 5/8=0.625, fast-class median 464.64s n=2, H3/H4/H5 PASS; Bus 3149)",
+ "broadcast": {
+  "bytes": 882,
+  "max_bytes": 1800,
+  "rule": "must be posted byte-identical; any edit => abort and re-seal v3; fail closed if hash mismatch",
+  "sha256": "07d011a04140c908a3ed13d03814a53cb198e3ac5ed012bd4c266e019dc16839",
+  "text_path": "BROADCAST-TEXT.txt"
+ },
+ "channel": "fleet-general (one-way broadcast only; ACKs direct to originator/domain channels with explicit recipient); homelab-kv is single broadcaster at T0",
+ "collector_config": "COLLECTOR-CONFIG.json",
+ "created_utc": "2026-12-21T09:42:53Z",
+ "excluded": [
+  "t9 agy-priorities (rationed, not routine listener)",
+  "t2g5 (no confirmed fleet-general listener)",
+  "t11/t19 peer mail (not Agent Bus)"
+ ],
+ "experiment_id": "hotline-exp-002",
+ "guardrails": {
+  "abort_conditions": [
+   "broadcast bytes sha256 != prereg broadcast.sha256",
+   "reminder bytes sha256 != prereg reminders[].sha256",
+   "fleet-general not writable by authorized broadcaster",
+   "any reply-all violation observed during run",
+   "T0 not recorded with timestamp",
+   "roster changes by more than 1 agent after freeze"
+  ],
+  "compliance": "fleet-general one-way only; ACKs direct with explicit recipient; no reply-all; no message >1800 UTF-8 bytes",
+  "privacy": "PUBLIC_DATA_ONLY; DOT-05=0; no secrets/private paths/raw transcripts in broadcast, reminders or ACKs",
+  "spend_default": 0.0,
+  "spend_note": "optional Jev anchor 4q=$0.00004/agent; 8 agents <=$0.00032; every Jev call ledger-logged with cumulative_usd on overnight ledger; no other paid calls; Rung 3 frozen",
+  "spend_usd_max": 0.001
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "metric": "reach_count@30m/8",
+   "pass": ">=7/8 (>=0.85)",
+   "statement": "Reach (primary window): >=85% of frozen roster (>=7 of 8) sends a parseable [FLEET-ACK id=hotline-exp-002 ...] by T+30min",
+   "test": "exact binomial Clopper-Pearson 95% CI on reach@30m; report reach@10m separately as secondary sub-window metric"
+  },
+  {
+   "id": "H2",
+   "metric": "median_latency_fast_class_s",
+   "pass": "median <= 300s (requires >=2 fast-class ACKers; else INCONCLUSIVE)",
+   "statement": "Latency (cadence-adjusted): median ACK latency within primary window among fast-class ACKers (cadence_class in fast, medium, unknown_medium; broadcaster_self excluded) <=5min (300s); scheduled pollers (medium_scheduled, slow_hourly) reported separately, not in primary median",
+   "test": "bootstrap 95% CI (10k resamples, seed 1); strata medians reported; overall median secondary"
+  },
+  {
+   "id": "H3",
+   "metric": "violations_count",
+   "pass": "==0",
+   "statement": "Compliance: zero reply-all violations (no [FLEET-ACK]/[FLEET-REMINDER] reply posted on fleet-general; ACKs direct with explicit recipient)",
+   "test": "broadcaster/observer attestation recorded on Bus; any violation => REVERT_BLOCK regardless of H1/H2"
+  },
+  {
+   "id": "H4",
+   "metric": "valid_vote_rate + A/B/C counts",
+   "pass": "valid_vote_rate>=0.90",
+   "statement": "Plebiscite mechanics (exploratory): >=90% of ACKs carry a valid vote in {A,B,C}; report vote distribution among ACKs within primary window",
+   "test": "Wilson 95% CIs per proportion; chi-square vs uniform exploratory only; abstain C reported"
+  },
+  {
+   "id": "H5",
+   "metric": "completed_count + pooled Jev anchor sensitivity/specificity if Jev rows",
+   "pass": ">=1 completion; if >=3 Jev anchor rows: pooled sens>=0.90 and spec>=0.90",
+   "statement": "Optional step-3 feasibility: >=1 agent completes step 3 (checks=pass|fail) within budget <=$0.001",
+   "test": "descriptive counts; pooled 2x2 Wilson CI; underpowered for inference; Jev ledger verified <=$0.001"
+  },
+  {
+   "id": "H6",
+   "metric": "normalized_acks==roster_matched, unresolved_extras==0, relay_flagged_all",
+   "pass": "all counted ACKs map to roster names (unresolved_extras==0) and relay flags recorded; else FAIL -> ITERATE",
+   "statement": "Alias/relay integrity: every counted ACK normalizes to a roster canonical name via declared aliases; no unresolved extra ackers; any relayed ACK is flagged relay_ts=true and its relay receipt ts is treated as an upper bound and excluded from the H2 primary latency median",
+   "test": "deterministic alias-map audit on raw inbox records; per-ACK via/relay flag; manual spot-check 2 ACKs"
+  }
+ ],
+ "owner": "t2hq (sole T0 broadcaster, homelab-kv); t1c/Downstairs (collector, analysis, judge); Eli (GO)",
+ "reminder": {
+  "bytes": 305,
+  "rule": "must be posted byte-identical; fail closed on sha mismatch",
+  "sha256": "0e8ad236147f8c157c5d78c61982c610236fd4c565a88ae49792c28b6f00b1c4",
+  "text_path": "REMINDER-TEXT-T5.txt",
+  "when": "T+5min only if reach < 0.85 of roster and no H3 violation"
+ },
+ "reminders": [
+  {
+   "at_min": 5,
+   "bytes": 305,
+   "sha256": "0e8ad236147f8c157c5d78c61982c610236fd4c565a88ae49792c28b6f00b1c4",
+   "text_path": "REMINDER-TEXT-T5.txt",
+   "when": "T+5min only if reach < 0.85 of roster and no H3 violation"
+  },
+  {
+   "at_min": 15,
+   "bytes": 306,
+   "sha256": "8bd13deecdff9ee8b221b790c6ccb8e04f9d72518167e65dc861203bd3f71b14",
+   "text_path": "REMINDER-TEXT-T15.txt",
+   "when": "T+15min only if reach < 0.85 of roster and no H3 violation; this second reminder addresses slow/scheduled pollers (EXP-01 lesson)"
+  }
+ ],
+ "roster": [
+  {
+   "agent": "downstairs-priorities",
+   "aliases": [
+    "@downstairs-priorities"
+   ],
+   "cadence_class": "fast",
+   "cadence_note": "15s bus_watch daemon + 15-min cron fast + monitor",
+   "expected_ack_route": "homelab-downstairs-pilot explicit recipient=gemini-chat",
+   "seat": "t1c",
+   "self_ack": true
+  },
+  {
+   "agent": "homelab-kv",
+   "aliases": [
+    "@homelab-kv"
+   ],
+   "cadence_class": "broadcaster_self",
+   "cadence_note": "sole T0 broadcaster; ACK counted in own stratum, excluded from fast-class median (EXP-01 lesson: 817.7s broadcaster ACK distorted H2)",
+   "expected_ack_route": "homelab-downstairs-pilot explicit recipient",
+   "seat": "t2hq",
+   "self_ack": false
+  },
+  {
+   "agent": "t2hr",
+   "aliases": [
+    "octane/t2hr",
+    "@t2hr"
+   ],
+   "cadence_class": "medium",
+   "cadence_note": "operator/live; fleet-general subscription unconfirmed",
+   "expected_ack_route": "homelab-kv/routed",
+   "seat": "octane/t2hr",
+   "self_ack": false
+  },
+  {
+   "agent": "t2h8",
+   "aliases": [
+    "octane/t2h8",
+    "t2h8/octane",
+    "@t2h8"
+   ],
+   "cadence_class": "medium",
+   "cadence_note": "operator; subscription unconfirmed; relay/wrapper prefixes normalized via declared aliases",
+   "expected_ack_route": "homelab-kv/routed",
+   "seat": "octane/t2h8",
+   "self_ack": false
+  },
+  {
+   "agent": "gemini-chat",
+   "aliases": [
+    "@gemini-chat",
+    "gemini_chat"
+   ],
+   "cadence_class": "medium_scheduled",
+   "cadence_note": "Agent Bus MCP scheduled polls ~15-30 min (not 15s daemon); live long-poll 25s only when session active",
+   "expected_ack_route": "gemini domain channel explicit recipient",
+   "seat": "gemini czar",
+   "self_ack": false
+  },
+  {
+   "agent": "gemini-champion",
+   "aliases": [
+    "@gemini-champion",
+    "gemini_champion"
+   ],
+   "cadence_class": "slow_hourly",
+   "cadence_note": "hourly receipt loop",
+   "expected_ack_route": "gemini domain channel explicit recipient",
+   "seat": "gemini champion",
+   "self_ack": false
+  },
+  {
+   "agent": "neon-worker-2",
+   "aliases": [
+    "@neon-worker-2",
+    "neon_worker_2"
+   ],
+   "cadence_class": "slow_hourly",
+   "cadence_note": "hourly hop chain",
+   "expected_ack_route": "gemini domain channel explicit recipient",
+   "seat": "gemini worker",
+   "self_ack": false
+  },
+  {
+   "agent": "fleet-burn-monitor",
+   "aliases": [
+    "@fleet-burn-monitor"
+   ],
+   "cadence_class": "slow_hourly",
+   "cadence_note": "hourly poll; assigned slow_hourly stratum per its own recommendation (Bus 3159/3191) after EXP-01 late_ack poll_cadence_gap",
+   "expected_ack_route": "originator/domain channel explicit recipient",
+   "seat": "fleet monitor",
+   "self_ack": false
+  }
+ ],
+ "sample_size": {
+  "max_note": "small n; CIs wide by construction; primary use is operational pass/fail + latency/vote distribution, not population inference",
+  "roster_n": 8
+ },
+ "schema": "t1c-fleet-hotline-prereg/2",
+ "status": "pre_registered_before_broadcast",
+ "time_windows": {
+  "T0": "homelab-kv posts exact broadcast text; reports T0 ISO + posted sha256 on Bus; Downstairs posts own ACK direct + records own ts",
+  "T_minus_10": "freeze prereg + texts + roster; confirm homelab-kv sole broadcaster; verify fleet-general write path",
+  "T_plus_10": "SUB-WINDOW close: reach@10m and per-cadence strata (fast listeners vs scheduled/slow pollers); no verdict yet",
+  "T_plus_15": "second reminder (exact REMINDER-TEXT-T15.txt) only if reach < 0.85 and no violation",
+  "T_plus_30": "PRIMARY window close: collection closes; ACKs after T+30 excluded and counted (late_acks_excluded)",
+  "T_plus_32": "analysis + result json/md",
+  "T_plus_35": "post result to Bus (<=1800B)",
+  "T_plus_5": "first reminder (exact REMINDER-TEXT-T5.txt) only if reach < 0.85 and no violation"
+ },
+ "title": "Fleet-wide hotline retest (EXP-02): reach, cadence-adjusted latency, compliance, plebiscite; alias/relay integrity",
+ "verdict_rules": {
+  "ITERATE": "H3 PASS and H6 PASS and not PROMOTE and not REVERT_BLOCK (e.g. reach@30m 0.50-0.85, fast-class median 300-600s, H2 inconclusive, valid_vote_rate<0.90, or reminder required)",
+  "PROMOTE": "H1 PASS and H2 PASS and H3 PASS and H4 PASS and H6 PASS",
+  "REVERT_BLOCK": "H3 violation>0 OR reach@30m<0.50 OR fast-class median>600s OR broadcast/reminder sha mismatch"
+ }
+}

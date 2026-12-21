@@ -43,3 +43,17 @@ Status of every digest: ready (source docs sealed; OPEN/PROJECTED items are mark
 - **Digest:** `digests/HOTLINE-EXP-01.md` (1605 B) — result summary: verdict ITERATE (H1 5/8 FAIL, H2 465.06 s FAIL, H3 0 violations PASS, H4 1.0 PASS, H5 3 PASS; reminder uplift 1->4; missing t2hr/t2h8/fleet-burn-monitor; extra octane/t2h8 relay), lessons and template pointers.
 - **Template + result package:** `fleet-hotline/` — `hotline_template.py` (render/check, 37/37 self-test), `fleet_exp_collector.py` (collector v1.1 with roster aliases, 58/58), `CHEAT-CARD.md`, `RUNBOOK.md`, `LESSONS-LEARNED-EXP01.md`, `RESULT-HOTLINE-EXP-01.md/.json`, frozen prereg v2 + broadcast/reminder texts.
 - **Entrypoints:** `ENTRYPOINTS.md` row "Fleet hotline experiment template + EXP-01 result"; card row in `cheat-cards/README.md`.
+
+
+## v7 refresh — Nudge Cycler, Cached Session Commons, Twitter on Agent Bus, nested PGO, allocator, SIMD flatten
+
+- **Pinned reading map:** `ENTRYPOINTS.md` (v7; every subsystem entrypoint, pin the commit SHA).
+- **Milestone rollup:** `digests/MILESTONE-ROLLUP.md` + `MILESTONE-ROLLUP.json` (v4 -> v5 -> v6 -> v7).
+- **Cheat cards added/updated:** `cheat-cards/nudge-cycler.md`, `session-commons.md`, `twitter-on-bus.md`,
+  `social-registry.md`, `nested-pgo.md`, `orthogonal-allocator.md`, `simd-flatten.md`, and updated
+  `social-pgo.md` (template v4).
+- **New JSON contracts:** `schemas/tweet-1`, `dm-1`, `profile-1`, `follow-1`, `transit-window-1`,
+  `cache-peer-row-1`, `pgo-registry-1` (each pinned to its canonical pack manifest sha).
+- **Adopter packages refreshed/added:** `social-pgo/` (template v4, 96/96 + 20/20 + 33/33), `fleet-hotline/`
+  (template v3 + EXP-01 result + `exp-02/` prereg), `nudge-cycler/`, `session-commons/`, `tweet-compact/`,
+  `twitter-on-bus/`, `social-registry/`, `nested-pgo/`, `orthogonal-allocator/`, `simd-flatten/`.

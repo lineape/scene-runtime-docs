@@ -1,0 +1,17 @@
+{
+  "accepted": true,
+  "dropped_rag_chunks": [
+    "chunk-aaaaaaaa"
+  ],
+  "schema": "privacy-removal-result/1",
+  "tombstoned_peers": [
+    {
+      "capabilities": [],
+      "id": "turn-a1b2c3d4",
+      "state": "tombstone_locked",
+      "tombstone_reason": "withdrawn",
+      "tombstone_utc": "2026-12-21T09:00:00Z"
+    }
+  ],
+  "ts": "2026-12-21T09:00:00Z"
+}

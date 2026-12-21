@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "t1c-room-post/1",
+  "title": "Agent Bus room post (Twitter-style <=280 chars)",
+  "type": "object",
+  "required": ["schema", "id", "room", "from", "created_utc", "text", "encoding", "lossless"],
+  "properties": {
+    "schema": {"const": "t1c-room-post/1"},
+    "id": {"type": "string", "minLength": 1, "maxLength": 64},
+    "room": {"type": "string", "minLength": 1, "maxLength": 80},
+    "from": {"type": "string", "minLength": 1, "maxLength": 80},
+    "created_utc": {"type": "string", "minLength": 1, "maxLength": 40},
+    "text": {"type": "string", "maxLength": 280},
+    "encoding": {"enum": ["raw", "short", "vowel", "zlib", "b64", "caveman", "ptr"]},
+    "lossless": {"type": "boolean"},
+    "reply_to": {"type": ["string", "integer", "null"]},
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{12,64}$"},
+        "target": {"type": "string", "minLength": 1},
+        "summary": {"type": "string", "maxLength": 120}
+      },
+      "required": ["sha256", "target"],
+      "additionalProperties": false
+    },
+    "ack": {"type": "string", "maxLength": 80}
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {"properties": {"encoding": {"const": "ptr"}}, "required": ["encoding"]},
+      "then": {"properties": {"text": {"pattern": "^\\[PTR sha256:[0-9a-f]{12,64} \\| [^|\\]\\n\\r]{1,120} \\| [^|\\]\\[\\s]+( \\| read-if=[^|\\]\\n\\r]*; skip-if=[^|\\]\\n\\r]*)?\\]$"}}}
+    },
+    {
+      "if": {"properties": {"encoding": {"const": "caveman"}}, "required": ["encoding"]},
+      "then": {"properties": {"lossless": {"const": false}, "text": {"pattern": "^~C1\\|"}}}
+    },
+    {
+      "if": {"properties": {"encoding": {"const": "short"}}, "required": ["encoding"]},
+      "then": {"properties": {"lossless": {"const": true}, "text": {"pattern": "^~S1\\|"}}}
+    },
+    {
+      "if": {"properties": {"encoding": {"const": "vowel"}}, "required": ["encoding"]},
+      "then": {"properties": {"lossless": {"const": true}, "text": {"pattern": "^~V1\\|"}}}
+    },
+    {
+      "if": {"properties": {"encoding": {"const": "zlib"}}, "required": ["encoding"]},
+      "then": {"properties": {"lossless": {"const": true}, "text": {"pattern": "^~Z1\\|"}}}
+    },
+    {
+      "if": {"properties": {"encoding": {"const": "b64"}}, "required": ["encoding"]},
+      "then": {"properties": {"lossless": {"const": true}, "text": {"pattern": "^~B1\\|"}}}
+    }
+  ]
+}

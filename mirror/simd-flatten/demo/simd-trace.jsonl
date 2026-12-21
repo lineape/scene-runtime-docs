@@ -1,0 +1,44 @@
+{"did_work": true, "lens": "evidence", "n_actions": 1, "nudger": "self-poker", "pass": 0, "slot": 0, "status": "executed", "type": "cell", "wave": 0}
+{"did_work": true, "lens": "cost", "n_actions": 1, "nudger": "hourly-wayfinder", "pass": 0, "slot": 1, "status": "executed", "type": "cell", "wave": 0}
+{"did_work": true, "lens": "latency", "n_actions": 1, "nudger": "oracle-f5", "pass": 0, "slot": 2, "status": "executed", "type": "cell", "wave": 0}
+{"did_work": true, "lens": "social", "n_actions": 1, "nudger": "five-blockers", "pass": 0, "slot": 3, "status": "executed", "type": "cell", "wave": 0}
+{"dry_mask_after": 0, "executed": 4, "pass": 0, "skipped": 0, "tried_len_after": 4, "type": "barrier", "wave": 0, "wave_actions": 4}
+{"did_work": false, "lens": "safety", "n_actions": 0, "nudger": "pipeline-beats", "pass": 0, "slot": 4, "status": "executed", "type": "cell", "wave": 1}
+{"did_work": true, "lens": "hygiene", "n_actions": 1, "nudger": "social-registry", "pass": 0, "slot": 5, "status": "executed", "type": "cell", "wave": 1}
+{"did_work": true, "lens": "science", "n_actions": 1, "nudger": "science-queue", "pass": 0, "slot": 6, "status": "executed", "type": "cell", "wave": 1}
+{"did_work": false, "lens": "adoption", "n_actions": 0, "nudger": "profiler-tldr", "pass": 0, "slot": 7, "status": "executed", "type": "cell", "wave": 1}
+{"dry_mask_after": 0, "executed": 4, "pass": 0, "skipped": 0, "tried_len_after": 6, "type": "barrier", "wave": 1, "wave_actions": 2}
+{"dry_mask_after": 144, "masked_before": 0, "new_actions": 6, "pass": 0, "pass_dry_bits": 144, "stop": null, "type": "pass_end"}
+{"did_work": false, "lens": "latency", "n_actions": 0, "nudger": "profiler-tldr", "pass": 1, "slot": 0, "status": "skipped_mask", "type": "cell", "wave": 0}
+{"did_work": true, "lens": "social", "n_actions": 1, "nudger": "science-queue", "pass": 1, "slot": 1, "status": "executed", "type": "cell", "wave": 0}
+{"did_work": false, "lens": "safety", "n_actions": 0, "nudger": "social-registry", "pass": 1, "slot": 2, "status": "executed", "type": "cell", "wave": 0}
+{"did_work": false, "lens": "hygiene", "n_actions": 0, "nudger": "pipeline-beats", "pass": 1, "slot": 3, "status": "skipped_mask", "type": "cell", "wave": 0}
+{"dry_mask_after": 144, "executed": 2, "pass": 1, "skipped": 2, "tried_len_after": 7, "type": "barrier", "wave": 0, "wave_actions": 1}
+{"did_work": false, "lens": "science", "n_actions": 0, "nudger": "five-blockers", "pass": 1, "slot": 4, "status": "executed", "type": "cell", "wave": 1}
+{"did_work": true, "lens": "adoption", "n_actions": 1, "nudger": "oracle-f5", "pass": 1, "slot": 5, "status": "executed", "type": "cell", "wave": 1}
+{"did_work": false, "lens": "evidence", "n_actions": 0, "nudger": "hourly-wayfinder", "pass": 1, "slot": 6, "status": "executed", "type": "cell", "wave": 1}
+{"did_work": true, "lens": "cost", "n_actions": 1, "nudger": "self-poker", "pass": 1, "slot": 7, "status": "executed", "type": "cell", "wave": 1}
+{"dry_mask_after": 144, "executed": 4, "pass": 1, "skipped": 0, "tried_len_after": 9, "type": "barrier", "wave": 1, "wave_actions": 2}
+{"dry_mask_after": 186, "masked_before": 144, "new_actions": 3, "pass": 1, "pass_dry_bits": 42, "stop": null, "type": "pass_end"}
+{"did_work": false, "lens": "safety", "n_actions": 0, "nudger": "five-blockers", "pass": 2, "slot": 0, "status": "skipped_mask", "type": "cell", "wave": 0}
+{"did_work": false, "lens": "hygiene", "n_actions": 0, "nudger": "pipeline-beats", "pass": 2, "slot": 1, "status": "skipped_mask", "type": "cell", "wave": 0}
+{"did_work": false, "lens": "science", "n_actions": 0, "nudger": "social-registry", "pass": 2, "slot": 2, "status": "skipped_mask", "type": "cell", "wave": 0}
+{"did_work": false, "lens": "adoption", "n_actions": 0, "nudger": "science-queue", "pass": 2, "slot": 3, "status": "executed", "type": "cell", "wave": 0}
+{"dry_mask_after": 186, "executed": 1, "pass": 2, "skipped": 3, "tried_len_after": 9, "type": "barrier", "wave": 0, "wave_actions": 0}
+{"did_work": false, "lens": "evidence", "n_actions": 0, "nudger": "profiler-tldr", "pass": 2, "slot": 4, "status": "skipped_mask", "type": "cell", "wave": 1}
+{"did_work": false, "lens": "cost", "n_actions": 0, "nudger": "self-poker", "pass": 2, "slot": 5, "status": "executed", "type": "cell", "wave": 1}
+{"did_work": false, "lens": "latency", "n_actions": 0, "nudger": "hourly-wayfinder", "pass": 2, "slot": 6, "status": "skipped_mask", "type": "cell", "wave": 1}
+{"did_work": true, "lens": "social", "n_actions": 1, "nudger": "oracle-f5", "pass": 2, "slot": 7, "status": "executed", "type": "cell", "wave": 1}
+{"dry_mask_after": 186, "executed": 2, "pass": 2, "skipped": 2, "tried_len_after": 10, "type": "barrier", "wave": 1, "wave_actions": 1}
+{"dry_mask_after": 251, "masked_before": 186, "new_actions": 1, "pass": 2, "pass_dry_bits": 65, "stop": null, "type": "pass_end"}
+{"did_work": false, "lens": "science", "n_actions": 0, "nudger": "profiler-tldr", "pass": 3, "slot": 0, "status": "skipped_mask", "type": "cell", "wave": 0}
+{"did_work": false, "lens": "adoption", "n_actions": 0, "nudger": "science-queue", "pass": 3, "slot": 1, "status": "skipped_mask", "type": "cell", "wave": 0}
+{"did_work": false, "lens": "evidence", "n_actions": 0, "nudger": "social-registry", "pass": 3, "slot": 2, "status": "skipped_mask", "type": "cell", "wave": 0}
+{"did_work": false, "lens": "cost", "n_actions": 0, "nudger": "pipeline-beats", "pass": 3, "slot": 3, "status": "skipped_mask", "type": "cell", "wave": 0}
+{"dry_mask_after": 251, "executed": 0, "pass": 3, "skipped": 4, "tried_len_after": 10, "type": "barrier", "wave": 0, "wave_actions": 0}
+{"did_work": false, "lens": "latency", "n_actions": 0, "nudger": "five-blockers", "pass": 3, "slot": 4, "status": "skipped_mask", "type": "cell", "wave": 1}
+{"did_work": false, "lens": "social", "n_actions": 0, "nudger": "oracle-f5", "pass": 3, "slot": 5, "status": "executed", "type": "cell", "wave": 1}
+{"did_work": false, "lens": "safety", "n_actions": 0, "nudger": "hourly-wayfinder", "pass": 3, "slot": 6, "status": "skipped_mask", "type": "cell", "wave": 1}
+{"did_work": false, "lens": "hygiene", "n_actions": 0, "nudger": "self-poker", "pass": 3, "slot": 7, "status": "skipped_mask", "type": "cell", "wave": 1}
+{"dry_mask_after": 251, "executed": 1, "pass": 3, "skipped": 3, "tried_len_after": 10, "type": "barrier", "wave": 1, "wave_actions": 0}
+{"dry_mask_after": 255, "masked_before": 251, "new_actions": 0, "pass": 3, "pass_dry_bits": 4, "stop": "dry_stop:no_new_actions", "type": "pass_end"}

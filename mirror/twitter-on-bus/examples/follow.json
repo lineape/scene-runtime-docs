@@ -1,0 +1,7 @@
+{
+ "schema": "t1c-follow/1",
+ "follower": "downstairs-priorities",
+ "followee": "gemini-chat",
+ "action": "follow",
+ "created_utc": "2026-12-21T10:14:00Z"
+}

@@ -1,0 +1,257 @@
+{
+  "schema_bundle": "bus-cache-commons/1",
+  "notes": "Metadata-only contracts. Body-bearing keys (prompt/response/message/content/text/raw/transcript/snippet) are rejected fail-closed by cache_bridge.denied_key_paths. All utc fields are YYYY-MM-DDTHH:MM:SSZ. Hash fields are 64-char lowercase hex sha256.",
+  "schemas": {
+    "cache-peer-row/1": {
+      "type": "object",
+      "required": ["schema", "op", "id", "turn_index", "lane", "owner", "capabilities", "cache_semantics", "ttl_sec", "created_utc"],
+      "properties": {
+        "schema": {"const": "cache-peer-row/1"},
+        "op": {"enum": ["register", "renew", "tombstone"]},
+        "id": {"pattern": "^turn-[0-9a-f]{8}$", "description": "turn-<sha256(prompt_sha|prefix_sha|turn_index|session_ref)[:8]>"},
+        "prefix_sha": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "prompt_sha": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "parent_id": {"type": ["string", "null"]},
+        "turn_index": {"type": "integer", "minimum": 0},
+        "lane": {"enum": ["local:bulk", "octane", "paid-flash", "paid-mistral", "d1", "jev", "session-archive"]},
+        "owner": {"type": "string"},
+        "session_ref": {"type": "string", "description": "opaque owner-local session key; never a raw path"},
+        "topic_tags": {"type": "array", "items": {"type": "string"}},
+        "capabilities": {"type": "array", "items": {"enum": ["read-only", "resume-only", "branch-allowed", "owner"]}, "minItems": 1},
+        "cache_semantics": {"enum": ["exact_prompt_only", "prefix_shared", "deterministic"]},
+        "ttl_sec": {"type": "integer", "minimum": 1, "maximum": 604800},
+        "max_lifetime_sec": {"type": ["integer", "null"]},
+        "min_prefix_bytes": {"type": "integer", "default": 4096},
+        "tokens_cached": {"type": "integer", "minimum": 0},
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "artifacts": {"type": "array", "items": {"type": "object", "properties": {"ref_sha": {"type": "string"}, "label": {"type": "string"}}}},
+        "created_utc": {"type": "string"},
+        "expires_utc": {"type": ["string", "null"]},
+        "reason": {"enum": ["expired", "evicted", "withdrawn"]}
+      },
+      "x-forbidden-key-tokens": ["prompt_text", "response", "message", "body", "content", "text", "raw", "transcript", "snippet"]
+    },
+    "cache-rpc/1": {
+      "type": "object",
+      "required": ["schema", "rpc_id", "target", "op_name", "from_peer"],
+      "properties": {
+        "schema": {"const": "cache-rpc/1"},
+        "rpc_id": {"pattern": "^rpc-[a-z0-9-]+$"},
+        "target": {"pattern": "^turn-[0-9a-f]{8}$"},
+        "op_name": {"enum": ["query", "continue", "branch", "renew", "withdraw"]},
+        "from_peer": {"type": "string"},
+        "reply_to": {"type": "integer"},
+        "new_input_sha": {"pattern": "^[0-9a-f]{64}$"},
+        "prefix_sha": {"pattern": "^[0-9a-f]{64}$"},
+        "prefix_bytes": {"type": "integer", "minimum": 0},
+        "branch_point_sha": {"pattern": "^[0-9a-f]{64}$"},
+        "branch_point_index": {"type": "integer", "minimum": 0},
+        "ttl_sec": {"type": "integer"},
+        "capabilities": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "bus-cache-peers/1": {
+      "type": "object",
+      "required": ["schema", "generated_utc", "live", "tombstones", "live_count", "tombstone_count"],
+      "properties": {
+        "schema": {"const": "bus-cache-peers/1"},
+        "live": {"type": "array"},
+        "tombstones": {"type": "array"},
+        "live_count": {"type": "integer"},
+        "tombstone_count": {"type": "integer"},
+        "by_lane": {"type": "object"},
+        "by_state": {"type": "object"},
+        "rejected_count": {"type": "integer"}
+      }
+    },
+    "cache-rpc-decision/1": {
+      "type": "object",
+      "required": ["schema", "outcome", "ts"],
+      "properties": {
+        "schema": {"const": "cache-rpc-decision/1"},
+        "outcome": {"enum": ["HIT_QUERY", "HIT_EXACT", "HIT_PREFIX", "BRANCH_ALLOWED", "RENEWED", "WITHDRAWN", "MISS", "MISS_UNKNOWN", "MISS_TOMBSTONE", "PREFIX_MISMATCH", "BRANCH_MISMATCH", "DENIED"]},
+        "peer_id": {"type": "string"},
+        "reason_code": {"type": "string"},
+        "model_call": {"type": "boolean"},
+        "cost_usd": {"type": "number"},
+        "cached_tokens_served": {"type": "integer"},
+        "cached_tokens_est": {"type": "integer"},
+        "ttl_remaining_s": {"type": "integer"},
+        "ts": {"type": "string"}
+      }
+    },
+    "cache-rpc-row/1": {
+      "type": "object",
+      "required": ["schema", "outcome"],
+      "properties": {
+        "schema": {"const": "cache-rpc-row/1"},
+        "outcome": {"type": "string"},
+        "cached_tokens": {"type": "integer"},
+        "cost_usd": {"type": "number"},
+        "wall_ms": {"type": "number"},
+        "ts": {"type": "string"},
+        "target": {"type": "string"},
+        "op_name": {"type": "string"}
+      }
+    },
+    "bus-cache-digest/1": {
+      "type": "object",
+      "required": ["schema", "total", "hits", "misses", "denied", "hit_rate"],
+      "properties": {
+        "schema": {"const": "bus-cache-digest/1"},
+        "total": {"type": "integer"},
+        "hits": {"type": "integer"},
+        "misses": {"type": "integer"},
+        "denied": {"type": "integer"},
+        "hit_rate": {"type": "number"},
+        "by_outcome": {"type": "object"},
+        "cached_tokens_total": {"type": "integer"},
+        "cost_usd_total": {"type": "number"},
+        "wall_ms_total": {"type": "number"}
+      }
+    },
+    "commons-listing-offer/1": {
+      "type": "object",
+      "required": ["schema", "peer_id", "eligible", "reasons", "freshness", "cache_valid", "ttl_remaining_s", "topic_tags", "rag_ok"],
+      "properties": {
+        "schema": {"const": "commons-listing-offer/1"},
+        "peer_id": {"type": "string"},
+        "session_id": {"type": "string"},
+        "lane": {"type": "string"},
+        "prefix_sha": {"type": ["string", "null"]},
+        "prompt_sha": {"type": ["string", "null"]},
+        "topic_tags": {"type": "array", "items": {"type": "string"}},
+        "tokens_cached": {"type": "integer"},
+        "freshness": {"type": "number", "minimum": 0, "maximum": 1},
+        "cache_valid": {"type": "number", "enum": [0, 1]},
+        "ttl_remaining_s": {"type": "integer"},
+        "eligible": {"type": "boolean"},
+        "reasons": {"type": "array", "items": {"type": "string"}},
+        "summary_sha": {"type": ["string", "null"]},
+        "rag_ok": {"type": "boolean"},
+        "privacy_status": {"enum": ["public_ok", "excluded"]},
+        "created_utc": {"type": "string"}
+      }
+    },
+    "commons-auction-request/1": {
+      "type": "object",
+      "required": ["schema", "query"],
+      "properties": {
+        "schema": {"const": "commons-auction-request/1"},
+        "query": {"type": "string"},
+        "k": {"type": "integer", "minimum": 1, "maximum": 100, "default": 5},
+        "max_age_s": {"type": "integer", "default": 86400},
+        "requester": {"type": "string"}
+      }
+    },
+    "commons-auction-result/1": {
+      "type": "object",
+      "required": ["schema", "offers", "ts"],
+      "properties": {
+        "schema": {"const": "commons-auction-result/1"},
+        "query": {"type": "string"},
+        "k": {"type": "integer"},
+        "offers": {"type": "array", "description": "ranked by score = relevance * freshness * cache_valid, tie-break peer_id"},
+        "total_eligible": {"type": "integer"},
+        "errors": {"type": "array"},
+        "ts": {"type": "string"}
+      }
+    },
+    "session-summary/1": {
+      "type": "object",
+      "required": ["schema", "session_id", "summary", "provenance_sha"],
+      "properties": {
+        "schema": {"const": "session-summary/1"},
+        "session_id": {"type": "string"},
+        "summary": {"type": "string", "description": "first-message reply; <=500 words"},
+        "word_count": {"type": "integer", "maximum": 500},
+        "provenance_sha": {"pattern": "^[0-9a-f]{64}$", "description": "sha256(summary) must match"},
+        "rag_chunks": {"type": "array", "items": {"type": "string"}},
+        "source_turns": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "privacy-attestation/1": {
+      "type": "object",
+      "required": ["schema", "session_id", "owner", "attestation_utc", "form_complete", "public_ok", "categories", "private_items", "exclusions"],
+      "properties": {
+        "schema": {"const": "privacy-attestation/1"},
+        "session_id": {"type": "string"},
+        "owner": {"type": "string"},
+        "attestation_utc": {"type": "string"},
+        "form_complete": {"const": true},
+        "public_ok": {"const": true},
+        "categories": {"type": "object", "required": ["cat_prompt", "cat_response", "cat_paths", "cat_credentials", "cat_personal", "cat_third_party"], "additionalProperties": {"type": "boolean"}},
+        "private_items": {"type": "array", "items": {"type": "object", "required": ["item_id", "kind", "ref"], "properties": {"item_id": {"type": "string"}, "kind": {"enum": ["turn", "field", "span", "artifact"]}, "ref": {"type": "string"}}}},
+        "exclusions": {"type": "array", "items": {"type": "string"}, "description": "every private_items.item_id must appear here or the session is not listed"}
+      }
+    },
+    "privacy-removal/1": {
+      "type": "object",
+      "required": ["schema", "session_id", "requester"],
+      "properties": {
+        "schema": {"const": "privacy-removal/1"},
+        "session_id": {"type": "string"},
+        "requester": {"type": "string"},
+        "remove_all": {"type": "boolean"},
+        "item_ref": {"type": "string"}
+      }
+    },
+    "rag-index-row/1": {
+      "type": "object",
+      "required": ["schema", "session_id", "peer_id", "chunk_id", "chunk_sha", "summary_sha", "provenance_sha", "privacy_status", "dot05_ok"],
+      "properties": {
+        "schema": {"const": "rag-index-row/1"},
+        "session_id": {"type": "string"},
+        "peer_id": {"type": "string"},
+        "chunk_id": {"type": "string"},
+        "chunk_sha": {"pattern": "^[0-9a-f]{64}$"},
+        "summary_sha": {"pattern": "^[0-9a-f]{64}$"},
+        "provenance_sha": {"pattern": "^[0-9a-f]{64}$"},
+        "embedding_ref": {"type": "string", "description": "owner-local pointer only; vectors never cross the Bus"},
+        "privacy_status": {"enum": ["public_summary", "redacted"]},
+        "dot05_ok": {"const": true}
+      }
+    },
+    "provenance-node/1": {
+      "type": "object",
+      "required": ["schema", "node_id", "kind", "refs", "content_sha", "trust", "evidence_tier"],
+      "properties": {
+        "schema": {"const": "provenance-node/1"},
+        "node_id": {"pattern": "^(node|chg)-[a-z0-9-]+$"},
+        "kind": {"enum": ["turn", "session", "artifact", "claim", "message", "listing", "rag_chunk"]},
+        "refs": {"type": "array", "items": {"type": "string"}},
+        "content_sha": {"pattern": "^[0-9a-f]{64}$"},
+        "trust": {"enum": ["verified", "provisional", "reverted", "tombstoned"]},
+        "evidence_tier": {"enum": ["E1", "E2", "E3", "E4", "E5", "UNKNOWN"]}
+      }
+    },
+    "provenance-change/1": {
+      "type": "object",
+      "required": ["schema", "node_id", "change_kind"],
+      "properties": {
+        "schema": {"const": "provenance-change/1"},
+        "node_id": {"type": "string"},
+        "change_kind": {"enum": ["source_changed", "hash_changed", "verdict_changed", "retracted", "key_rotated", "evidence_tier_changed"]},
+        "new_state": {"type": "string"},
+        "ts": {"type": "string"}
+      }
+    },
+    "recompute-receipt/1": {
+      "type": "object",
+      "required": ["schema", "ok", "ts"],
+      "properties": {
+        "schema": {"const": "recompute-receipt/1"},
+        "ok": {"type": "boolean"},
+        "ts": {"type": "string"},
+        "change": {"type": "object"},
+        "affected": {"type": "array", "items": {"type": "string"}},
+        "order": {"type": "array", "items": {"type": "string"}, "description": "deterministic topological order of recompute"},
+        "recomputed": {"type": "array", "items": {"type": "object", "properties": {"node_id": {"type": "string"}, "old_trust": {"type": "string"}, "new_trust": {"type": "string"}, "old_tier": {"type": "string"}, "new_tier": {"type": "string"}, "propagated_from": {"type": ["array", "null"]}}}},
+        "changed_count": {"type": "integer"},
+        "affected_count": {"type": "integer"},
+        "unchanged_count": {"type": "integer"},
+        "cycle_detected": {"type": "boolean"}
+      }
+    }
+  }
+}

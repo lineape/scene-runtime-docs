@@ -1,0 +1,60 @@
+{
+  "errors": [],
+  "k": 3,
+  "offers": [
+    {
+      "cache_valid": 1.0,
+      "created_utc": "2026-12-21T08:59:00Z",
+      "eligible": true,
+      "freshness": 0.9772,
+      "lane": "local:bulk",
+      "peer_id": "turn-a1b2c3d4",
+      "prefix_sha": "acc5a59f2ba8310163e20cb34a10ca670e41b6467063b0c867e951ba06cb906e",
+      "privacy_status": "public_ok",
+      "prompt_sha": "c312d29654530e8b0e1a5b9e91db11cb07ff7e67a3d2888f61440c4338e247ad",
+      "rag_ok": true,
+      "reasons": [],
+      "relevance": 1.0,
+      "schema": "commons-listing-offer/1",
+      "score": 0.9772,
+      "session_id": "sess-001",
+      "summary_sha": "205bc89eb78b00c43dc068ee70740a87333e82ceda480ba5da62d39d1ead81bc",
+      "tokens_cached": 997,
+      "topic_tags": [
+        "scenemark",
+        "caching",
+        "pgo"
+      ],
+      "ttl_remaining_s": 60
+    },
+    {
+      "cache_valid": 1.0,
+      "created_utc": "2026-12-21T08:58:00Z",
+      "eligible": true,
+      "freshness": 0.9548,
+      "lane": "paid-flash",
+      "peer_id": "turn-e5f60718",
+      "prefix_sha": "955c13978339aaf10cbe6786ec049ec01cbac6f3612f35acdffef67fc9ee7ba1",
+      "privacy_status": "public_ok",
+      "prompt_sha": "5f95dd8481ea3263e862cad92689c2512747ed8fddcd4f01059ba604d5f8011c",
+      "rag_ok": false,
+      "reasons": [],
+      "relevance": 0.3333,
+      "schema": "commons-listing-offer/1",
+      "score": 0.318235,
+      "session_id": "sess-002",
+      "summary_sha": null,
+      "tokens_cached": 5000,
+      "topic_tags": [
+        "pgo",
+        "hotline",
+        "auction"
+      ],
+      "ttl_remaining_s": 180
+    }
+  ],
+  "query": "scenemark caching pgo",
+  "schema": "commons-auction-result/1",
+  "total_eligible": 2,
+  "ts": "2026-12-21T09:00:00Z"
+}

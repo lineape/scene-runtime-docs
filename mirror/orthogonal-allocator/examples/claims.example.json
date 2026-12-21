@@ -1,0 +1,7 @@
+[
+  {"worker": "vibe-pgo-a-wizard-hotpath", "lens": "speed", "target": "wizard", "scope": "core", "exclusive_paths": ["vibe-builds-20261221/vibe-pgo-a-wizard-hotpath", "t1c-forks/pgo-a-hotpath-report.md"], "exclusive_packs": ["t1c-hourly-wizard-v14-pgo-a-hotpath-r2"], "value": 10, "wall_sec": 900},
+  {"worker": "vibe-pgo-b-capright-lanes", "lens": "speed", "target": "wizard", "scope": "core", "exclusive_paths": ["vibe-builds-20261221/vibe-pgo-b-capright-lanes"], "exclusive_packs": ["t1c-pgo-b-capright-lanes-v1"], "value": 8, "wall_sec": 600},
+  {"worker": "vibe-pgo-c-buildindex", "lens": "speed", "target": "index", "scope": "ops", "exclusive_paths": ["vibe-builds-20261221/vibe-pgo-c-buildindex"], "exclusive_packs": ["t1c-artifact-index-v6"], "value": 9, "wall_sec": 1200},
+  {"worker": "social-pgo-v4", "lens": "social", "target": "social-pgo", "scope": "fleet", "exclusive_paths": ["vibe-builds-20261221/t1c-social-pgo-template-v4"], "exclusive_packs": ["t1c-social-pgo-template-v4"], "value": 7, "wall_sec": 900},
+  {"worker": "session-commons-proto", "lens": "cost", "target": "commons", "scope": "core", "exclusive_paths": ["vibe-builds-20261221/t1c-session-commons-proto-v1"], "exclusive_packs": ["t1c-session-commons-proto-v1"], "value": 6, "wall_sec": 700}
+]

@@ -1,0 +1,26 @@
+{
+  "attestation_utc": "2026-12-21T08:59:30Z",
+  "categories": {
+    "cat_credentials": true,
+    "cat_paths": true,
+    "cat_personal": true,
+    "cat_prompt": true,
+    "cat_response": true,
+    "cat_third_party": true
+  },
+  "exclusions": [
+    "pi-1"
+  ],
+  "form_complete": true,
+  "owner": "t1c",
+  "private_items": [
+    {
+      "item_id": "pi-1",
+      "kind": "turn",
+      "ref": "turn-a1b2c3d4"
+    }
+  ],
+  "public_ok": true,
+  "schema": "privacy-attestation/1",
+  "session_id": "sess-001"
+}

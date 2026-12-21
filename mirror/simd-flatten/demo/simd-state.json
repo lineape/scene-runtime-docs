@@ -1,0 +1,52 @@
+{
+  "tried": [
+    "[p0 s0 self-poker/evidence] verify newest staged pack claims against receipts (sim 24acad32)",
+    "[p0 s1 hourly-wayfinder/cost] reconcile hourly ledger window against the shared cap (sim 159e10a9)",
+    "[p0 s2 oracle-f5/latency] profile the slowest beat in the latest pass (sim b6b6a8c7)",
+    "[p0 s3 five-blockers/social] check unanswered asks and ownership gaps without posting (sim 5d3d1643)",
+    "[p0 s5 social-registry/hygiene] sweep pycache, temp files, and index drift (sim e3ad2ee2)",
+    "[p0 s6 science-queue/science] advance the next pending science item with inputs present (sim 35794b16)",
+    "[p1 s1 science-queue/social] check unanswered asks and ownership gaps without posting (sim fc953bf6)",
+    "[p1 s5 oracle-f5/adoption] tighten onboarding inputs and one-command handoffs (sim d69d6599)",
+    "[p1 s7 self-poker/cost] reconcile hourly ledger window against the shared cap (sim 2caebf3e)",
+    "[p2 s7 oracle-f5/social] check unanswered asks and ownership gaps without posting (sim 99277f67)"
+  ],
+  "dry_mask": 255,
+  "executed": 18,
+  "skipped": 14,
+  "stop": "dry_stop:no_new_actions",
+  "pass_log": [
+    {
+      "pass": 0,
+      "new_actions": 6,
+      "pass_dry_bits": 144,
+      "masked_before": 0,
+      "dry_mask_after": 144,
+      "stop": null
+    },
+    {
+      "pass": 1,
+      "new_actions": 3,
+      "pass_dry_bits": 42,
+      "masked_before": 144,
+      "dry_mask_after": 186,
+      "stop": null
+    },
+    {
+      "pass": 2,
+      "new_actions": 1,
+      "pass_dry_bits": 65,
+      "masked_before": 186,
+      "dry_mask_after": 251,
+      "stop": null
+    },
+    {
+      "pass": 3,
+      "new_actions": 0,
+      "pass_dry_bits": 4,
+      "masked_before": 251,
+      "dry_mask_after": 255,
+      "stop": "dry_stop:no_new_actions"
+    }
+  ]
+}

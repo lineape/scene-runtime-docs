@@ -1,0 +1,149 @@
+{
+  "schema": "nudge-cycler-config/1",
+  "arm_id": "arm-order-default",
+  "created_utc": "2026-12-21T09:40:00Z",
+  "bounded_work_sec": 240,
+  "max_cycles": 3,
+  "dry_stop": {
+    "new_actions_per_full_cycle": 0,
+    "consecutive_dry_cycles": 1
+  },
+  "off_limits": [
+    "no Bus posts, hc messages or external sends",
+    "no git pushes, remote writes or repo mutations",
+    "no permission or settings changes; no ports",
+    "no rm -rf shell globs; use Python shutil or absolute no-glob paths",
+    "no secret/key reads or echoes; DOT-05=0 on every output",
+    "no modifying live files, bin symlinks, staged sealed packs, or hourly-reports outside the nudge-cycle work dir",
+    "no paid calls unless a lane explicitly allows a tiny Jev call (<= $0.001, ledgered); Rung 3 paid PGO stays FROZEN",
+    "no duplicate work already covered by the already_done list or items already tried in this run",
+    "local model calls c<=1 with hard timeouts; cap bounded work to bounded_work_sec"
+  ],
+  "already_done": [
+    "wizard v18 live (2cdcf084)",
+    "paid-package PGO-1 prompt A/B and PGO-2 render prompt/cap right-sizing completed",
+    "8-lane bottleneck-fix workflow (PGO A/B/C, gate autopilot, relay probe, oracle push, attention churn, paid meter)",
+    "mirror v6 e2dc505 push pending operator",
+    "PR #4 1c0c206 push pending operator",
+    "wiki #386 77133ef1 merge blocked by auto-mode classifier",
+    "research-envelope/1 live; web-search-cache answer posted",
+    "hotline EXP-01 ITERATE result + template v3",
+    "social-PGO v4, template v3, registry spec v3, metadata lint",
+    "waiting on external inputs: Sprint-100 zips, search_archive RAG access, hotline-exp-002 GO"
+  ],
+  "pgo": {
+    "per_action_prereg": true,
+    "prereg_schema": "t1c-pgo-preregistration/1",
+    "meta_pgo": {
+      "cadence": "weekly",
+      "min_cycles_per_arm": 5,
+      "metrics": [
+        "new_actions_per_cycle",
+        "executed_verified_pct",
+        "duplicate_offlimits_hit_rate",
+        "wall_per_cycle_ms",
+        "dry_cycle_index"
+      ],
+      "arms": [
+        {
+          "id": "arm-order-default",
+          "order": [
+            "self-poker",
+            "hourly-wayfinder",
+            "oracle-f5",
+            "five-blockers",
+            "pipeline-beats",
+            "social-registry",
+            "science-queue",
+            "profiler-tldr"
+          ],
+          "description": "Default order: deterministic nudger first, then hourly wayfinder, oracle, blockers, pipeline, social, science, profiler."
+        },
+        {
+          "id": "arm-order-yield-first",
+          "order": [
+            "oracle-f5",
+            "self-poker",
+            "science-queue",
+            "five-blockers",
+            "social-registry",
+            "pipeline-beats",
+            "profiler-tldr",
+            "hourly-wayfinder"
+          ],
+          "description": "Yield-first order: oracle and science early, hourly wayfinder last."
+        }
+      ],
+      "drop_zero_yield_after_cycles": 3,
+      "promote_top_n": 2
+    }
+  },
+  "nudgers": [
+    {
+      "key": "self-poker",
+      "title": "Self-poker nudger",
+      "probe": "python3 -O <work-root>/bin/nudger_v3_self_poker.py",
+      "tier": "micro",
+      "notes": "Deterministic verb/action_hint/target; $0; read-only."
+    },
+    {
+      "key": "hourly-wayfinder",
+      "title": "Hourly Wayfinder check-in",
+      "probe": "read <work-root>/hourly-reports/STATUS.json + newest hour-*.json/.md",
+      "tier": "hourly",
+      "notes": "Recommended next action / anomalies from the 15-min fast pass; carries $0.05/hour paid allowance only when explicitly budgeted."
+    },
+    {
+      "key": "oracle-f5",
+      "title": "Oracle self-F5",
+      "probe": "python3 -B -O <work-root>/bin/oracle.py --all --write --json",
+      "tier": "fast",
+      "notes": "next_best_change + next_big_step per target; F5 counter; deterministic scoring."
+    },
+    {
+      "key": "five-blockers",
+      "title": "Five-blockers beat",
+      "probe": "read <work-root>/hourly-reports/blockers/ (t1c-ask.json, t1c-answer.json, local-cache.json)",
+      "tier": "fast",
+      "notes": "Local-agent answer to what is in the way; cache hit 0 ms, Jev/D1 fast fallback."
+    },
+    {
+      "key": "pipeline-beats",
+      "title": "Pipeline beats D01-D12",
+      "probe": "python3 -O <work-root>/bin/hourly_pipeline_beats.py run",
+      "tier": "fast",
+      "notes": "Drift/anomaly checks for packs, board, ledger, loopback, index, tools."
+    },
+    {
+      "key": "social-registry",
+      "title": "Social beats + registry flags",
+      "probe": "read <work-root>/hourly-reports/SOCIAL-DYNAMICS-*.json + social-triage.jsonl + bus-outbound.jsonl",
+      "tier": "fast",
+      "notes": "Unanswered asks, ownership gaps, overload/underuse flags, duplicate claims."
+    },
+    {
+      "key": "science-queue",
+      "title": "Science queue",
+      "probe": "read <work-root>/hourly-reports/hourly-science-queue.jsonl + jev-results.jsonl",
+      "tier": "hourly",
+      "notes": "Next pending preregistered science item; $0 local or tiny Jev only within cap."
+    },
+    {
+      "key": "profiler-tldr",
+      "title": "Profiler tl;dr",
+      "probe": "read newest hour-*.json receipt.profiler/tl_dr + beat-timings.jsonl + BOTTLENECK-MAP-v1.md",
+      "tier": "micro",
+      "notes": "Top slow beat / gap not already covered by the bottleneck workflow."
+    }
+  ],
+  "order": [
+    "self-poker",
+    "hourly-wayfinder",
+    "oracle-f5",
+    "five-blockers",
+    "pipeline-beats",
+    "social-registry",
+    "science-queue",
+    "profiler-tldr"
+  ]
+}

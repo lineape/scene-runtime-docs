@@ -1,0 +1,105 @@
+{
+  "by_lane": {
+    "local:bulk": 1,
+    "paid-flash": 1
+  },
+  "by_state": {
+    "active": 2,
+    "evicted": 0,
+    "expired": 1,
+    "withdrawn": 0
+  },
+  "generated_utc": "2026-12-21T09:00:00Z",
+  "live": [
+    {
+      "cache_semantics": "exact_prompt_only",
+      "capabilities": [
+        "read-only",
+        "resume-only"
+      ],
+      "created_utc": "2026-12-21T08:59:00Z",
+      "expires_utc": "2026-12-21T09:01:00Z",
+      "id": "turn-a1b2c3d4",
+      "lane": "local:bulk",
+      "max_lifetime_sec": null,
+      "min_prefix_bytes": 4096,
+      "owner": "t1c",
+      "parent_id": null,
+      "prefix_sha": "acc5a59f2ba8310163e20cb34a10ca670e41b6467063b0c867e951ba06cb906e",
+      "prompt_sha": "c312d29654530e8b0e1a5b9e91db11cb07ff7e67a3d2888f61440c4338e247ad",
+      "renew_count": 0,
+      "session_ref": "sess-001",
+      "state": "active",
+      "tokens_cached": 997,
+      "topic_tags": [
+        "scenemark",
+        "caching",
+        "pgo"
+      ],
+      "turn_index": 4
+    },
+    {
+      "cache_semantics": "prefix_shared",
+      "capabilities": [
+        "branch-allowed",
+        "read-only",
+        "resume-only"
+      ],
+      "created_utc": "2026-12-21T08:58:00Z",
+      "expires_utc": "2026-12-21T09:03:00Z",
+      "id": "turn-e5f60718",
+      "lane": "paid-flash",
+      "max_lifetime_sec": null,
+      "min_prefix_bytes": 4096,
+      "owner": "t1c",
+      "parent_id": null,
+      "prefix_sha": "955c13978339aaf10cbe6786ec049ec01cbac6f3612f35acdffef67fc9ee7ba1",
+      "prompt_sha": "5f95dd8481ea3263e862cad92689c2512747ed8fddcd4f01059ba604d5f8011c",
+      "renew_count": 0,
+      "session_ref": "sess-002",
+      "state": "active",
+      "tokens_cached": 5000,
+      "topic_tags": [
+        "pgo",
+        "hotline",
+        "auction"
+      ],
+      "turn_index": 2
+    }
+  ],
+  "live_count": 2,
+  "malformed_lines": 0,
+  "rejected": [],
+  "rejected_count": 0,
+  "row_count": 3,
+  "schema": "bus-cache-peers/1",
+  "tombstone_count": 1,
+  "tombstones": [
+    {
+      "cache_semantics": "exact_prompt_only",
+      "capabilities": [
+        "read-only"
+      ],
+      "created_utc": "2026-12-21T08:40:00Z",
+      "expires_utc": "2026-12-21T08:45:00Z",
+      "id": "turn-99887766",
+      "lane": "octane",
+      "max_lifetime_sec": null,
+      "min_prefix_bytes": 4096,
+      "owner": "t2hr",
+      "parent_id": null,
+      "prefix_sha": "c6181f4764e906ec902d2f5c74feba563f1ca974343793c28e1cb62fdf57bde4",
+      "prompt_sha": "15f8d9be70028e85fdc51f9cd79921f20e23d5550dfdb37b80968da995fc1516",
+      "renew_count": 0,
+      "session_ref": "sess-003",
+      "state": "expired",
+      "tokens_cached": 1004,
+      "tombstone_reason": "expired",
+      "topic_tags": [
+        "strata",
+        "prefix-cache"
+      ],
+      "turn_index": 1
+    }
+  ]
+}

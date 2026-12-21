@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "social-pgo-audit/1",
+  "title": "Independent hash-sealed label audit for social-PGO",
+  "type": "object",
+  "required": [
+    "schema",
+    "entries",
+    "entries_sha256"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "social-pgo-audit/1"
+    },
+    "sealed_utc": {
+      "type": "string"
+    },
+    "entries": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1
+      }
+    },
+    "entries_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "sha256",
+          "bytes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "artifacts_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rows_checked": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rows_matched": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rows_unmatched": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unmatched_rows": {
+      "type": "array"
+    }
+  }
+}

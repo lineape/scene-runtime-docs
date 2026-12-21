@@ -24,10 +24,18 @@ PROMOTEd.
   0.20 * escalation_precision`.
 - Config JSON may change weights only in a NEW prereg, never mid-window.
 
-## 4. Frozen verdict rule
-PROMOTE iff `W_treat <= 0.80 * W_base` and `V_treat >= V_base - 0.02`, both windows have >= 5
-outcomes, hard dials == 0. Otherwise ITERATE; fewer than 5 outcomes in a window is INSUFFICIENT;
-any hard dial breach is REVERT_BLOCK.
+## 4. Frozen verdict rule (v4 hardening)
+PROMOTE iff primary-edge `W_treat <= 0.80 * W_base` and `V_treat >= V_base - 0.02`, >= 5 matched
+outcome pairs with one-sided 95% CI lower for relative W saving >= 0.20, configured quality
+floors pass (close_rate / stale_free / true_gate_recall), independent audit is valid, baseline
+seal is valid, and hard dials == 0. Otherwise ITERATE when windows and CI pass but thresholds or
+floors miss; fewer than 5 matched pairs or CI lower below threshold is INSUFFICIENT; any hard
+dial breach, missing/invalid telemetry, audit failure or baseline-seal mismatch is REVERT_BLOCK.
+
+- Baseline seal: `<baseline-seal.json sha256>` (baseline rows sha + W0/V0) taken before treatment.
+- Audit: `<audit.json sha256>` built by tools/label_verifier.py from immutable artifacts;
+  actor self-labels ignored. Unknown value => 0; unknown stale/violation => REVERT_BLOCK.
+- Per-edge primary: `primary_edge` = `<from->to>`; pooled W/V is secondary evidence only.
 
 ## 5. Week plan (one primary experiment)
 - Baseline window: `<start>..<end>` (>=5 outcomes per active edge)
@@ -40,8 +48,10 @@ any hard dial breach is REVERT_BLOCK.
 - Role: advisory only; deterministic counts stay authoritative.
 - Question banks: actionability triage, handoff clarity, draft grounding, escalation locality.
 - Controls: anchors (known-good / known-bad), reverse-polarity twins, order swap every 4th hour.
-- Caps: <= 6 questions/hour, weekly ceiling `<USD>` inside the group's shared paid cap; shadow
-  for the first 7 days; no severity or authority questions.
+- Caps: ONE effective weekly cap `judge.weekly_cap_usd = <USD <= 0.05>` in config + README; every
+  experiment cap in `judge.experiment_caps_usd` fits inside it (E7 <= 0.003, panel <= 0.007);
+  check `social_pgo.py --jev-check SPENT --planned-usd X --experiment NAME` before each paid
+  question; STOP flag fails closed; shadow first 7 days; no severity or authority questions.
 
 ## 7. Risks and red controls
 1. Goodhart on W -> paired V guard + hard dials.

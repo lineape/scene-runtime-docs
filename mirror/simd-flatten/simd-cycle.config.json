@@ -1,0 +1,58 @@
+{
+  "schema": "t1c-simd-cycle-config/1",
+  "arm_id": "arm-simd-flat-default",
+  "passes": 4,
+  "wave_size": 4,
+  "slots_per_pass": 8,
+  "bounded_work_sec": 180,
+  "dry_stop": {
+    "new_actions_per_pass": 0,
+    "mask_dry_nudgers": true,
+    "all_masked_stops": true
+  },
+  "off_limits": [
+    "no Bus posts, hc messages, or external sends",
+    "no git pushes, remote writes, or repo mutations",
+    "no permission or settings changes; no port exposure",
+    "no rm -rf shell globs; use Python shutil or absolute no-glob paths",
+    "no secret or key reads/echoes; DOT-05=0 on every output",
+    "no modifying live files, bin symlinks, staged sealed packs, or hourly-reports outside the simd-cycle work dir",
+    "no paid calls unless a lane explicitly allows a tiny Jev call (<= $0.001, ledgered); Rung 3 paid PGO stays FROZEN",
+    "no duplicate work covered by already_done or items already in the tried list",
+    "local model calls c<=1 with hard timeouts; cap bounded work to bounded_work_sec"
+  ],
+  "already_done": [
+    "wizard v19 staged and verified; 8-lane bottleneck round complete",
+    "nudge cycler v1 + 3-pass rotated cycle workflow running",
+    "cache-commons prototype, tweet-compact, nested PGO, orthogonal allocator forks in flight",
+    "mirror v6 live at e2dc505; fleet release posted on fleet-general seq 3340",
+    "PR 4 live at 1dc5bfc0 exact-head PASS (merge held Eli GO)",
+    "wiki issue 386 exact-head PASS awaiting eligible approver; EXP-002 awaiting Eli GO"
+  ],
+  "nudgers": [
+    {"key": "self-poker", "source": "nudger_v3_self_poker.py", "prompt": "run the self-poker nudger, read verb/action_hint/target; take one bounded new step."},
+    {"key": "hourly-wayfinder", "source": "hourly-reports/STATUS.json + newest hour json/md", "prompt": "read the latest hour report and science queue; follow a new recommended_next_action or anomaly."},
+    {"key": "oracle-f5", "source": "hourly-reports/ORACLE.json", "prompt": "read the Oracle self-F5 rows; take t1c next_best_change/next_big_step if new."},
+    {"key": "five-blockers", "source": "hourly-reports/blockers/", "prompt": "read the five-blockers beat outputs; take the top new blocker."},
+    {"key": "pipeline-beats", "source": "hourly-reports/pipeline-beats.jsonl", "prompt": "read pipeline beat rows D01-D12; fix or propose on one failing/drifting beat."},
+    {"key": "social-registry", "source": "hourly-reports/SOCIAL-DYNAMICS-*.json + social-triage.jsonl", "prompt": "read social beats and registry reports; act on one new flag without posting."},
+    {"key": "science-queue", "source": "hourly-reports/hourly-science-queue.jsonl", "prompt": "read the science queue; execute or plan the next pending item with inputs available."},
+    {"key": "profiler-tldr", "source": "hour beat-timings.jsonl + BOTTLENECK-MAP-v1.md", "prompt": "read the profiler tl;dr and slow beats; measure or propose a fix for one open gap."}
+  ],
+  "lenses": [
+    "evidence",
+    "cost",
+    "latency",
+    "social",
+    "safety",
+    "hygiene",
+    "science",
+    "adoption"
+  ],
+  "pass_permutations": [
+    {"pass": 0, "order": "identity", "lens_offset": 0},
+    {"pass": 1, "order": "reverse", "lens_offset": 2},
+    {"pass": 2, "order": "rotate:3", "lens_offset": 4},
+    {"pass": 3, "order": "reverse", "lens_offset": 6}
+  ]
+}

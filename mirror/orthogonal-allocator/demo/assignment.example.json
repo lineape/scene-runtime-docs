@@ -1,0 +1,221 @@
+{
+  "all_orthogonal": true,
+  "assigned": [
+    {
+      "exclusive_packs": [
+        "t1c-hourly-wizard-v14-pgo-a-hotpath-r2"
+      ],
+      "exclusive_paths": [
+        "t1c-forks/pgo-a-hotpath-report.md",
+        "vibe-builds-20261221/vibe-pgo-a-wizard-hotpath"
+      ],
+      "lens": "speed",
+      "reassigned": false,
+      "requested_lens": "speed",
+      "requested_target": "wizard",
+      "scope": "core",
+      "target": "wizard",
+      "value": 10.0,
+      "wall_sec": 900.0,
+      "worker": "vibe-pgo-a-wizard-hotpath"
+    },
+    {
+      "exclusive_packs": [
+        "t1c-artifact-index-v6"
+      ],
+      "exclusive_paths": [
+        "vibe-builds-20261221/vibe-pgo-c-buildindex"
+      ],
+      "lens": "correctness",
+      "reassigned": true,
+      "requested_lens": "speed",
+      "requested_target": "index",
+      "scope": "ops",
+      "target": "index",
+      "value": 9.0,
+      "wall_sec": 1200.0,
+      "worker": "vibe-pgo-c-buildindex"
+    },
+    {
+      "exclusive_packs": [
+        "t1c-pgo-b-capright-lanes-v1"
+      ],
+      "exclusive_paths": [
+        "vibe-builds-20261221/vibe-pgo-b-capright-lanes"
+      ],
+      "lens": "cost",
+      "reassigned": true,
+      "requested_lens": "speed",
+      "requested_target": "wizard",
+      "scope": "core",
+      "target": "oracle",
+      "value": 8.0,
+      "wall_sec": 600.0,
+      "worker": "vibe-pgo-b-capright-lanes"
+    },
+    {
+      "exclusive_packs": [
+        "t1c-social-pgo-template-v4"
+      ],
+      "exclusive_paths": [
+        "vibe-builds-20261221/t1c-social-pgo-template-v4"
+      ],
+      "lens": "social",
+      "reassigned": false,
+      "requested_lens": "social",
+      "requested_target": "social-pgo",
+      "scope": "fleet",
+      "target": "social-pgo",
+      "value": 7.0,
+      "wall_sec": 900.0,
+      "worker": "social-pgo-v4"
+    },
+    {
+      "exclusive_packs": [
+        "t1c-session-commons-proto-v1"
+      ],
+      "exclusive_paths": [
+        "vibe-builds-20261221/t1c-session-commons-proto-v1"
+      ],
+      "lens": "science",
+      "reassigned": true,
+      "requested_lens": "cost",
+      "requested_target": "commons",
+      "scope": "core",
+      "target": "commons",
+      "value": 6.0,
+      "wall_sec": 700.0,
+      "worker": "session-commons-proto"
+    }
+  ],
+  "assignment_sha256": "20c157cd753255a3c973862193c97d0e87a9113511422a66954e78a6de84dc8c",
+  "axes_sha256": "251a03b4f5f218afc5332dabce32850d6cb14252322619981fbccbb276db0176",
+  "blocked": [],
+  "counts": {
+    "assigned": 5,
+    "blocked": 0,
+    "pairs": 10
+  },
+  "ok": true,
+  "ownership_conflicts": [],
+  "pairs": [
+    {
+      "orthogonal": true,
+      "ownership_overlap": "",
+      "same_lens": false,
+      "same_scope": false,
+      "same_target": false,
+      "workers": [
+        "vibe-pgo-a-wizard-hotpath",
+        "vibe-pgo-c-buildindex"
+      ]
+    },
+    {
+      "orthogonal": true,
+      "ownership_overlap": "",
+      "same_lens": false,
+      "same_scope": true,
+      "same_target": false,
+      "workers": [
+        "vibe-pgo-a-wizard-hotpath",
+        "vibe-pgo-b-capright-lanes"
+      ]
+    },
+    {
+      "orthogonal": true,
+      "ownership_overlap": "",
+      "same_lens": false,
+      "same_scope": false,
+      "same_target": false,
+      "workers": [
+        "vibe-pgo-a-wizard-hotpath",
+        "social-pgo-v4"
+      ]
+    },
+    {
+      "orthogonal": true,
+      "ownership_overlap": "",
+      "same_lens": false,
+      "same_scope": true,
+      "same_target": false,
+      "workers": [
+        "vibe-pgo-a-wizard-hotpath",
+        "session-commons-proto"
+      ]
+    },
+    {
+      "orthogonal": true,
+      "ownership_overlap": "",
+      "same_lens": false,
+      "same_scope": false,
+      "same_target": false,
+      "workers": [
+        "vibe-pgo-c-buildindex",
+        "vibe-pgo-b-capright-lanes"
+      ]
+    },
+    {
+      "orthogonal": true,
+      "ownership_overlap": "",
+      "same_lens": false,
+      "same_scope": false,
+      "same_target": false,
+      "workers": [
+        "vibe-pgo-c-buildindex",
+        "social-pgo-v4"
+      ]
+    },
+    {
+      "orthogonal": true,
+      "ownership_overlap": "",
+      "same_lens": false,
+      "same_scope": false,
+      "same_target": false,
+      "workers": [
+        "vibe-pgo-c-buildindex",
+        "session-commons-proto"
+      ]
+    },
+    {
+      "orthogonal": true,
+      "ownership_overlap": "",
+      "same_lens": false,
+      "same_scope": false,
+      "same_target": false,
+      "workers": [
+        "vibe-pgo-b-capright-lanes",
+        "social-pgo-v4"
+      ]
+    },
+    {
+      "orthogonal": true,
+      "ownership_overlap": "",
+      "same_lens": false,
+      "same_scope": true,
+      "same_target": false,
+      "workers": [
+        "vibe-pgo-b-capright-lanes",
+        "session-commons-proto"
+      ]
+    },
+    {
+      "orthogonal": true,
+      "ownership_overlap": "",
+      "same_lens": false,
+      "same_scope": false,
+      "same_target": false,
+      "workers": [
+        "social-pgo-v4",
+        "session-commons-proto"
+      ]
+    }
+  ],
+  "policy": {
+    "allow_partial": false,
+    "reclaim_expired": true,
+    "require_distinct_lens": true,
+    "require_distinct_targets": true,
+    "same_worker_lease_renew": true
+  },
+  "schema": "t1c-orthogonal-assignment/1"
+}

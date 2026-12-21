@@ -1,6 +1,6 @@
 # Push + raw URL checklist — scene-runtime-docs (lineape/scene-runtime-docs, main)
 
-Status: v4 published at `0dd83570daea7642f096b61e5381423d4d45a727`; v5 staged at `d9abee09`; v6 refresh commit staged for a follow-up push | DOT-05: clean, public-safe only
+Status: v4 at `0dd83570daea7642f096b61e5381423d4d45a727`, v5 at `d9abee09`, v6 at `e2dc50526bb9e3caadfc74e1b3d6484434df0958` are live on public main; v7 refresh commit staged locally for the next push | DOT-05: clean, public-safe only
 
 ## Preconditions (operator)
 
@@ -138,3 +138,14 @@ Schemas + README), `mirror/social-pgo/` (template), `mirror/wayfinder-conformanc
 `mirror/bus-relay/` (sanitized relay modules), and `mirror/digests/MILESTONE-ROLLUP.md/.json`.
 After pushing, pin the resulting commit SHA and verify raw URLs for the new paths; `mirror/ENTRYPOINTS.md`
 is the canonical list of commit-pinned entrypoints.
+
+## v7 refresh additions (same push procedure)
+
+The v7 commit adds `mirror/nudge-cycler/`, `mirror/session-commons/`, `mirror/tweet-compact/`,
+`mirror/twitter-on-bus/`, `mirror/social-registry/`, `mirror/nested-pgo/`, `mirror/orthogonal-allocator/`,
+`mirror/simd-flatten/`; refreshes `mirror/social-pgo/` to template v4 and `mirror/fleet-hotline/` to template
+v3 + EXP-01 result + `exp-02/` prereg; adds 7 cheat cards and 7 JSON schemas (tweet-1, dm-1, profile-1,
+follow-1, transit-window-1, cache-peer-row-1, pgo-registry-1); updates `mirror/ENTRYPOINTS.md`,
+`mirror/README.md`, `mirror/STATUS.md`, `mirror/digests/INDEX.md`, `mirror/digests/MILESTONE-ROLLUP.md/.json`,
+`mirror/MANIFEST.json`, `mirror/SHA256SUMS`, root `SHA256SUMS`. After pushing, verify raw URLs for the new
+paths (mirror/ENTRYPOINTS.md lists them) and post the published-head ACK.

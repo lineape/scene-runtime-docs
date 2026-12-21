@@ -1,0 +1,28 @@
+{
+  "schema": "t1c-work-axes/1",
+  "lenses": ["speed", "correctness", "cost", "social", "science", "ops", "security", "docs"],
+  "targets": ["wizard", "oracle", "commons", "index", "pgo", "social-pgo", "hotline", "triage", "mirror", "relay"],
+  "scopes": ["core", "ops", "fleet", "upstream"],
+  "policy": {
+    "require_distinct_lens": true,
+    "require_distinct_targets": true,
+    "allow_partial": false,
+    "reclaim_expired": true,
+    "same_worker_lease_renew": true
+  },
+  "rotation_defaults": {
+    "window": 5,
+    "k": 3,
+    "lens_penalty": 0.35,
+    "target_penalty": 0.5,
+    "pair_penalty": 0.25,
+    "repeat_decay": 0.8,
+    "max_penalty": 0.95,
+    "orthogonal_pick": true
+  },
+  "integration": {
+    "nudge_cycler": "rotate --candidates <nudgers.json> --history <cycles.jsonl> --k 1 (or k=len(order)) before each cycle arm; record picks as the cycle order and feed picks into meta-PGO history",
+    "commons_auction": "score offers by relevance x freshness x cache_valid, then rotate --orthogonal-pick on (lens=lane, target=session_cluster) so consecutive auction windows surface different lanes/clusters",
+    "leases": "check --claims <claims.json> --leases <active-leases.json> --now <ISO> before assigning work; exit 2 on conflict"
+  }
+}

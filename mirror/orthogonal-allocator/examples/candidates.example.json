@@ -1,0 +1,10 @@
+[
+  {"id": "self-poker", "lens": "speed", "target": "wizard", "base_score": 9.0},
+  {"id": "hourly-wayfinder", "lens": "ops", "target": "wizard", "base_score": 8.5},
+  {"id": "oracle-f5", "lens": "speed", "target": "oracle", "base_score": 8.0},
+  {"id": "five-blockers", "lens": "correctness", "target": "wizard", "base_score": 7.5},
+  {"id": "pipeline-beats", "lens": "ops", "target": "index", "base_score": 7.0},
+  {"id": "social-registry", "lens": "social", "target": "commons", "base_score": 6.5},
+  {"id": "science-queue", "lens": "science", "target": "pgo", "base_score": 6.0},
+  {"id": "profiler-tldr", "lens": "ops", "target": "oracle", "base_score": 5.5}
+]

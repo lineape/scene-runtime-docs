@@ -4,38 +4,154 @@
   "title": "Social PGO edge exchange row",
   "description": "Metadata-only row describing one agent-to-agent exchange. No message bodies, prompts or transcripts.",
   "type": "object",
-  "required": ["ts", "from", "to", "kind", "bytes"],
+  "required": [
+    "ts",
+    "from",
+    "to",
+    "kind",
+    "bytes"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema": {"const": "social-edge-row/1"},
-    "ts": {"type": "string", "minLength": 1, "description": "ISO-8601 UTC timestamp"},
-    "from": {"type": "string", "minLength": 1, "description": "sender agent name"},
-    "to": {"type": "string", "minLength": 1, "description": "recipient agent name or group"},
-    "kind": {"enum": ["request", "result", "draft", "status", "verdict", "gather", "ping", "escalate", "other"]},
-    "bytes": {"type": "number", "minimum": 0, "description": "serialized envelope size in bytes"},
-    "outcome": {"type": "string", "description": "id linking rows that belong to one unit of work"},
-    "window": {"enum": ["baseline", "treatment"]},
-    "turns": {"type": "integer", "minimum": 0},
-    "idle": {"type": "boolean"},
-    "latency_sec": {"type": "number", "minimum": 0},
-    "pointer_only": {"type": "boolean"},
-    "expected_route": {"type": "boolean"},
-    "value": {"type": "number", "minimum": 0, "maximum": 1},
-    "closed": {"type": "boolean"},
-    "stale": {"type": "boolean"},
-    "violation": {"type": "integer", "minimum": 0, "description": "single-writer or protocol violations"},
-    "hard_gate_miss": {"type": "integer", "minimum": 0, "description": "hard gate misses"},
-    "true_gate": {"type": "boolean", "description": "for kind=escalate: whether escalation was a real gate"}
+    "schema": {
+      "const": "social-edge-row/1"
+    },
+    "ts": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ISO-8601 UTC timestamp"
+    },
+    "from": {
+      "type": "string",
+      "minLength": 1,
+      "description": "sender agent name"
+    },
+    "to": {
+      "type": "string",
+      "minLength": 1,
+      "description": "recipient agent name or group"
+    },
+    "kind": {
+      "enum": [
+        "request",
+        "result",
+        "draft",
+        "status",
+        "verdict",
+        "gather",
+        "ping",
+        "escalate",
+        "other"
+      ]
+    },
+    "bytes": {
+      "type": "number",
+      "minimum": 0,
+      "description": "serialized envelope size in bytes"
+    },
+    "outcome": {
+      "type": "string",
+      "description": "id linking rows that belong to one unit of work"
+    },
+    "window": {
+      "enum": [
+        "baseline",
+        "treatment"
+      ]
+    },
+    "turns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "idle": {
+      "type": "boolean"
+    },
+    "latency_sec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "pointer_only": {
+      "type": "boolean"
+    },
+    "expected_route": {
+      "type": "boolean"
+    },
+    "value": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "closed": {
+      "type": "boolean"
+    },
+    "stale": {
+      "type": "boolean"
+    },
+    "violation": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "single-writer or protocol violations"
+    },
+    "hard_gate_miss": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "hard gate misses"
+    },
+    "true_gate": {
+      "type": "boolean",
+      "description": "for kind=escalate: whether escalation was a real gate"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "optional row id used as audit lookup key"
+    },
+    "gate_event": {
+      "type": "boolean",
+      "description": "independent gate event flag for true-gate recall"
+    },
+    "escalated": {
+      "type": "boolean",
+      "description": "whether the gate event was escalated (defaults to kind==escalate)"
+    }
   },
   "not": {
     "anyOf": [
-      {"required": ["body"]},
-      {"required": ["message"]},
-      {"required": ["text"]},
-      {"required": ["content"]},
-      {"required": ["raw"]},
-      {"required": ["prompt"]},
-      {"required": ["transcript"]}
+      {
+        "required": [
+          "body"
+        ]
+      },
+      {
+        "required": [
+          "message"
+        ]
+      },
+      {
+        "required": [
+          "text"
+        ]
+      },
+      {
+        "required": [
+          "content"
+        ]
+      },
+      {
+        "required": [
+          "raw"
+        ]
+      },
+      {
+        "required": [
+          "prompt"
+        ]
+      },
+      {
+        "required": [
+          "transcript"
+        ]
+      }
     ]
   }
 }

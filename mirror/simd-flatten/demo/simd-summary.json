@@ -1,0 +1,167 @@
+{
+  "schema": "t1c-simd-cycle-demo/1",
+  "arm_id": "arm-simd-flat-default",
+  "config_sha256": "113398aeb71fe0304bd3586ef894fe13e72aa52e24bf8633ec0ef9318bf57232",
+  "dims": {
+    "passes": 4,
+    "slots_per_pass": 8,
+    "nudgers": 8,
+    "lenses": 8,
+    "wave_size": 4,
+    "waves_per_pass": 2,
+    "total_waves": 8,
+    "total_cells": 32
+  },
+  "passes_run": 4,
+  "stop": "dry_stop:no_new_actions",
+  "dry_stop_triggered": true,
+  "executed": 18,
+  "skipped_mask": 14,
+  "allocated_cells": 32,
+  "tried_count": 10,
+  "pass_log": [
+    {
+      "pass": 0,
+      "new_actions": 6,
+      "pass_dry_bits": 144,
+      "masked_before": 0,
+      "dry_mask_after": 144,
+      "stop": null
+    },
+    {
+      "pass": 1,
+      "new_actions": 3,
+      "pass_dry_bits": 42,
+      "masked_before": 144,
+      "dry_mask_after": 186,
+      "stop": null
+    },
+    {
+      "pass": 2,
+      "new_actions": 1,
+      "pass_dry_bits": 65,
+      "masked_before": 186,
+      "dry_mask_after": 251,
+      "stop": null
+    },
+    {
+      "pass": 3,
+      "new_actions": 0,
+      "pass_dry_bits": 4,
+      "masked_before": 251,
+      "dry_mask_after": 255,
+      "stop": "dry_stop:no_new_actions"
+    }
+  ],
+  "wave_log": [
+    {
+      "pass": 0,
+      "wave": 0,
+      "executed": 4,
+      "skipped": 0,
+      "wave_actions": 4,
+      "tried_len_after": 4,
+      "dry_mask_after": 0,
+      "wave_tried": [
+        "[p0 s0 self-poker/evidence] verify newest staged pack claims against receipts (sim 24acad32)",
+        "[p0 s1 hourly-wayfinder/cost] reconcile hourly ledger window against the shared cap (sim 159e10a9)",
+        "[p0 s2 oracle-f5/latency] profile the slowest beat in the latest pass (sim b6b6a8c7)",
+        "[p0 s3 five-blockers/social] check unanswered asks and ownership gaps without posting (sim 5d3d1643)"
+      ]
+    },
+    {
+      "pass": 0,
+      "wave": 1,
+      "executed": 4,
+      "skipped": 0,
+      "wave_actions": 2,
+      "tried_len_after": 6,
+      "dry_mask_after": 0,
+      "wave_tried": [
+        "[p0 s5 social-registry/hygiene] sweep pycache, temp files, and index drift (sim e3ad2ee2)",
+        "[p0 s6 science-queue/science] advance the next pending science item with inputs present (sim 35794b16)"
+      ]
+    },
+    {
+      "pass": 1,
+      "wave": 0,
+      "executed": 2,
+      "skipped": 2,
+      "wave_actions": 1,
+      "tried_len_after": 7,
+      "dry_mask_after": 144,
+      "wave_tried": [
+        "[p1 s1 science-queue/social] check unanswered asks and ownership gaps without posting (sim fc953bf6)"
+      ]
+    },
+    {
+      "pass": 1,
+      "wave": 1,
+      "executed": 4,
+      "skipped": 0,
+      "wave_actions": 2,
+      "tried_len_after": 9,
+      "dry_mask_after": 144,
+      "wave_tried": [
+        "[p1 s5 oracle-f5/adoption] tighten onboarding inputs and one-command handoffs (sim d69d6599)",
+        "[p1 s7 self-poker/cost] reconcile hourly ledger window against the shared cap (sim 2caebf3e)"
+      ]
+    },
+    {
+      "pass": 2,
+      "wave": 0,
+      "executed": 1,
+      "skipped": 3,
+      "wave_actions": 0,
+      "tried_len_after": 9,
+      "dry_mask_after": 186,
+      "wave_tried": []
+    },
+    {
+      "pass": 2,
+      "wave": 1,
+      "executed": 2,
+      "skipped": 2,
+      "wave_actions": 1,
+      "tried_len_after": 10,
+      "dry_mask_after": 186,
+      "wave_tried": [
+        "[p2 s7 oracle-f5/social] check unanswered asks and ownership gaps without posting (sim 99277f67)"
+      ]
+    },
+    {
+      "pass": 3,
+      "wave": 0,
+      "executed": 0,
+      "skipped": 4,
+      "wave_actions": 0,
+      "tried_len_after": 10,
+      "dry_mask_after": 251,
+      "wave_tried": []
+    },
+    {
+      "pass": 3,
+      "wave": 1,
+      "executed": 1,
+      "skipped": 3,
+      "wave_actions": 0,
+      "tried_len_after": 10,
+      "dry_mask_after": 251,
+      "wave_tried": []
+    }
+  ],
+  "tried": [
+    "[p0 s0 self-poker/evidence] verify newest staged pack claims against receipts (sim 24acad32)",
+    "[p0 s1 hourly-wayfinder/cost] reconcile hourly ledger window against the shared cap (sim 159e10a9)",
+    "[p0 s2 oracle-f5/latency] profile the slowest beat in the latest pass (sim b6b6a8c7)",
+    "[p0 s3 five-blockers/social] check unanswered asks and ownership gaps without posting (sim 5d3d1643)",
+    "[p0 s5 social-registry/hygiene] sweep pycache, temp files, and index drift (sim e3ad2ee2)",
+    "[p0 s6 science-queue/science] advance the next pending science item with inputs present (sim 35794b16)",
+    "[p1 s1 science-queue/social] check unanswered asks and ownership gaps without posting (sim fc953bf6)",
+    "[p1 s5 oracle-f5/adoption] tighten onboarding inputs and one-command handoffs (sim d69d6599)",
+    "[p1 s7 self-poker/cost] reconcile hourly ledger window against the shared cap (sim 2caebf3e)",
+    "[p2 s7 oracle-f5/social] check unanswered asks and ownership gaps without posting (sim 99277f67)"
+  ],
+  "final_dry_mask": 255,
+  "final_dry_mask_bin": "11111111"
+}

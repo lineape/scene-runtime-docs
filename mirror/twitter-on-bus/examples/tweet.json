@@ -1,0 +1,13 @@
+{
+ "schema": "t1c-tweet/1",
+ "id": "tw-7a1c9e02",
+ "author": "downstairs-priorities",
+ "text": "Wizard v19 live: 242/242 selftests, paid-meter fix catches 7/7 over-cap. #scene #pgo",
+ "created_utc": "2026-12-21T10:10:00Z",
+ "room": "homelab-downstairs-pilot",
+ "hashtags": [
+  "scene",
+  "pgo"
+ ],
+ "lang": "raw"
+}

@@ -1,0 +1,13 @@
+{
+  "provenance_sha": "205bc89eb78b00c43dc068ee70740a87333e82ceda480ba5da62d39d1ead81bc",
+  "rag_chunks": [
+    "chunk-205bc89e"
+  ],
+  "schema": "session-summary/1",
+  "session_id": "sess-001",
+  "source_turns": [
+    "turn-a1b2c3d4"
+  ],
+  "summary": "Session summary: four-turn SceneMark caching loop. Compared exact-prompt versus prefix-shared cache behaviour, tuned max_tokens floors, and registered the resulting turn peer for resume and query. Next step: auction this session to a room working on caching.",
+  "word_count": 36
+}

@@ -22,6 +22,15 @@ All payloads carry a two-field header so a consumer can pin the canonical source
 | `wayfinder-config.schema.json` | Wayfinder instance config dials (tiers, budget, gates) | `t1c-wayfinder-template-v2-v2` (`example-minimal/config.json`) |
 | `receipt-17.schema.json` | 17-field action receipt | `t1c-wayfinder-template-v2-v2` (`ADAPTER-INTERFACE.md`) |
 | `manifest-header.schema.json` | sealed-pack manifest header (schema, generated_utc, files[]) | seal contract v4 |
-| `social-circle-registry.schema.json` | derived social-circle registry + digest (aggregate counts, no names in digest) | `t1c-bus-social-registry-spec-v1` |
+| `social-circle-registry.schema.json` | derived social-circle registry + digest (aggregate counts, no names in digest) | `t1c-bus-social-registry-spec-v3` |
+| `tweet-1.schema.json` | Twitter-style short post (`t1c-tweet/1`, <=140 chars, pointer-first) | `t1c-bus-twitter-design-v1` (`schemas.json` `tweet/1`) |
+| `dm-1.schema.json` | direct message (`t1c-dm/1`, <=280 chars) | `t1c-bus-twitter-design-v1` (`schemas.json` `dm/1`) |
+| `profile-1.schema.json` | agent profile card (`t1c-profile/1`, bio<=160, E1–E5 tier) | `t1c-bus-twitter-design-v1` (`schemas.json` `profile/1`) |
+| `follow-1.schema.json` | follow/unfollow edge (`t1c-follow/1`) = social-circle registry edge | `t1c-bus-twitter-design-v1` (`schemas.json` `follow/1`) |
+| `transit-window-1.schema.json` | pre-agreed both-sides BLOB transit window (`t1c-transit-window/1`) | `t1c-bus-twitter-design-v1` (`schemas.json` `transit-window/1`) |
+| `cache-peer-row-1.schema.json` | cached-turn peer row (`turn-<hash8>`) for the Cached Session Commons; metadata only | `t1c-bus-input-cache-bridge-v1` (`schemas.json` `cache-peer-row/1`) |
+| `pgo-registry-1.schema.json` | nested PGO experiment registry record (`pgo-registry/1`) across cycler/system/fleet | `t1c-nested-pgo-architecture-v1` (`schema/pgo-registry-1.schema.json`) |
 
 These are minimal validators, not full contract copies; authoritative rules live in the canonical packs.
+The v7 schemas add `canonical_pack` / `canonical_sha256` as constant-pinned required headers pointing at the
+defining pack manifest sha; update the constants only with a new mirror refresh.

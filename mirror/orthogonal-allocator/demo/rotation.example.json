@@ -1,0 +1,199 @@
+{
+  "config": {
+    "k": 3,
+    "lens_penalty": 0.35,
+    "max_penalty": 0.95,
+    "orthogonal_pick": true,
+    "pair_penalty": 0.25,
+    "repeat_decay": 0.8,
+    "target_penalty": 0.5,
+    "window": 5
+  },
+  "decision_sha256": "58f16647406547bc275ea9875c6f7791d1d721dc388a3668587fe9acae7ff36b",
+  "history_used": [
+    {
+      "lens": "speed",
+      "target": "wizard"
+    },
+    {
+      "lens": "ops",
+      "target": "oracle"
+    },
+    {
+      "lens": "social",
+      "target": "commons"
+    }
+  ],
+  "picks": [
+    {
+      "adjusted_score": 6.0,
+      "base_score": 6.0,
+      "id": "science-queue",
+      "lens": "science",
+      "lens_density": 0.0,
+      "novelty_penalty": 0.0,
+      "pair_density": 0.0,
+      "scope": "global",
+      "target": "pgo",
+      "target_density": 0.0
+    },
+    {
+      "adjusted_score": 5.1,
+      "base_score": 7.5,
+      "id": "five-blockers",
+      "lens": "correctness",
+      "lens_density": 0.0,
+      "novelty_penalty": 0.32,
+      "pair_density": 0.0,
+      "scope": "global",
+      "target": "wizard",
+      "target_density": 0.64
+    },
+    {
+      "adjusted_score": 5.04,
+      "base_score": 7.0,
+      "id": "pipeline-beats",
+      "lens": "ops",
+      "lens_density": 0.8,
+      "novelty_penalty": 0.28,
+      "pair_density": 0.0,
+      "scope": "global",
+      "target": "index",
+      "target_density": 0.0
+    }
+  ],
+  "picks_orthogonal": true,
+  "schema": "t1c-rotation-decision/1",
+  "scored": [
+    {
+      "adjusted_score": 6.0,
+      "base_score": 6.0,
+      "id": "science-queue",
+      "lens": "science",
+      "lens_density": 0.0,
+      "novelty_penalty": 0.0,
+      "pair_density": 0.0,
+      "scope": "global",
+      "target": "pgo",
+      "target_density": 0.0
+    },
+    {
+      "adjusted_score": 5.1,
+      "base_score": 7.5,
+      "id": "five-blockers",
+      "lens": "correctness",
+      "lens_density": 0.0,
+      "novelty_penalty": 0.32,
+      "pair_density": 0.0,
+      "scope": "global",
+      "target": "wizard",
+      "target_density": 0.64
+    },
+    {
+      "adjusted_score": 5.04,
+      "base_score": 7.0,
+      "id": "pipeline-beats",
+      "lens": "ops",
+      "lens_density": 0.8,
+      "novelty_penalty": 0.28,
+      "pair_density": 0.0,
+      "scope": "global",
+      "target": "index",
+      "target_density": 0.0
+    },
+    {
+      "adjusted_score": 3.4,
+      "base_score": 8.5,
+      "id": "hourly-wayfinder",
+      "lens": "ops",
+      "lens_density": 0.8,
+      "novelty_penalty": 0.6,
+      "pair_density": 0.0,
+      "scope": "global",
+      "target": "wizard",
+      "target_density": 0.64
+    },
+    {
+      "adjusted_score": 3.008,
+      "base_score": 8.0,
+      "id": "oracle-f5",
+      "lens": "speed",
+      "lens_density": 0.64,
+      "novelty_penalty": 0.624,
+      "pair_density": 0.0,
+      "scope": "global",
+      "target": "oracle",
+      "target_density": 0.8
+    },
+    {
+      "adjusted_score": 2.664,
+      "base_score": 9.0,
+      "id": "self-poker",
+      "lens": "speed",
+      "lens_density": 0.64,
+      "novelty_penalty": 0.704,
+      "pair_density": 0.64,
+      "scope": "global",
+      "target": "wizard",
+      "target_density": 0.64
+    },
+    {
+      "adjusted_score": 0.66,
+      "base_score": 5.5,
+      "id": "profiler-tldr",
+      "lens": "ops",
+      "lens_density": 0.8,
+      "novelty_penalty": 0.88,
+      "pair_density": 0.8,
+      "scope": "global",
+      "target": "oracle",
+      "target_density": 0.8
+    },
+    {
+      "adjusted_score": 0.325,
+      "base_score": 6.5,
+      "id": "social-registry",
+      "lens": "social",
+      "lens_density": 1.0,
+      "novelty_penalty": 0.95,
+      "pair_density": 1.0,
+      "scope": "global",
+      "target": "commons",
+      "target_density": 1.0
+    }
+  ],
+  "skipped": [
+    {
+      "id": "hourly-wayfinder",
+      "reasons": [
+        "SHARED_LENS",
+        "SHARED_TARGET"
+      ]
+    },
+    {
+      "id": "oracle-f5",
+      "reasons": [
+        "NOT_SELECTED_K_FILLED"
+      ]
+    },
+    {
+      "id": "self-poker",
+      "reasons": [
+        "SHARED_TARGET"
+      ]
+    },
+    {
+      "id": "profiler-tldr",
+      "reasons": [
+        "SHARED_LENS"
+      ]
+    },
+    {
+      "id": "social-registry",
+      "reasons": [
+        "NOT_SELECTED_K_FILLED"
+      ]
+    }
+  ],
+  "underfilled": false
+}

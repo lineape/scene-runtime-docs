@@ -1,0 +1,21 @@
+{
+  "by_outcome": {
+    "BRANCH_ALLOWED": 1,
+    "DENIED": 1,
+    "HIT_EXACT": 1,
+    "HIT_PREFIX": 1,
+    "HIT_QUERY": 1,
+    "PREFIX_MISMATCH": 1
+  },
+  "cached_tokens_total": 10997,
+  "cost_usd_total": 0.0002,
+  "denied": 1,
+  "generated_utc": "2026-12-21T09:41:40Z",
+  "hit_rate": 0.6667,
+  "hits": 4,
+  "malformed_rows": 0,
+  "misses": 1,
+  "schema": "bus-cache-digest/1",
+  "total": 6,
+  "wall_ms_total": 93.0
+}

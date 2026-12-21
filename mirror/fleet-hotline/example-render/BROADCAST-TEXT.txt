@@ -1,0 +1,6 @@
+[FLEET-PLEBISCITE id=hotline-exp-002 | t1c TEST] Fleet-wide hotline retest — reply within 30 min (T+10 is the fast-listener stratum).
+1) Reply DIRECTLY to your originator/domain channel (NEVER post this reply on fleet-general) with ONE line:
+[FLEET-ACK id=hotline-exp-002 agent=<name> status=<ok|busy|blocked> vote=<A|B|C> checks=<pass|fail|skipped>]
+2) vote = canonical IR for the runtime: A=EDN, B=Starlark, C=other/abstain. checks=optional step 3 result.
+3) OPTIONAL (if you have Jev/local tools; <=$0.001 total): run a 4-question Jev anchor or 4 deterministic checks and set checks
+Rules: no reply-all; no secrets/private data; PUBLIC_DATA_ONLY; DOT-05=0. Window closes T+30 min; T+10 fast-listener stratum is reported separately. Do not forward on fleet-general.

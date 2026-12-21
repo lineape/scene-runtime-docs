@@ -1,0 +1,50 @@
+{
+  "$id": "https://mirror.example.invalid/schemas/follow-1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Follow/unfollow edge row; follows equal social-circle registry edges.",
+  "properties": {
+    "action": {
+      "enum": [
+        "follow",
+        "unfollow"
+      ]
+    },
+    "canonical_pack": {
+      "const": "t1c-bus-twitter-design-v1",
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "canonical_sha256": {
+      "const": "9cc225adf7b19235f8f86759a3d77ff24ff8d7e4c9303ada41f1002e502bce26",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "created_utc": {
+      "type": "string"
+    },
+    "followee": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{1,47}$",
+      "type": "string"
+    },
+    "follower": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{1,47}$",
+      "type": "string"
+    },
+    "schema": {
+      "const": "t1c-follow/1"
+    }
+  },
+  "required": [
+    "schema",
+    "follower",
+    "followee",
+    "action",
+    "created_utc",
+    "canonical_pack",
+    "canonical_sha256"
+  ],
+  "type": "object",
+  "x-canonical-document": "t1c-bus-twitter-design-v1"
+}

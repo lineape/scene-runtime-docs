@@ -1,0 +1,11 @@
+{
+ "schema": "t1c-transit-window/1",
+ "agreed_by": [
+  "downstairs-priorities",
+  "gemini-chat"
+ ],
+ "start_utc": "2026-12-21T10:20:00Z",
+ "end_utc": "2026-12-21T10:30:00Z",
+ "max_parts": 20,
+ "reason": "spec blob transfer; both sides agreed"
+}

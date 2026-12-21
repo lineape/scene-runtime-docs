@@ -1,0 +1,6 @@
+{"cached_tokens": 0, "cost_usd": 0.0, "outcome": "HIT_QUERY", "schema": "cache-rpc-row/1", "wall_ms": 1.0}
+{"cached_tokens": 997, "cost_usd": 0.0, "outcome": "HIT_EXACT", "schema": "cache-rpc-row/1", "wall_ms": 3.0}
+{"cached_tokens": 0, "cost_usd": 0.0, "outcome": "PREFIX_MISMATCH", "schema": "cache-rpc-row/1", "wall_ms": 1.5}
+{"cached_tokens": 5000, "cost_usd": 0.0001, "outcome": "HIT_PREFIX", "schema": "cache-rpc-row/1", "wall_ms": 42.0}
+{"cached_tokens": 5000, "cost_usd": 0.0001, "outcome": "BRANCH_ALLOWED", "schema": "cache-rpc-row/1", "wall_ms": 45.0}
+{"cached_tokens": 0, "cost_usd": 0.0, "outcome": "DENIED", "schema": "cache-rpc-row/1", "wall_ms": 0.5}

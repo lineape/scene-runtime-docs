@@ -1,12 +1,12 @@
 {
-  "bundle": "Downstairs R&D Public Mirror Bundle v6 refresh",
+  "bundle": "Downstairs R&D Public Mirror Bundle v7 refresh",
   "files": [
     {
-      "bytes": 4020,
-      "origin": "authored (v6)",
+      "bytes": 6831,
+      "origin": "authored (v7 revision)",
       "origin_sha256": null,
       "path": "ENTRYPOINTS.md",
-      "sha256": "5b9970b6b36edb2a7dc924aa51be3073e3c8f01facff230411a74b037523018b",
+      "sha256": "af5f707100a9940e4fa5b73b7b94a4200d874a8052d32792c03cf1624ca021a0",
       "status": "measured"
     },
     {
@@ -18,19 +18,20 @@
       "status": "open"
     },
     {
-      "bytes": 14934,
-      "origin": "authored (v5 revision) (v6 revision)",
+      "bytes": 17219,
+      "origin": "authored (v7 revision)",
       "origin_sha256": null,
       "path": "README.md",
-      "sha256": "249fd12768c7a4fddf046657cb35fb3f58d77c7e8fec3086287b86613e4cca2a",
+      "sha256": "0a09940e4dab388fe67f4d14c1a2e52d22236e939ad450209b437e6779e19624",
       "status": "measured"
     },
     {
-      "bytes": 22526,
+      "bytes": 26770,
+      "caveat": "v7 revision",
       "origin": "authored (v5 revision) (v6 revision)",
       "origin_sha256": null,
       "path": "STATUS.md",
-      "sha256": "918afc7c6920a7acfb60d114b681822773e2ed45a1908b5e0cfaf4d21cb0c133",
+      "sha256": "09dfcfe834ed27157604e22a813c0dd154de18b90c8ababbce4c3be2a8755f2e",
       "status": "measured"
     },
     {
@@ -74,11 +75,11 @@
       "status": "measured"
     },
     {
-      "bytes": 1598,
-      "origin": "authored (v6 cheat card)",
+      "bytes": 2614,
+      "origin": "authored (v7 revision)",
       "origin_sha256": null,
       "path": "cheat-cards/README.md",
-      "sha256": "b4e23310d271e90a5115f64b9454bd46e229c90e1be41f7b047d6a8e96d9268d",
+      "sha256": "bbac10b726bb4bc5fd946a4af9a3626b537d36462ac35c2aff5a0acacb43d9fd",
       "status": "measured"
     },
     {
@@ -98,11 +99,35 @@
       "status": "measured"
     },
     {
+      "bytes": 2589,
+      "origin": "authored (v7)",
+      "origin_sha256": null,
+      "path": "cheat-cards/nested-pgo.md",
+      "sha256": "cd632e9037c793958f27e7735e2221240a46322c779d92de0249ea0ee7abe46f",
+      "status": "measured"
+    },
+    {
+      "bytes": 3119,
+      "origin": "authored (v7)",
+      "origin_sha256": null,
+      "path": "cheat-cards/nudge-cycler.md",
+      "sha256": "ab68765874b620202016e341e5132eccf7cc126ecafc7391c244518f1e678c18",
+      "status": "measured"
+    },
+    {
       "bytes": 2409,
       "origin": "authored (v6 cheat card)",
       "origin_sha256": null,
       "path": "cheat-cards/oracle-and-blockers.md",
       "sha256": "b364d730868fa271b6c7c2feb3a12508afb0df6d7ac1e47b1292621ff80c9cd5",
+      "status": "measured"
+    },
+    {
+      "bytes": 2846,
+      "origin": "authored (v7)",
+      "origin_sha256": null,
+      "path": "cheat-cards/orthogonal-allocator.md",
+      "sha256": "d680406b8e5e759d3143af78e69b88927eb8cc1b9fffb879276a6255d562e8d9",
       "status": "measured"
     },
     {
@@ -122,11 +147,35 @@
       "status": "measured"
     },
     {
-      "bytes": 3124,
-      "origin": "authored (v6 cheat card)",
+      "bytes": 3422,
+      "origin": "authored (v7)",
+      "origin_sha256": null,
+      "path": "cheat-cards/session-commons.md",
+      "sha256": "556c08f596af02a6d378ce937d55d30146cd356d8403fd43364481cf0b25cc44",
+      "status": "measured"
+    },
+    {
+      "bytes": 2519,
+      "origin": "authored (v7)",
+      "origin_sha256": null,
+      "path": "cheat-cards/simd-flatten.md",
+      "sha256": "57fa5a903ab06a40f15be77ff3981589fd8a8194c15679a134c5cce6aec60e05",
+      "status": "measured"
+    },
+    {
+      "bytes": 3498,
+      "origin": "authored (v7 revision)",
       "origin_sha256": null,
       "path": "cheat-cards/social-pgo.md",
-      "sha256": "59aab0a1b43a4a7e13a5301932683cb94f6b01a4819aece1b4b0ad46c313087f",
+      "sha256": "21d48f4ea69ef925b92dab98bbf47d1835079f77dbf966d6f8b82da40eba1fa9",
+      "status": "measured"
+    },
+    {
+      "bytes": 2423,
+      "origin": "authored (v7)",
+      "origin_sha256": null,
+      "path": "cheat-cards/social-registry.md",
+      "sha256": "146804153f48d7218f03f59ddf93d616ba50026375685fbb1f4fcd087a47fe89",
       "status": "measured"
     },
     {
@@ -135,6 +184,14 @@
       "origin_sha256": null,
       "path": "cheat-cards/time-ladder.md",
       "sha256": "9c27902bb2ba20ebb979138f0f8dd467e08a8d41ced6ca0d4b5b2ae13844e30e",
+      "status": "measured"
+    },
+    {
+      "bytes": 2961,
+      "origin": "authored (v7)",
+      "origin_sha256": null,
+      "path": "cheat-cards/twitter-on-bus.md",
+      "sha256": "5f35e9066000dd1d56f7f0d39a4734f0febb2958829bb8ea6925deba6c709e83",
       "status": "measured"
     },
     {
@@ -170,27 +227,27 @@
       "status": "measured"
     },
     {
-      "bytes": 5011,
-      "origin": "t1c-bus-digest-pack-v2/INDEX.md (title line updated to v2) (v6 revision)",
+      "bytes": 6069,
+      "origin": "authored (v7 revision)",
       "origin_sha256": "7883b5a208dbde7a6d9c5d2c6f6cab70836896f76592042cf98243b8e7ac079c",
       "path": "digests/INDEX.md",
-      "sha256": "86584eb04afd08108e09f1aa2b3603f5c989e852971c53480efca180dc08b03f",
+      "sha256": "806b9697ad0059f85457d68d6acff3ed2fc4657669c804081535e8ebf29f9e14",
       "status": "measured"
     },
     {
-      "bytes": 1859,
-      "origin": "authored (v6 milestone rollup)",
+      "bytes": 2188,
+      "origin": "authored (v7 revision)",
       "origin_sha256": null,
       "path": "digests/MILESTONE-ROLLUP.json",
-      "sha256": "7836264ffe3329e271b72e39750e7be8524c6e36693d6ab811afd30fc60ac9eb",
+      "sha256": "fbfa41159965164138fde3fc096e14758a4af15e31ff4da3b5097d0931b55ecb",
       "status": "measured"
     },
     {
-      "bytes": 4402,
-      "origin": "authored (v6 milestone rollup)",
+      "bytes": 10373,
+      "origin": "authored (v7 revision)",
       "origin_sha256": null,
       "path": "digests/MILESTONE-ROLLUP.md",
-      "sha256": "a5e8a55e6c6f6af47e79fa3b40aa629c16ebbfed5ef3688fed37d57ab63526dc",
+      "sha256": "3216940eb2cd2c3aa3d3341b33c11ab03c0231e312a5d2c400d2f9556a2c4b7d",
       "status": "measured"
     },
     {
@@ -226,19 +283,11 @@
       "status": "measured"
     },
     {
-      "bytes": 11214,
-      "origin": "fleet-hotline template + EXP-01 result (v7)",
-      "origin_sha256": null,
-      "path": "fleet-hotline/PRE-REGISTRATION-FLEET-HOTLINE-EXP-01.json",
-      "sha256": "5963d026d5b12fcbd6c006c9bd52a33d84f46cd7751b9d8d50741d9f32798d7c",
-      "status": "measured"
-    },
-    {
-      "bytes": 4402,
-      "origin": "fleet-hotline template + EXP-01 result (v7)",
-      "origin_sha256": null,
+      "bytes": 4554,
+      "origin": "t1c-fleet-hotline-template-v3/README.md",
+      "origin_sha256": "80f3055978f9dbb293c57c13f36df417dadeabbdeeaa3cbe1fa2ddbb61136641",
       "path": "fleet-hotline/README.md",
-      "sha256": "96b954905ef8796927ccb4debfd072b54886a3f5eba9ee1c7ff6d936da7639ee",
+      "sha256": "80f3055978f9dbb293c57c13f36df417dadeabbdeeaa3cbe1fa2ddbb61136641",
       "status": "measured"
     },
     {
@@ -247,22 +296,6 @@
       "origin_sha256": null,
       "path": "fleet-hotline/REMINDER-TEMPLATE.txt",
       "sha256": "cf462fa533ad9272cf5ec71ad489fc9328ccaf4a60895a15fd9cc1c61e9cd16e",
-      "status": "measured"
-    },
-    {
-      "bytes": 5744,
-      "origin": "fleet-hotline template + EXP-01 result (v7)",
-      "origin_sha256": null,
-      "path": "fleet-hotline/RESULT-HOTLINE-EXP-01.json",
-      "sha256": "2751df92a17dc997282cd930d878628bb3d3689108c0d27d20ee77d217145d9a",
-      "status": "measured"
-    },
-    {
-      "bytes": 2054,
-      "origin": "fleet-hotline template + EXP-01 result (v7)",
-      "origin_sha256": null,
-      "path": "fleet-hotline/RESULT-HOTLINE-EXP-01.md",
-      "sha256": "292aa9f92a0e980655a8c87ecf4fce9aea304b69f57baa082b841977dfd63dbb",
       "status": "measured"
     },
     {
@@ -282,6 +315,86 @@
       "status": "measured"
     },
     {
+      "bytes": 769,
+      "origin": "t1c-fleet-hotline-template-v3/example-render/BROADCAST-TEXT.txt",
+      "origin_sha256": "6af3c15f969bdefcb858280b98d109dac39cee008ef67110b483916857ee978c",
+      "path": "fleet-hotline/example-render/BROADCAST-TEXT.txt",
+      "sha256": "6af3c15f969bdefcb858280b98d109dac39cee008ef67110b483916857ee978c",
+      "status": "measured"
+    },
+    {
+      "bytes": 297,
+      "origin": "t1c-fleet-hotline-template-v3/example-render/REMINDER-TEXT.txt",
+      "origin_sha256": "5e979ad61123270a32e54e9db946c13246bcf3d1661e5d4e8f0f5b5de91971a6",
+      "path": "fleet-hotline/example-render/REMINDER-TEXT.txt",
+      "sha256": "5e979ad61123270a32e54e9db946c13246bcf3d1661e5d4e8f0f5b5de91971a6",
+      "status": "measured"
+    },
+    {
+      "bytes": 882,
+      "origin": "t1c-fleet-hotline-exp-plan-v3/BROADCAST-TEXT.txt",
+      "origin_sha256": "07d011a04140c908a3ed13d03814a53cb198e3ac5ed012bd4c266e019dc16839",
+      "path": "fleet-hotline/exp-02/BROADCAST-TEXT.txt",
+      "sha256": "07d011a04140c908a3ed13d03814a53cb198e3ac5ed012bd4c266e019dc16839",
+      "status": "projected"
+    },
+    {
+      "bytes": 1733,
+      "origin": "t1c-fleet-hotline-exp-plan-v3/COLLECTOR-CONFIG.json",
+      "origin_sha256": "67a8e70a8faaed46244c7b49e25007b2219f97cf2e825042f71527cec616adf5",
+      "path": "fleet-hotline/exp-02/COLLECTOR-CONFIG.json",
+      "sha256": "67a8e70a8faaed46244c7b49e25007b2219f97cf2e825042f71527cec616adf5",
+      "status": "projected"
+    },
+    {
+      "bytes": 11732,
+      "origin": "t1c-fleet-hotline-exp-plan-v3/PRE-REGISTRATION-FLEET-HOTLINE-EXP-02.json",
+      "origin_sha256": "423b189d082a1e14593418e084471001f962bcd9d2821062f9b2e56eb8d05e1c",
+      "path": "fleet-hotline/exp-02/PRE-REGISTRATION-FLEET-HOTLINE-EXP-02.json",
+      "sha256": "423b189d082a1e14593418e084471001f962bcd9d2821062f9b2e56eb8d05e1c",
+      "status": "projected"
+    },
+    {
+      "bytes": 3252,
+      "origin": "t1c-fleet-hotline-exp-plan-v3/README.md",
+      "origin_sha256": "f8f6cc2fdef5c8657d6627678da2e86d987a303195bf1aceb3e6a6bb2b68ede4",
+      "path": "fleet-hotline/exp-02/README.md",
+      "sha256": "f8f6cc2fdef5c8657d6627678da2e86d987a303195bf1aceb3e6a6bb2b68ede4",
+      "status": "projected"
+    },
+    {
+      "bytes": 306,
+      "origin": "t1c-fleet-hotline-exp-plan-v3/REMINDER-TEXT-T15.txt",
+      "origin_sha256": "8bd13deecdff9ee8b221b790c6ccb8e04f9d72518167e65dc861203bd3f71b14",
+      "path": "fleet-hotline/exp-02/REMINDER-TEXT-T15.txt",
+      "sha256": "8bd13deecdff9ee8b221b790c6ccb8e04f9d72518167e65dc861203bd3f71b14",
+      "status": "projected"
+    },
+    {
+      "bytes": 305,
+      "origin": "t1c-fleet-hotline-exp-plan-v3/REMINDER-TEXT-T5.txt",
+      "origin_sha256": "0e8ad236147f8c157c5d78c61982c610236fd4c565a88ae49792c28b6f00b1c4",
+      "path": "fleet-hotline/exp-02/REMINDER-TEXT-T5.txt",
+      "sha256": "0e8ad236147f8c157c5d78c61982c610236fd4c565a88ae49792c28b6f00b1c4",
+      "status": "projected"
+    },
+    {
+      "bytes": 3439,
+      "origin": "t1c-fleet-hotline-exp-plan-v3/RUNBOOK.md",
+      "origin_sha256": "ca1ff6be88755286b92498fa29d2542690bf2792102f8474cab1bd4f5c8379d6",
+      "path": "fleet-hotline/exp-02/RUNBOOK.md",
+      "sha256": "ca1ff6be88755286b92498fa29d2542690bf2792102f8474cab1bd4f5c8379d6",
+      "status": "projected"
+    },
+    {
+      "bytes": 8050,
+      "origin": "t1c-fleet-hotline-exp-plan-v3/exp002_check.py",
+      "origin_sha256": "ebad5d29b6937e3178ca8d3a175195ff226873e75d5571492a9dab9032ab9f60",
+      "path": "fleet-hotline/exp-02/exp002_check.py",
+      "sha256": "ebad5d29b6937e3178ca8d3a175195ff226873e75d5571492a9dab9032ab9f60",
+      "status": "projected"
+    },
+    {
       "bytes": 36527,
       "origin": "fleet-hotline template + EXP-01 result (v7)",
       "origin_sha256": null,
@@ -295,6 +408,46 @@
       "origin_sha256": null,
       "path": "fleet-hotline/hotline_template.py",
       "sha256": "d73164ef7b993cb0a14a1d6ff8d29d67b19824b793e34bb3795fb757f070b3f3",
+      "status": "measured"
+    },
+    {
+      "bytes": 770,
+      "origin": "t1c-fleet-hotline-template-v3/result/BROADCAST-TEXT-exp01.txt",
+      "origin_sha256": "71c8ee7871e0c51d0772eea03174a1ae66109a51295005a8df69dd27c7ad2dc9",
+      "path": "fleet-hotline/result/BROADCAST-TEXT-exp01.txt",
+      "sha256": "71c8ee7871e0c51d0772eea03174a1ae66109a51295005a8df69dd27c7ad2dc9",
+      "status": "measured"
+    },
+    {
+      "bytes": 11214,
+      "origin": "t1c-fleet-hotline-template-v3/result/PRE-REGISTRATION-FLEET-HOTLINE-EXP-01.json",
+      "origin_sha256": "5963d026d5b12fcbd6c006c9bd52a33d84f46cd7751b9d8d50741d9f32798d7c",
+      "path": "fleet-hotline/result/PRE-REGISTRATION-FLEET-HOTLINE-EXP-01.json",
+      "sha256": "5963d026d5b12fcbd6c006c9bd52a33d84f46cd7751b9d8d50741d9f32798d7c",
+      "status": "measured"
+    },
+    {
+      "bytes": 298,
+      "origin": "t1c-fleet-hotline-template-v3/result/REMINDER-TEXT-exp01.txt",
+      "origin_sha256": "41bc335cd5fec12a509da0578d766cc7fe424c2ac3057797d65a7491fe45a6d7",
+      "path": "fleet-hotline/result/REMINDER-TEXT-exp01.txt",
+      "sha256": "41bc335cd5fec12a509da0578d766cc7fe424c2ac3057797d65a7491fe45a6d7",
+      "status": "measured"
+    },
+    {
+      "bytes": 5744,
+      "origin": "t1c-fleet-hotline-template-v3/result/hotline-exp-result-exp01.json",
+      "origin_sha256": "2751df92a17dc997282cd930d878628bb3d3689108c0d27d20ee77d217145d9a",
+      "path": "fleet-hotline/result/hotline-exp-result-exp01.json",
+      "sha256": "2751df92a17dc997282cd930d878628bb3d3689108c0d27d20ee77d217145d9a",
+      "status": "measured"
+    },
+    {
+      "bytes": 2054,
+      "origin": "t1c-fleet-hotline-template-v3/result/hotline-exp-result-exp01.md",
+      "origin_sha256": "292aa9f92a0e980655a8c87ecf4fce9aea304b69f57baa082b841977dfd63dbb",
+      "path": "fleet-hotline/result/hotline-exp-result-exp01.md",
+      "sha256": "292aa9f92a0e980655a8c87ecf4fce9aea304b69f57baa082b841977dfd63dbb",
       "status": "measured"
     },
     {
@@ -370,6 +523,254 @@
       "status": "measured"
     },
     {
+      "bytes": 18973,
+      "origin": "t1c-nested-pgo-architecture-v1/DESIGN.md",
+      "origin_sha256": "7893074454daf5c77ddbd3ebaadc742a094e075677cabb1f9da5ca8442c089c1",
+      "path": "nested-pgo/DESIGN.md",
+      "sha256": "7893074454daf5c77ddbd3ebaadc742a094e075677cabb1f9da5ca8442c089c1",
+      "status": "measured"
+    },
+    {
+      "bytes": 3765,
+      "origin": "t1c-nested-pgo-architecture-v1/README.md",
+      "origin_sha256": "96c3de0ed7440ed754e4c1e110037369839cd361eb38260300d44f179a9a3d29",
+      "path": "nested-pgo/README.md",
+      "sha256": "96c3de0ed7440ed754e4c1e110037369839cd361eb38260300d44f179a9a3d29",
+      "status": "measured"
+    },
+    {
+      "bytes": 3223,
+      "origin": "t1c-nested-pgo-architecture-v1/config/nested-pgo.config.example.json",
+      "origin_sha256": "7655aa84739f5e3ab9acde68c63fe7c553d7b249672c63de55e2e737076aaa1c",
+      "path": "nested-pgo/config/nested-pgo.config.example.json",
+      "sha256": "7655aa84739f5e3ab9acde68c63fe7c553d7b249672c63de55e2e737076aaa1c",
+      "status": "measured"
+    },
+    {
+      "bytes": 1360,
+      "origin": "t1c-nested-pgo-architecture-v1/examples/digest.example.json",
+      "origin_sha256": "df75942f5bed48320f90a951e94865ad2e7d55f767e3adc9d3c381ebfb288897",
+      "path": "nested-pgo/examples/digest.example.json",
+      "sha256": "df75942f5bed48320f90a951e94865ad2e7d55f767e3adc9d3c381ebfb288897",
+      "status": "measured"
+    },
+    {
+      "bytes": 5587,
+      "origin": "t1c-nested-pgo-architecture-v1/examples/registry.example.json",
+      "origin_sha256": "e574565d686f55d26e785d28c262e2db3c62006ca5fa3b3c07d09fc0583c40c3",
+      "path": "nested-pgo/examples/registry.example.json",
+      "sha256": "e574565d686f55d26e785d28c262e2db3c62006ca5fa3b3c07d09fc0583c40c3",
+      "status": "measured"
+    },
+    {
+      "bytes": 7954,
+      "origin": "t1c-nested-pgo-architecture-v1/scenes/NESTED-PGO.scene.md",
+      "origin_sha256": "c34e966744e02edd5553846da8cf6497dddec21a3d1fb233f37d72b429b69175",
+      "path": "nested-pgo/scenes/NESTED-PGO.scene.md",
+      "sha256": "c34e966744e02edd5553846da8cf6497dddec21a3d1fb233f37d72b429b69175",
+      "status": "measured"
+    },
+    {
+      "bytes": 6820,
+      "origin": "t1c-nested-pgo-architecture-v1/schema/metrics-taxonomy.json",
+      "origin_sha256": "93a676e4e0b7e2ff30dda19a1dcabf967981da644d32e16f1f6b7fab777e5429",
+      "path": "nested-pgo/schema/metrics-taxonomy.json",
+      "sha256": "93a676e4e0b7e2ff30dda19a1dcabf967981da644d32e16f1f6b7fab777e5429",
+      "status": "measured"
+    },
+    {
+      "bytes": 2566,
+      "origin": "t1c-nested-pgo-architecture-v1/schema/pgo-digest-1.schema.json",
+      "origin_sha256": "baf8cfbe8495fe0d77bd7de8d53a0888bebf37863d00e3b859c3ae2f3c136692",
+      "path": "nested-pgo/schema/pgo-digest-1.schema.json",
+      "sha256": "baf8cfbe8495fe0d77bd7de8d53a0888bebf37863d00e3b859c3ae2f3c136692",
+      "status": "measured"
+    },
+    {
+      "bytes": 1138,
+      "origin": "t1c-nested-pgo-architecture-v1/schema/pgo-metrics-1.schema.json",
+      "origin_sha256": "24895b3c77ef0240792c73d1f344b7e058c29bab2332cfbe2dd8b4323f2b6a55",
+      "path": "nested-pgo/schema/pgo-metrics-1.schema.json",
+      "sha256": "24895b3c77ef0240792c73d1f344b7e058c29bab2332cfbe2dd8b4323f2b6a55",
+      "status": "measured"
+    },
+    {
+      "bytes": 3238,
+      "origin": "t1c-nested-pgo-architecture-v1/schema/pgo-registry-1.schema.json",
+      "origin_sha256": "5b6b01c83d1ad328bd37ed8cd53931470d6be28cc04331a47d887e8d1e5d4c8f",
+      "path": "nested-pgo/schema/pgo-registry-1.schema.json",
+      "sha256": "5b6b01c83d1ad328bd37ed8cd53931470d6be28cc04331a47d887e8d1e5d4c8f",
+      "status": "measured"
+    },
+    {
+      "bytes": 26365,
+      "origin": "t1c-nested-pgo-architecture-v1/tools/nested_pgo_lint.py",
+      "origin_sha256": "e15708d99e0f128c5492e3b08719a1f91ce69deb8bd237743928888d955ccdd9",
+      "path": "nested-pgo/tools/nested_pgo_lint.py",
+      "sha256": "e15708d99e0f128c5492e3b08719a1f91ce69deb8bd237743928888d955ccdd9",
+      "status": "measured"
+    },
+    {
+      "bytes": 15191,
+      "origin": "t1c-nudge-cycler-v2-v2/NUDGE-CYCLER.scene.md",
+      "origin_sha256": "d500b0ac456dff5541130a5240d24213cacc4309d7b9341fd6c85d741c517705",
+      "path": "nudge-cycler/NUDGE-CYCLER.scene.md",
+      "sha256": "d500b0ac456dff5541130a5240d24213cacc4309d7b9341fd6c85d741c517705",
+      "status": "measured"
+    },
+    {
+      "bytes": 11823,
+      "origin": "t1c-nudge-cycler-v2-v2/README.md",
+      "origin_sha256": "050a882f8cd49cb148c6f63480addc97f672c77acc9925eb17b9ef29d18a784c",
+      "path": "nudge-cycler/README.md",
+      "sha256": "22d05731a352478cd07c84c298e65278b41cd4f6825b6b8ef0fae95f0a8792c5",
+      "status": "measured"
+    },
+    {
+      "bytes": 10962,
+      "origin": "t1c-nudge-cycler-v2-v2/nudge-cycler-3pass-rotated.js",
+      "origin_sha256": "700b212db0656dbb4acd72da2474b9f2ca1e0ed5c40ad2dc4b5679e07de75a84",
+      "path": "nudge-cycler/nudge-cycler-3pass-rotated.js",
+      "sha256": "e4a463667c52a9fa48e2e474684d907f42d9d90a7083a99cf8ef1028f8584f00",
+      "status": "measured"
+    },
+    {
+      "bytes": 6245,
+      "origin": "t1c-nudge-cycler-v2-v2/nudge-cycler-3pass.config.json",
+      "origin_sha256": "b470386a346e1cae6fe5a21083e65ef7352afa8ecd28af0e9e6c0496918f0c1a",
+      "path": "nudge-cycler/nudge-cycler-3pass.config.json",
+      "sha256": "90b3511279fe341eea30b78c18b5fc356fb31c757385bccc131644b0a48824e1",
+      "status": "measured"
+    },
+    {
+      "bytes": 5587,
+      "origin": "t1c-nudge-cycler-v2-v2/nudge-cycler.config.json",
+      "origin_sha256": "58359b130d2d3606dd54935deeae9595edbfc8caa560c8cda70b63417847c367",
+      "path": "nudge-cycler/nudge-cycler.config.json",
+      "sha256": "3d3fdd9ff338dc8139ed5534b3c438335f73ac0132fcc992c99c4e04e8367f5d",
+      "status": "measured"
+    },
+    {
+      "bytes": 48206,
+      "origin": "t1c-nudge-cycler-v2-v2/nudge_cycler.py",
+      "origin_sha256": "b3e80d2f95e0c160b8209bcf4915e11971cfac8ed63a7a77b85a27b032b0d42a",
+      "path": "nudge-cycler/nudge_cycler.py",
+      "sha256": "b3e80d2f95e0c160b8209bcf4915e11971cfac8ed63a7a77b85a27b032b0d42a",
+      "status": "measured"
+    },
+    {
+      "bytes": 21246,
+      "origin": "t1c-nudge-cycler-v2-v2/nudge_cycler_workflow_gen.py",
+      "origin_sha256": "3881db6b415e72e965c82d0402a16c07b1be94424b19a24b74de5cd763d946ea",
+      "path": "nudge-cycler/nudge_cycler_workflow_gen.py",
+      "sha256": "57e3fcf2fba41476061e6d9788d2ee900360539c0b4e4a6f394dfdbe4663d81e",
+      "status": "measured"
+    },
+    {
+      "bytes": 12402,
+      "origin": "t1c-nudge-cycler-v2-v2/workflow-template.js",
+      "origin_sha256": "8836adccc4a0cec5e85a94d7a7650d6779698604972fa41d296624cffa483b74",
+      "path": "nudge-cycler/workflow-template.js",
+      "sha256": "8836adccc4a0cec5e85a94d7a7650d6779698604972fa41d296624cffa483b74",
+      "status": "measured"
+    },
+    {
+      "bytes": 6728,
+      "origin": "t1c-orthogonal-work-allocator-v1/README.md",
+      "origin_sha256": "a67ed3aac39d3634c7eebaa74084a1ec2535e9ae0903f2375b050bec32ea0364",
+      "path": "orthogonal-allocator/README.md",
+      "sha256": "a67ed3aac39d3634c7eebaa74084a1ec2535e9ae0903f2375b050bec32ea0364",
+      "status": "measured"
+    },
+    {
+      "bytes": 2210,
+      "origin": "t1c-orthogonal-work-allocator-v1/REPORT.md",
+      "origin_sha256": "8b87703ac48a19c977d63cba4de891490d4bb52a12ae5b603a7c57fc209c4e19",
+      "path": "orthogonal-allocator/REPORT.md",
+      "sha256": "8b87703ac48a19c977d63cba4de891490d4bb52a12ae5b603a7c57fc209c4e19",
+      "status": "measured"
+    },
+    {
+      "bytes": 1259,
+      "origin": "t1c-orthogonal-work-allocator-v1/allocator.config.json",
+      "origin_sha256": "fb36b524a5dc9a4b04db5c57fcc898a1333bde954013bc92d398c7019878caf6",
+      "path": "orthogonal-allocator/allocator.config.json",
+      "sha256": "fb36b524a5dc9a4b04db5c57fcc898a1333bde954013bc92d398c7019878caf6",
+      "status": "measured"
+    },
+    {
+      "bytes": 5259,
+      "origin": "t1c-orthogonal-work-allocator-v1/demo/assignment.example.json",
+      "origin_sha256": "a7f68a21fee466580de43a9dccc8a7ed9e7fde2aba681db46adffb37bb3cf497",
+      "path": "orthogonal-allocator/demo/assignment.example.json",
+      "sha256": "a7f68a21fee466580de43a9dccc8a7ed9e7fde2aba681db46adffb37bb3cf497",
+      "status": "measured"
+    },
+    {
+      "bytes": 1304,
+      "origin": "t1c-orthogonal-work-allocator-v1/demo/check.example.json",
+      "origin_sha256": "40b9407592e11100ab8014cf0488c909422b640a50b4cc7d08e4cbede1e8c88f",
+      "path": "orthogonal-allocator/demo/check.example.json",
+      "sha256": "40b9407592e11100ab8014cf0488c909422b640a50b4cc7d08e4cbede1e8c88f",
+      "status": "measured"
+    },
+    {
+      "bytes": 4279,
+      "origin": "t1c-orthogonal-work-allocator-v1/demo/rotation.example.json",
+      "origin_sha256": "b3f3bc28c3b99bf9abc28430aa4206e4b4fefa03072c3d3553bc04a4fd1e9ada",
+      "path": "orthogonal-allocator/demo/rotation.example.json",
+      "sha256": "b3f3bc28c3b99bf9abc28430aa4206e4b4fefa03072c3d3553bc04a4fd1e9ada",
+      "status": "measured"
+    },
+    {
+      "bytes": 666,
+      "origin": "t1c-orthogonal-work-allocator-v1/examples/candidates.example.json",
+      "origin_sha256": "842be0075b7e082d31e4fb1f8dcb28e92ac04f3964ed77c3942212f34a8c419f",
+      "path": "orthogonal-allocator/examples/candidates.example.json",
+      "sha256": "842be0075b7e082d31e4fb1f8dcb28e92ac04f3964ed77c3942212f34a8c419f",
+      "status": "measured"
+    },
+    {
+      "bytes": 1276,
+      "origin": "t1c-orthogonal-work-allocator-v1/examples/claims.example.json",
+      "origin_sha256": "6585f62729d70ab2dbfea7069c2c1a4cd484b8769d28d39201ed078f5f6d7ca8",
+      "path": "orthogonal-allocator/examples/claims.example.json",
+      "sha256": "6585f62729d70ab2dbfea7069c2c1a4cd484b8769d28d39201ed078f5f6d7ca8",
+      "status": "measured"
+    },
+    {
+      "bytes": 126,
+      "origin": "t1c-orthogonal-work-allocator-v1/examples/history.example.json",
+      "origin_sha256": "bca30e65028abcf03f91def18821bd2d56bb62881f018a5e173b4e5593bcd1a3",
+      "path": "orthogonal-allocator/examples/history.example.json",
+      "sha256": "bca30e65028abcf03f91def18821bd2d56bb62881f018a5e173b4e5593bcd1a3",
+      "status": "measured"
+    },
+    {
+      "bytes": 517,
+      "origin": "t1c-orthogonal-work-allocator-v1/examples/leases.example.json",
+      "origin_sha256": "9c7d052321ecdc9fdcbcbc869a8105957905d15ebf792ebe5ed99331d07131fa",
+      "path": "orthogonal-allocator/examples/leases.example.json",
+      "sha256": "9c7d052321ecdc9fdcbcbc869a8105957905d15ebf792ebe5ed99331d07131fa",
+      "status": "measured"
+    },
+    {
+      "bytes": 39835,
+      "origin": "t1c-orthogonal-work-allocator-v1/orthogonal_allocator.py",
+      "origin_sha256": "3846a312d08c08dc28b95792c90eb273d073d882c7dea29494bd7be5a4505249",
+      "path": "orthogonal-allocator/orthogonal_allocator.py",
+      "sha256": "3846a312d08c08dc28b95792c90eb273d073d882c7dea29494bd7be5a4505249",
+      "status": "measured"
+    },
+    {
+      "bytes": 3281,
+      "origin": "t1c-orthogonal-work-allocator-v1/schemas.json",
+      "origin_sha256": "f5479034293f808bc0d41d266fe65ed3294af201fc6e0caa567363aa353bf1ef",
+      "path": "orthogonal-allocator/schemas.json",
+      "sha256": "f5479034293f808bc0d41d266fe65ed3294af201fc6e0caa567363aa353bf1ef",
+      "status": "measured"
+    },
+    {
       "bytes": 5823,
       "origin": "t1c-paid-panel-2usd-v1/PAID-PANEL-2USD-REPORT.md",
       "origin_sha256": "304260312963857c370743897104646820ec0095e393f2b800beb51b48f6576a",
@@ -418,11 +819,11 @@
       "status": "projected"
     },
     {
-      "bytes": 2053,
-      "origin": "authored (v6 minimal JSON schema)",
+      "bytes": 3375,
+      "origin": "authored (v7 revision)",
       "origin_sha256": null,
       "path": "schemas/README.md",
-      "sha256": "c8c1ff5e7c0ab5ef412a3b3533d76ac647865b48b4e9d00eab07c67997cef883",
+      "sha256": "8db1df0f3442d27fb7409749a09fe162b3a6540bc63efc5b39e6d5005ec9cce7",
       "status": "measured"
     },
     {
@@ -434,11 +835,51 @@
       "status": "measured"
     },
     {
+      "bytes": 3483,
+      "origin": "derived from t1c-bus-input-cache-bridge-v1/schemas.json with canonical_pack + canonical_sha256 headers added",
+      "origin_sha256": "5c37d509d8867b999353309beae0a3981826692556e16695909f26ddefbe0d67",
+      "path": "schemas/cache-peer-row-1.schema.json",
+      "sha256": "a16e51b641addf72a4e517a21640f3da6296ca00682faf9c984037ac503bec56",
+      "status": "measured"
+    },
+    {
+      "bytes": 1439,
+      "origin": "derived from t1c-bus-twitter-design-v1/schemas.json with canonical_pack + canonical_sha256 headers added",
+      "origin_sha256": "27a9ce1fa86a3856a60dbe0e8831077c91341996d6ae4d6b2216c7816592fb4d",
+      "path": "schemas/dm-1.schema.json",
+      "sha256": "8de86314f468bc7bd599ba8a035dea3570636c05b3caa3006850efdc9ac908fa",
+      "status": "measured"
+    },
+    {
+      "bytes": 1210,
+      "origin": "derived from t1c-bus-twitter-design-v1/schemas.json with canonical_pack + canonical_sha256 headers added",
+      "origin_sha256": "27a9ce1fa86a3856a60dbe0e8831077c91341996d6ae4d6b2216c7816592fb4d",
+      "path": "schemas/follow-1.schema.json",
+      "sha256": "9d6b2282b5bf50c2e9e4f9caab9660a70e2ce5c5ec90655401e1d43a18c029c5",
+      "status": "measured"
+    },
+    {
       "bytes": 1946,
       "origin": "authored (v6 minimal JSON schema)",
       "origin_sha256": null,
       "path": "schemas/manifest-header.schema.json",
       "sha256": "1244257c778665a87185a6f8657d901ed319822c90f120e4c8e96386872fa3f1",
+      "status": "measured"
+    },
+    {
+      "bytes": 5849,
+      "origin": "derived from t1c-nested-pgo-architecture-v1/schema/pgo-registry-1.schema.json with canonical_pack + canonical_sha256 headers added",
+      "origin_sha256": "5b6b01c83d1ad328bd37ed8cd53931470d6be28cc04331a47d887e8d1e5d4c8f",
+      "path": "schemas/pgo-registry-1.schema.json",
+      "sha256": "d5a14608104e1b2f7922fc8bbdaec9db8906bf3c2f114efbeea547e2ec6386a2",
+      "status": "measured"
+    },
+    {
+      "bytes": 2126,
+      "origin": "derived from t1c-bus-twitter-design-v1/schemas.json with canonical_pack + canonical_sha256 headers added",
+      "origin_sha256": "27a9ce1fa86a3856a60dbe0e8831077c91341996d6ae4d6b2216c7816592fb4d",
+      "path": "schemas/profile-1.schema.json",
+      "sha256": "9b6d06bcb7dc7d750c69a3696f394a9502b2d74939bcc6227d557d1b385103aa",
       "status": "measured"
     },
     {
@@ -482,11 +923,275 @@
       "status": "measured"
     },
     {
+      "bytes": 1301,
+      "origin": "derived from t1c-bus-twitter-design-v1/schemas.json with canonical_pack + canonical_sha256 headers added",
+      "origin_sha256": "27a9ce1fa86a3856a60dbe0e8831077c91341996d6ae4d6b2216c7816592fb4d",
+      "path": "schemas/transit-window-1.schema.json",
+      "sha256": "8133b67c78f3dc6aa521462cae96eb9b0ca2a28477cf10dc0a402e766cc057f0",
+      "status": "measured"
+    },
+    {
+      "bytes": 2423,
+      "origin": "derived from t1c-bus-twitter-design-v1/schemas.json with canonical_pack + canonical_sha256 headers added",
+      "origin_sha256": "27a9ce1fa86a3856a60dbe0e8831077c91341996d6ae4d6b2216c7816592fb4d",
+      "path": "schemas/tweet-1.schema.json",
+      "sha256": "790caa370533c78c2f99bfa8511893381b80197f61b5deba7e2bd6b07a84c469",
+      "status": "measured"
+    },
+    {
       "bytes": 4118,
       "origin": "authored (v6 minimal JSON schema)",
       "origin_sha256": null,
       "path": "schemas/wayfinder-config.schema.json",
       "sha256": "f85ffc31cf11b47f9c0ed332cedef902824291bdc0b246e51819d1551367ee86",
+      "status": "measured"
+    },
+    {
+      "bytes": 8372,
+      "origin": "t1c-session-commons-proto-v1/README.md",
+      "origin_sha256": "c66ad027dc6ad80d659c7996e9c2275ef459c2be41bcb8c3fd348bf00320db0e",
+      "path": "session-commons/README.md",
+      "sha256": "4d76150ad7c2a719a074588094fe0a842c1781d251ca05e24024e0ba31d72903",
+      "status": "measured"
+    },
+    {
+      "bytes": 18122,
+      "origin": "t1c-bus-input-cache-bridge-v1/SPEC.md",
+      "origin_sha256": "0552cbaab98ee174b1398dc70480c150f340251fee5b16b966e27f48e60f4a18",
+      "path": "session-commons/SPEC.md",
+      "sha256": "0552cbaab98ee174b1398dc70480c150f340251fee5b16b966e27f48e60f4a18",
+      "status": "measured"
+    },
+    {
+      "bytes": 4313,
+      "origin": "t1c-bus-input-cache-bridge-v1/WORKED-EXAMPLE.md",
+      "origin_sha256": "77195f51682830da67d369fedb2da99f20863307d27879cc0e46ffa239d8b9d2",
+      "path": "session-commons/WORKED-EXAMPLE.md",
+      "sha256": "77195f51682830da67d369fedb2da99f20863307d27879cc0e46ffa239d8b9d2",
+      "status": "measured"
+    },
+    {
+      "bytes": 52569,
+      "origin": "t1c-session-commons-proto-v1/commons_proto.py",
+      "origin_sha256": "13dc7183b0fc7ff8454a8e4a0e249cb4f0c8a2e898446633c5a10b76c4ff69a9",
+      "path": "session-commons/commons_proto.py",
+      "sha256": "13dc7183b0fc7ff8454a8e4a0e249cb4f0c8a2e898446633c5a10b76c4ff69a9",
+      "status": "measured"
+    },
+    {
+      "bytes": 504,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-attestation.json",
+      "origin_sha256": "ce14958322fe8af23c548cabe40180adb3a9b4ce0253d717e0302f1faa8a8b38",
+      "path": "session-commons/example-attestation.json",
+      "sha256": "ce14958322fe8af23c548cabe40180adb3a9b4ce0253d717e0302f1faa8a8b38",
+      "status": "measured"
+    },
+    {
+      "bytes": 112,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-auction-request.json",
+      "origin_sha256": "16b4b0623da2bc7ab1a86028d02cc742ec46f28e5631c858e167c06711596aa8",
+      "path": "session-commons/example-auction-request.json",
+      "sha256": "16b4b0623da2bc7ab1a86028d02cc742ec46f28e5631c858e167c06711596aa8",
+      "status": "measured"
+    },
+    {
+      "bytes": 1731,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-auction-result.json",
+      "origin_sha256": "868bf59209780c5652c7c0cd9196f839a27ada85dbe4028570068ffcaeb448fd",
+      "path": "session-commons/example-auction-result.json",
+      "sha256": "868bf59209780c5652c7c0cd9196f839a27ada85dbe4028570068ffcaeb448fd",
+      "status": "measured"
+    },
+    {
+      "bytes": 130,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-change.json",
+      "origin_sha256": "24644027b11daa9dc3a05ff407f6e042d2ba555acde0e1a58f5eaf8ded37bcba",
+      "path": "session-commons/example-change.json",
+      "sha256": "24644027b11daa9dc3a05ff407f6e042d2ba555acde0e1a58f5eaf8ded37bcba",
+      "status": "measured"
+    },
+    {
+      "bytes": 225,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-decision.json",
+      "origin_sha256": "0c35d76ba6313a3eb330422c810b5f1d9120f647e4877f19dc83a05d91402b41",
+      "path": "session-commons/example-decision.json",
+      "sha256": "0c35d76ba6313a3eb330422c810b5f1d9120f647e4877f19dc83a05d91402b41",
+      "status": "measured"
+    },
+    {
+      "bytes": 417,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-digest.json",
+      "origin_sha256": "06f271dc795f8a8fe31708725eab2b78302045e57d18c3b68d6858093ee88e91",
+      "path": "session-commons/example-digest.json",
+      "sha256": "06f271dc795f8a8fe31708725eab2b78302045e57d18c3b68d6858093ee88e91",
+      "status": "measured"
+    },
+    {
+      "bytes": 900,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-nodes.jsonl",
+      "origin_sha256": "eb6f5aa692387f94832fabe079cd6420f5a2cbc76b9a2c90f6c685c9cbde8381",
+      "path": "session-commons/example-nodes.jsonl",
+      "sha256": "eb6f5aa692387f94832fabe079cd6420f5a2cbc76b9a2c90f6c685c9cbde8381",
+      "status": "measured"
+    },
+    {
+      "bytes": 1653,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-peers.jsonl",
+      "origin_sha256": "c7b494d320a6f42a81176ea637972b4784d714f96e4b051fff9349e0c2587503",
+      "path": "session-commons/example-peers.jsonl",
+      "sha256": "c7b494d320a6f42a81176ea637972b4784d714f96e4b051fff9349e0c2587503",
+      "status": "measured"
+    },
+    {
+      "bytes": 432,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-rag-row.json",
+      "origin_sha256": "74cf125ffe6517a385b66ce38d7f94e88bda8fded73da5b4d365a3a1e7b07bbc",
+      "path": "session-commons/example-rag-row.json",
+      "sha256": "74cf125ffe6517a385b66ce38d7f94e88bda8fded73da5b4d365a3a1e7b07bbc",
+      "status": "measured"
+    },
+    {
+      "bytes": 1074,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-recompute.json",
+      "origin_sha256": "964f05f584e90f84828f534e34091d10ac2e89cd299f08a56e8f9afa128f9b91",
+      "path": "session-commons/example-recompute.json",
+      "sha256": "964f05f584e90f84828f534e34091d10ac2e89cd299f08a56e8f9afa128f9b91",
+      "status": "measured"
+    },
+    {
+      "bytes": 2776,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-registry.json",
+      "origin_sha256": "a8488590b26749a898f193530fb3248ad3f85de2a8b41015e5e10993c2db4358",
+      "path": "session-commons/example-registry.json",
+      "sha256": "a8488590b26749a898f193530fb3248ad3f85de2a8b41015e5e10993c2db4358",
+      "status": "measured"
+    },
+    {
+      "bytes": 362,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-removal-result.json",
+      "origin_sha256": "4ba5903bcbc4b73cd21228d4ef1d1c34b59e0dca98dc6bdb4b5fe168f5135658",
+      "path": "session-commons/example-removal-result.json",
+      "sha256": "4ba5903bcbc4b73cd21228d4ef1d1c34b59e0dca98dc6bdb4b5fe168f5135658",
+      "status": "measured"
+    },
+    {
+      "bytes": 110,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-removal.json",
+      "origin_sha256": "f361daf6570876a28461ce9926a21844662a26867ff72d7e70cc5bc4cc258efa",
+      "path": "session-commons/example-removal.json",
+      "sha256": "f361daf6570876a28461ce9926a21844662a26867ff72d7e70cc5bc4cc258efa",
+      "status": "measured"
+    },
+    {
+      "bytes": 667,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-rpc-rows.jsonl",
+      "origin_sha256": "789386ac4d650ab360970087e7216b190bfa96fd595dd5a5e7e79df0b8f03b00",
+      "path": "session-commons/example-rpc-rows.jsonl",
+      "sha256": "789386ac4d650ab360970087e7216b190bfa96fd595dd5a5e7e79df0b8f03b00",
+      "status": "measured"
+    },
+    {
+      "bytes": 1876,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-rpcs.jsonl",
+      "origin_sha256": "1ace4e7a5c213c6f614ed19a5c0ea60a77c2f53cfb5913e591641ab027ce1fa6",
+      "path": "session-commons/example-rpcs.jsonl",
+      "sha256": "1ace4e7a5c213c6f614ed19a5c0ea60a77c2f53cfb5913e591641ab027ce1fa6",
+      "status": "measured"
+    },
+    {
+      "bytes": 536,
+      "origin": "t1c-bus-input-cache-bridge-v1/example-summary.json",
+      "origin_sha256": "709629cba3b0b5deaec8b7a670c9d9907318ee59e72e699be01fb82a336a679e",
+      "path": "session-commons/example-summary.json",
+      "sha256": "709629cba3b0b5deaec8b7a670c9d9907318ee59e72e699be01fb82a336a679e",
+      "status": "measured"
+    },
+    {
+      "bytes": 12572,
+      "origin": "t1c-bus-input-cache-bridge-v1/schemas.json",
+      "origin_sha256": "5c37d509d8867b999353309beae0a3981826692556e16695909f26ddefbe0d67",
+      "path": "session-commons/schemas.json",
+      "sha256": "5c37d509d8867b999353309beae0a3981826692556e16695909f26ddefbe0d67",
+      "status": "measured"
+    },
+    {
+      "bytes": 53969,
+      "origin": "t1c-session-commons-proto-v1/vendor/cache_bridge.py",
+      "origin_sha256": "654acd46d410f0499d22d8635d83dfbf6306dbf763c607c41572227ccfee019d",
+      "path": "session-commons/vendor/cache_bridge.py",
+      "sha256": "654acd46d410f0499d22d8635d83dfbf6306dbf763c607c41572227ccfee019d",
+      "status": "measured"
+    },
+    {
+      "bytes": 7918,
+      "origin": "t1c-simd-flatten-cycle-v1/README.md",
+      "origin_sha256": "af0e1003a97031c142f23cde341764f5591700fcf298440ac42304d00b441410",
+      "path": "simd-flatten/README.md",
+      "sha256": "af0e1003a97031c142f23cde341764f5591700fcf298440ac42304d00b441410",
+      "status": "measured"
+    },
+    {
+      "bytes": 1979,
+      "origin": "t1c-simd-flatten-cycle-v1/demo/SIMD-CYCLE-SUMMARY.md",
+      "origin_sha256": "ba54847a26748a9eda19187faf54b17cecac69660ddb65917390a11bb0c279c2",
+      "path": "simd-flatten/demo/SIMD-CYCLE-SUMMARY.md",
+      "sha256": "ba54847a26748a9eda19187faf54b17cecac69660ddb65917390a11bb0c279c2",
+      "status": "measured"
+    },
+    {
+      "bytes": 20786,
+      "origin": "t1c-simd-flatten-cycle-v1/demo/simd-plan.json",
+      "origin_sha256": "deda86d4b6197094f31e0aa64c1138bba84d4411c08d34620826f87a08508054",
+      "path": "simd-flatten/demo/simd-plan.json",
+      "sha256": "deda86d4b6197094f31e0aa64c1138bba84d4411c08d34620826f87a08508054",
+      "status": "measured"
+    },
+    {
+      "bytes": 1803,
+      "origin": "t1c-simd-flatten-cycle-v1/demo/simd-state.json",
+      "origin_sha256": "7b9afec88f56b78820575ec0d3c0a223b704f59b439bbde0437a99cad3ea92ad",
+      "path": "simd-flatten/demo/simd-state.json",
+      "sha256": "7b9afec88f56b78820575ec0d3c0a223b704f59b439bbde0437a99cad3ea92ad",
+      "status": "measured"
+    },
+    {
+      "bytes": 4947,
+      "origin": "t1c-simd-flatten-cycle-v1/demo/simd-summary.json",
+      "origin_sha256": "30f94c0032fe272438d5506c485afc28cbd76bd95c90fc16e820cb2e184924db",
+      "path": "simd-flatten/demo/simd-summary.json",
+      "sha256": "30f94c0032fe272438d5506c485afc28cbd76bd95c90fc16e820cb2e184924db",
+      "status": "measured"
+    },
+    {
+      "bytes": 6544,
+      "origin": "t1c-simd-flatten-cycle-v1/demo/simd-trace.jsonl",
+      "origin_sha256": "94e04e464b98c055e8623f8941fb3687adf23a8b51289b8a9d610fb16dc18ed4",
+      "path": "simd-flatten/demo/simd-trace.jsonl",
+      "sha256": "94e04e464b98c055e8623f8941fb3687adf23a8b51289b8a9d610fb16dc18ed4",
+      "status": "measured"
+    },
+    {
+      "bytes": 3304,
+      "origin": "t1c-simd-flatten-cycle-v1/simd-cycle.config.json",
+      "origin_sha256": "4ff768b842e1177b28b08e192baa0a9185a4214172df9597323087555bdea16b",
+      "path": "simd-flatten/simd-cycle.config.json",
+      "sha256": "4ff768b842e1177b28b08e192baa0a9185a4214172df9597323087555bdea16b",
+      "status": "measured"
+    },
+    {
+      "bytes": 43070,
+      "origin": "t1c-simd-flatten-cycle-v1/simd_cycle.py",
+      "origin_sha256": "75f59c7a6dda7c304c2295ff5c1cfad942369f96c223c9bb615baf0936ecfa32",
+      "path": "simd-flatten/simd_cycle.py",
+      "sha256": "75f59c7a6dda7c304c2295ff5c1cfad942369f96c223c9bb615baf0936ecfa32",
+      "status": "measured"
+    },
+    {
+      "bytes": 11016,
+      "origin": "t1c-simd-flatten-cycle-v1/workflow-template.js",
+      "origin_sha256": "6c74477730ed73bbf4aa314a0f8b172c802e5221ba415904792e5ea09cde8722",
+      "path": "simd-flatten/workflow-template.js",
+      "sha256": "6c74477730ed73bbf4aa314a0f8b172c802e5221ba415904792e5ea09cde8722",
       "status": "measured"
     },
     {
@@ -498,19 +1203,19 @@
       "status": "measured"
     },
     {
-      "bytes": 3883,
-      "origin": "t1c-social-pgo-template-v1/ADOPTION-GUIDE.md",
-      "origin_sha256": "cc7ef6f0290bbf913213d89df446ed0d8114420484913ab51e075093018325f8",
+      "bytes": 5682,
+      "origin": "t1c-social-pgo-template-v4/ADOPTION-GUIDE.md",
+      "origin_sha256": "14d4c96c1362d143ed61cdac8903f422aaccf6f2dae9c246a237248ad019893e",
       "path": "social-pgo/ADOPTION-GUIDE.md",
-      "sha256": "cc7ef6f0290bbf913213d89df446ed0d8114420484913ab51e075093018325f8",
+      "sha256": "14d4c96c1362d143ed61cdac8903f422aaccf6f2dae9c246a237248ad019893e",
       "status": "measured"
     },
     {
-      "bytes": 1190,
-      "origin": "t1c-social-pgo-template-v1/BUS-SHARE-NOTE.md",
-      "origin_sha256": "ecf4ee3fc8feb3423e6da09752a860c3e53d708f3d825619f9357a0a8c37c646",
+      "bytes": 1030,
+      "origin": "t1c-social-pgo-template-v4/BUS-SHARE-NOTE.md",
+      "origin_sha256": "c6b792e425eb557ccc2d9b1b6be010c4be7c94a0816c1b7c1cf13a7a0a26b315",
       "path": "social-pgo/BUS-SHARE-NOTE.md",
-      "sha256": "ecf4ee3fc8feb3423e6da09752a860c3e53d708f3d825619f9357a0a8c37c646",
+      "sha256": "c6b792e425eb557ccc2d9b1b6be010c4be7c94a0816c1b7c1cf13a7a0a26b315",
       "status": "measured"
     },
     {
@@ -522,27 +1227,27 @@
       "status": "measured"
     },
     {
-      "bytes": 4002,
-      "origin": "t1c-social-pgo-template-v1/README.md",
-      "origin_sha256": "bc2a5b8c1e4bd7e96ecba13afec6432bc0e3938260a18dccd13ed390cb2a3c38",
+      "bytes": 7905,
+      "origin": "t1c-social-pgo-template-v4/README.md",
+      "origin_sha256": "586be58ffdbb2f32fe20a118cc547caa753e39c4763f284061bd0e5b47ae97ed",
       "path": "social-pgo/README.md",
-      "sha256": "bc2a5b8c1e4bd7e96ecba13afec6432bc0e3938260a18dccd13ed390cb2a3c38",
+      "sha256": "586be58ffdbb2f32fe20a118cc547caa753e39c4763f284061bd0e5b47ae97ed",
       "status": "measured"
     },
     {
-      "bytes": 2287,
-      "origin": "t1c-social-pgo-template-v1/WORKED-EXAMPLE.md",
-      "origin_sha256": "21eac5c59ab1759fb33db2a878230d25f68189547a0d83be48d33efe266221ee",
+      "bytes": 2800,
+      "origin": "t1c-social-pgo-template-v4/WORKED-EXAMPLE.md",
+      "origin_sha256": "c78b510ab6f80aad52c16f846d99d5bc1a87534829aab00784659f043343c27b",
       "path": "social-pgo/WORKED-EXAMPLE.md",
-      "sha256": "21eac5c59ab1759fb33db2a878230d25f68189547a0d83be48d33efe266221ee",
+      "sha256": "c78b510ab6f80aad52c16f846d99d5bc1a87534829aab00784659f043343c27b",
       "status": "measured"
     },
     {
-      "bytes": 1372,
-      "origin": "t1c-social-pgo-template-v1/group.config.example.json",
-      "origin_sha256": "eb634a4cb8dc5365ed58918d99f3013029e421039ec16315441ea11a1d445c5e",
+      "bytes": 2573,
+      "origin": "t1c-social-pgo-template-v4/group.config.example.json",
+      "origin_sha256": "e735253448dc755509220e20026c0064d20bcd8094da21109dfac39813ea96bf",
       "path": "social-pgo/group.config.example.json",
-      "sha256": "eb634a4cb8dc5365ed58918d99f3013029e421039ec16315441ea11a1d445c5e",
+      "sha256": "e735253448dc755509220e20026c0064d20bcd8094da21109dfac39813ea96bf",
       "status": "measured"
     },
     {
@@ -554,11 +1259,27 @@
       "status": "measured"
     },
     {
-      "bytes": 1978,
-      "origin": "t1c-social-pgo-template-v1/schema/social-edge-row-1.schema.json",
-      "origin_sha256": "9b49b0fdfdaf22efccb52a4e0d26d8015a498ef79a563468aa877fe61a3b9e29",
+      "bytes": 3087,
+      "origin": "t1c-social-pgo-template-v4/schema/social-edge-row-1.schema.json",
+      "origin_sha256": "a5bf69100dc038e9ee39613eb54c16c6bf2e582c3c099db974689a5536ffe55d",
       "path": "social-pgo/schema/social-edge-row-1.schema.json",
-      "sha256": "9b49b0fdfdaf22efccb52a4e0d26d8015a498ef79a563468aa877fe61a3b9e29",
+      "sha256": "a5bf69100dc038e9ee39613eb54c16c6bf2e582c3c099db974689a5536ffe55d",
+      "status": "measured"
+    },
+    {
+      "bytes": 1513,
+      "origin": "t1c-social-pgo-template-v4/schema/social-pgo-audit-1.schema.json",
+      "origin_sha256": "948193d77890beb7dd015a80b3023647681f3ab728da59a3bd6c00d1580b1386",
+      "path": "social-pgo/schema/social-pgo-audit-1.schema.json",
+      "sha256": "948193d77890beb7dd015a80b3023647681f3ab728da59a3bd6c00d1580b1386",
+      "status": "measured"
+    },
+    {
+      "bytes": 909,
+      "origin": "t1c-social-pgo-template-v4/schema/social-pgo-baseline-seal-1.schema.json",
+      "origin_sha256": "ba8344b08457bf740ca9ad84f1cd73384f92d83bc4cd37f0c2f8f5bc08198ff1",
+      "path": "social-pgo/schema/social-pgo-baseline-seal-1.schema.json",
+      "sha256": "ba8344b08457bf740ca9ad84f1cd73384f92d83bc4cd37f0c2f8f5bc08198ff1",
       "status": "measured"
     },
     {
@@ -570,19 +1291,19 @@
       "status": "measured"
     },
     {
-      "bytes": 4196,
-      "origin": "t1c-social-pgo-template-v1/templates/PREREG.template.json",
-      "origin_sha256": "2c8b93ea8ecfdc40336f90ee32f774f67ea3d617ca22e1e70ec05b7ad53d13c1",
+      "bytes": 6099,
+      "origin": "t1c-social-pgo-template-v4/templates/PREREG.template.json",
+      "origin_sha256": "af61acffc5737aca475c27bf6161ba4d1ab412f38f790e8c9dd0a7d5a4df77f8",
       "path": "social-pgo/templates/PREREG.template.json",
-      "sha256": "2c8b93ea8ecfdc40336f90ee32f774f67ea3d617ca22e1e70ec05b7ad53d13c1",
+      "sha256": "af61acffc5737aca475c27bf6161ba4d1ab412f38f790e8c9dd0a7d5a4df77f8",
       "status": "measured"
     },
     {
-      "bytes": 3107,
-      "origin": "t1c-social-pgo-template-v1/templates/PREREG.template.md",
-      "origin_sha256": "49ce7ec80628598ba3ffbe6a524bcf7597019dd652be8bfc316c8ac00407737b",
+      "bytes": 4058,
+      "origin": "t1c-social-pgo-template-v4/templates/PREREG.template.md",
+      "origin_sha256": "5d1d27f95046ea207460bde315a6d220b45baa63fea43929398eda0c890ba69c",
       "path": "social-pgo/templates/PREREG.template.md",
-      "sha256": "49ce7ec80628598ba3ffbe6a524bcf7597019dd652be8bfc316c8ac00407737b",
+      "sha256": "5d1d27f95046ea207460bde315a6d220b45baa63fea43929398eda0c890ba69c",
       "status": "measured"
     },
     {
@@ -594,11 +1315,75 @@
       "status": "measured"
     },
     {
-      "bytes": 27072,
-      "origin": "t1c-social-pgo-template-v1/tools/social_pgo.py",
-      "origin_sha256": "36531929d1525da9087acdaeda735e4b8fd2746a3267ec9747165b422ae5cc22",
+      "bytes": 15903,
+      "origin": "t1c-social-pgo-template-v4/tools/label_verifier.py",
+      "origin_sha256": "6f59f02974802ea45d991e8563a324c58513999be890b1bd08e5898d833803b2",
+      "path": "social-pgo/tools/label_verifier.py",
+      "sha256": "6f59f02974802ea45d991e8563a324c58513999be890b1bd08e5898d833803b2",
+      "status": "measured"
+    },
+    {
+      "bytes": 65521,
+      "origin": "t1c-social-pgo-template-v4/tools/social_pgo.py",
+      "origin_sha256": "91047156b3b24d8090fffcc9e74a4b89eed3d9abb7e6541e557c6498f68eb32b",
       "path": "social-pgo/tools/social_pgo.py",
-      "sha256": "36531929d1525da9087acdaeda735e4b8fd2746a3267ec9747165b422ae5cc22",
+      "sha256": "91047156b3b24d8090fffcc9e74a4b89eed3d9abb7e6541e557c6498f68eb32b",
+      "status": "measured"
+    },
+    {
+      "bytes": 1552,
+      "origin": "t1c-bus-social-registry-spec-v3/ONBOARDING-CHECKIN.md",
+      "origin_sha256": "f88bd7be88524cb1e79a3872893b90b32498840845c18f3805fbd1d7ebccd1f7",
+      "path": "social-registry/ONBOARDING-CHECKIN.md",
+      "sha256": "f88bd7be88524cb1e79a3872893b90b32498840845c18f3805fbd1d7ebccd1f7",
+      "status": "measured"
+    },
+    {
+      "bytes": 1239,
+      "origin": "t1c-bus-social-registry-spec-v3/README.md",
+      "origin_sha256": "6c9abacd2c44d7c8189ca0a2571e7d120534b715078c7eae9bc0c24dddf9b663",
+      "path": "social-registry/README.md",
+      "sha256": "6c9abacd2c44d7c8189ca0a2571e7d120534b715078c7eae9bc0c24dddf9b663",
+      "status": "measured"
+    },
+    {
+      "bytes": 9479,
+      "origin": "t1c-bus-social-registry-spec-v3/REGISTRY-SPEC.md",
+      "origin_sha256": "7f5a313401514f0dc42e8febf50d9993654204a1a70b11d4b1cbbec1962e34c5",
+      "path": "social-registry/REGISTRY-SPEC.md",
+      "sha256": "7f5a313401514f0dc42e8febf50d9993654204a1a70b11d4b1cbbec1962e34c5",
+      "status": "measured"
+    },
+    {
+      "bytes": 1680,
+      "origin": "t1c-bus-social-registry-spec-v3/WORKED-EXAMPLE.md",
+      "origin_sha256": "cd3f851623d3b3379315df6ccb9f54d675ca57a5317a290185a1fbf66314da38",
+      "path": "social-registry/WORKED-EXAMPLE.md",
+      "sha256": "cd3f851623d3b3379315df6ccb9f54d675ca57a5317a290185a1fbf66314da38",
+      "status": "measured"
+    },
+    {
+      "bytes": 636,
+      "origin": "t1c-bus-social-registry-spec-v3/example-bus.jsonl",
+      "origin_sha256": "06ff489f91947fdb2b218a9a902844d4bd9fbbce1d9c32d1f0afe91dd5e7365b",
+      "path": "social-registry/example-bus.jsonl",
+      "sha256": "06ff489f91947fdb2b218a9a902844d4bd9fbbce1d9c32d1f0afe91dd5e7365b",
+      "status": "measured"
+    },
+    {
+      "bytes": 5296,
+      "origin": "t1c-bus-social-registry-spec-v3/example-checkins.jsonl",
+      "origin_sha256": "4cefca4780a9091c8c49b4629a4dfd563c5d45db8d5af7b4b5dac57ec237fd45",
+      "path": "social-registry/example-checkins.jsonl",
+      "sha256": "4cefca4780a9091c8c49b4629a4dfd563c5d45db8d5af7b4b5dac57ec237fd45",
+      "status": "measured"
+    },
+    {
+      "bytes": 42752,
+      "origin": "t1c-bus-social-registry-spec-v3/social_registry.py",
+      "origin_sha256": "71483145486791fc8069314805d7acd0e381ebc0828ec68e5e9e530116fea448",
+      "path": "social-registry/social_registry.py",
+      "sha256": "71483145486791fc8069314805d7acd0e381ebc0828ec68e5e9e530116fea448",
       "status": "measured"
     },
     {
@@ -663,6 +1448,166 @@
       "origin_sha256": null,
       "path": "tools/verify_bundle.py",
       "sha256": "0c14ce176f16f2afb601aa4178157c4e1b45ec38449567d742d1f33de306b518",
+      "status": "measured"
+    },
+    {
+      "bytes": 2699,
+      "origin": "t1c-bus-tweet-compact-v1/COMPACTIFY-PROMPT.md",
+      "origin_sha256": "97ec6b49d3183c969b640b521b7f8ce8a2dffc868603eafc18ad0d4dd2df51fc",
+      "path": "tweet-compact/COMPACTIFY-PROMPT.md",
+      "sha256": "97ec6b49d3183c969b640b521b7f8ce8a2dffc868603eafc18ad0d4dd2df51fc",
+      "status": "measured"
+    },
+    {
+      "bytes": 4544,
+      "origin": "t1c-bus-tweet-compact-v1/README.md",
+      "origin_sha256": "ba601a1022ec99fbbf7c0b1eceb42b838a2b3ea8b9347143d5f81fe5bb563939",
+      "path": "tweet-compact/README.md",
+      "sha256": "ba601a1022ec99fbbf7c0b1eceb42b838a2b3ea8b9347143d5f81fe5bb563939",
+      "status": "measured"
+    },
+    {
+      "bytes": 3640,
+      "origin": "t1c-bus-tweet-compact-v1/ROOM-ETIQUETTE.md",
+      "origin_sha256": "9acb1e0ad5bc1d92bf71cf100a5f16184a8a04e0900072799039072c35c162d5",
+      "path": "tweet-compact/ROOM-ETIQUETTE.md",
+      "sha256": "9acb1e0ad5bc1d92bf71cf100a5f16184a8a04e0900072799039072c35c162d5",
+      "status": "measured"
+    },
+    {
+      "bytes": 2516,
+      "origin": "t1c-bus-tweet-compact-v1/room-message.schema.json",
+      "origin_sha256": "17fc1af583ab7a9f1df97179326ad1b0b1a061a183f709eec297d17ca4a2aa59",
+      "path": "tweet-compact/room-message.schema.json",
+      "sha256": "17fc1af583ab7a9f1df97179326ad1b0b1a061a183f709eec297d17ca4a2aa59",
+      "status": "measured"
+    },
+    {
+      "bytes": 29897,
+      "origin": "t1c-bus-tweet-compact-v1/tweet_compact.py",
+      "origin_sha256": "75d9b4229fbdb555b4fc015c338489b1f0b4fbecf97a4f9c212a57bbb3c3a9ef",
+      "path": "tweet-compact/tweet_compact.py",
+      "sha256": "75d9b4229fbdb555b4fc015c338489b1f0b4fbecf97a4f9c212a57bbb3c3a9ef",
+      "status": "measured"
+    },
+    {
+      "bytes": 4163,
+      "origin": "t1c-bus-twitter-design-v1/INTEGRATION-MAP.md",
+      "origin_sha256": "9566fd001ad0a7d8566594bb8923b517fb45594098b1664dfbd0868b3ad9ffb7",
+      "path": "twitter-on-bus/INTEGRATION-MAP.md",
+      "sha256": "9566fd001ad0a7d8566594bb8923b517fb45594098b1664dfbd0868b3ad9ffb7",
+      "status": "projected"
+    },
+    {
+      "bytes": 3118,
+      "origin": "t1c-bus-twitter-design-v1/README.md",
+      "origin_sha256": "0bfec68ade437e1ae77936c5db79ba6d17b2eef7b12dad57c59a0c6c2dbdcf8a",
+      "path": "twitter-on-bus/README.md",
+      "sha256": "0bfec68ade437e1ae77936c5db79ba6d17b2eef7b12dad57c59a0c6c2dbdcf8a",
+      "status": "projected"
+    },
+    {
+      "bytes": 2059,
+      "origin": "t1c-bus-twitter-design-v1/ROOM-ETIQUETTE-ADDENDUM.md",
+      "origin_sha256": "9bdc9825686543a697cb2595e91c8b9996360ba297c8da435e9420c08c3fd49f",
+      "path": "twitter-on-bus/ROOM-ETIQUETTE-ADDENDUM.md",
+      "sha256": "9bdc9825686543a697cb2595e91c8b9996360ba297c8da435e9420c08c3fd49f",
+      "status": "projected"
+    },
+    {
+      "bytes": 14746,
+      "origin": "t1c-bus-twitter-design-v1/TWITTER-ON-AGENT-BUS.md",
+      "origin_sha256": "0b5a7298e9ac050421b6bc52b4d08fd288bcb6a9b8b52a383223eea254f9cc2d",
+      "path": "twitter-on-bus/TWITTER-ON-AGENT-BUS.md",
+      "sha256": "0b5a7298e9ac050421b6bc52b4d08fd288bcb6a9b8b52a383223eea254f9cc2d",
+      "status": "projected"
+    },
+    {
+      "bytes": 209,
+      "origin": "t1c-bus-twitter-design-v1/examples/dm.json",
+      "origin_sha256": "bd719ffafcd6161797b0a378c6d2bdf3b7a02e25be77f1152404eecd04cb12d0",
+      "path": "twitter-on-bus/examples/dm.json",
+      "sha256": "bd719ffafcd6161797b0a378c6d2bdf3b7a02e25be77f1152404eecd04cb12d0",
+      "status": "measured"
+    },
+    {
+      "bytes": 157,
+      "origin": "t1c-bus-twitter-design-v1/examples/follow.json",
+      "origin_sha256": "e3677156e2a2ca199621cb67804e9ad71742b1c90081146e04422156ab44a66c",
+      "path": "twitter-on-bus/examples/follow.json",
+      "sha256": "e3677156e2a2ca199621cb67804e9ad71742b1c90081146e04422156ab44a66c",
+      "status": "measured"
+    },
+    {
+      "bytes": 307,
+      "origin": "t1c-bus-twitter-design-v1/examples/pointer-tweet.json",
+      "origin_sha256": "80d6b790611f1a7702beea83337cc67f494f0788217dd311512db81a3ca10cfa",
+      "path": "twitter-on-bus/examples/pointer-tweet.json",
+      "sha256": "80d6b790611f1a7702beea83337cc67f494f0788217dd311512db81a3ca10cfa",
+      "status": "measured"
+    },
+    {
+      "bytes": 553,
+      "origin": "t1c-bus-twitter-design-v1/examples/profile.json",
+      "origin_sha256": "2dee91ca01567da95de7ea5afd1ee0035eb2ab1c165f37943aa386d34cf5dd73",
+      "path": "twitter-on-bus/examples/profile.json",
+      "sha256": "2dee91ca01567da95de7ea5afd1ee0035eb2ab1c165f37943aa386d34cf5dd73",
+      "status": "measured"
+    },
+    {
+      "bytes": 423,
+      "origin": "t1c-bus-twitter-design-v1/examples/quote-tweet.json",
+      "origin_sha256": "b19deedc168436949989ac4e4acb428e73fec3cb8377067387099449cc3bbd37",
+      "path": "twitter-on-bus/examples/quote-tweet.json",
+      "sha256": "b19deedc168436949989ac4e4acb428e73fec3cb8377067387099449cc3bbd37",
+      "status": "measured"
+    },
+    {
+      "bytes": 849,
+      "origin": "t1c-bus-twitter-design-v1/examples/thread.jsonl",
+      "origin_sha256": "f85efa224431ea6fd64e4cbbb49d24375fde09c0c68b6fc4f05d4b2ee295b177",
+      "path": "twitter-on-bus/examples/thread.jsonl",
+      "sha256": "f85efa224431ea6fd64e4cbbb49d24375fde09c0c68b6fc4f05d4b2ee295b177",
+      "status": "measured"
+    },
+    {
+      "bytes": 245,
+      "origin": "t1c-bus-twitter-design-v1/examples/transit-window.json",
+      "origin_sha256": "042a2bf1e95fa97daa88df87d217923fc2b023516fe782ea28294cc1d7fdce0b",
+      "path": "twitter-on-bus/examples/transit-window.json",
+      "sha256": "042a2bf1e95fa97daa88df87d217923fc2b023516fe782ea28294cc1d7fdce0b",
+      "status": "measured"
+    },
+    {
+      "bytes": 568,
+      "origin": "t1c-bus-twitter-design-v1/examples/trends.jsonl",
+      "origin_sha256": "c296f14179be1c533c9819949b8231bbc914785a7f893e8f94f02a9aa7560f92",
+      "path": "twitter-on-bus/examples/trends.jsonl",
+      "sha256": "c296f14179be1c533c9819949b8231bbc914785a7f893e8f94f02a9aa7560f92",
+      "status": "measured"
+    },
+    {
+      "bytes": 315,
+      "origin": "t1c-bus-twitter-design-v1/examples/tweet.json",
+      "origin_sha256": "f9248c22e5333cb914e9486ec0992add451fe74b3e7557797327f54f1d47e38c",
+      "path": "twitter-on-bus/examples/tweet.json",
+      "sha256": "f9248c22e5333cb914e9486ec0992add451fe74b3e7557797327f54f1d47e38c",
+      "status": "measured"
+    },
+    {
+      "bytes": 4689,
+      "origin": "t1c-bus-twitter-design-v1/schemas.json",
+      "origin_sha256": "27a9ce1fa86a3856a60dbe0e8831077c91341996d6ae4d6b2216c7816592fb4d",
+      "path": "twitter-on-bus/schemas.json",
+      "sha256": "27a9ce1fa86a3856a60dbe0e8831077c91341996d6ae4d6b2216c7816592fb4d",
+      "status": "projected"
+    },
+    {
+      "bytes": 29715,
+      "origin": "t1c-bus-twitter-design-v1/tools/twitter_lint.py",
+      "origin_sha256": "431c69c6e6b8404f95ea32e3f773d2c1dfabcbba2c6a9300722b23a8a1a67724",
+      "path": "twitter-on-bus/tools/twitter_lint.py",
+      "sha256": "431c69c6e6b8404f95ea32e3f773d2c1dfabcbba2c6a9300722b23a8a1a67724",
       "status": "measured"
     },
     {
@@ -874,6 +1819,6 @@
       "status": "measured"
     }
   ],
-  "generated_utc": "2026-12-21T08:58:39Z",
+  "generated_utc": "2026-12-21T10:30:00Z",
   "schema": "t1c-public-mirror-bundle/1"
 }

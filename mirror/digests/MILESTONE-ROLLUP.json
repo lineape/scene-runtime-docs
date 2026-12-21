@@ -1,8 +1,8 @@
 {
-  "canonical_pack": "t1c-public-mirror-bundle-v6",
-  "canonical_sha256": "a5e8a55e6c6f6af47e79fa3b40aa629c16ebbfed5ef3688fed37d57ab63526dc",
+  "canonical_pack": "t1c-public-mirror-bundle-v7",
+  "canonical_sha256": "3216940eb2cd2c3aa3d3341b33c11ab03c0231e312a5d2c400d2f9556a2c4b7d",
   "caveat": "Single-host local measurements; n=1 or one session unless stated; see STATUS.md status tags.",
-  "generated_utc": "2026-12-21T08:49:44Z",
+  "generated_utc": "2026-12-21T10:30:00Z",
   "guardrails": [
     "DOT-05=0",
     "ggml RPC disabled/localhost-only (PR #35110 unmerged)",
@@ -39,22 +39,38 @@
       "status": "measured"
     },
     {
-      "commit": "pending-push",
+      "commit": "e2dc50526bb9e3caadfc74e1b3d6484434df0958",
       "id": "v6",
       "items": [
         "pinned entrypoints",
         "8 cheat cards",
-        "8 JSON schemas with canonical headers",
+        "8 JSON schemas",
         "social-pgo template",
-        "wayfinder-conformance kit",
-        "bus-relay sanitized",
+        "wayfinder-conformance",
+        "bus-relay",
         "milestone rollup",
-        "octane one-node smoke REVERT/NULL shared-prefix",
-        "60s TTL 99.5%",
-        "hoist precision 1.0",
-        "social-PGO dogfood E1/E3 PROMOTE",
-        "paid red-team P1 findings",
-        "jev watchdog HOLD/jev_hourly ITERATE"
+        "hotline EXP-01 added"
+      ],
+      "status": "measured"
+    },
+    {
+      "commit": "pending-push",
+      "id": "v7",
+      "items": [
+        "nudge cycler",
+        "session commons",
+        "twitter on agent bus",
+        "social registry v3",
+        "nested PGO",
+        "orthogonal allocator",
+        "SIMD flatten",
+        "social-pgo template v4",
+        "fleet-hotline template v3 + EXP-02 prereg",
+        "7 new schemas",
+        "wizard v19 integration",
+        "bottleneck round results",
+        "hotline EXP-01 ITERATE",
+        "PR4/wiki reviews"
       ],
       "status": "measured"
     }

@@ -1,0 +1,6 @@
+{
+  "k": 3,
+  "max_age_s": 86400,
+  "query": "scenemark caching pgo",
+  "schema": "commons-auction-request/1"
+}

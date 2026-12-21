@@ -20,6 +20,13 @@ gatherer) and an optional soft-judge advisor.
 - 7 prereg experiments (E1–E7) plus the generic E8 hoist pattern in this template; all $0 for
   instrumentation with an optional advisory judge ceiling under the shared paid cap.
 
+## v4 hardening applied to the example
+The Downstairs group's v4 adoption uses the same 6 nodes and edges plus: an independent audit file
+for V/hard dials (hash-sealed), a sealed pre-change baseline (rows sha256 + W0), matched outcome
+pairs per edge with a one-sided 95% lower CI gate (>= 0.20 relative W saving), per-edge primary
+scoring (pooled W/V secondary), conjunctive quality floors (close_rate, stale_free,
+true_gate_recall), and one weekly Jev cap ($0.05) with experiment caps E7 $0.003 / panel $0.007.
+
 ## How to reuse the example
 1. Replace the role names with your group's roles in `group.config.json`.
 2. Keep caps and weights unless your group has a measured reason to change; if changed, do it

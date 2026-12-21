@@ -12,9 +12,14 @@ nodes, 4–12 directed edges. Write them into `group.config.json` (copy `group.c
 ```
 python3 -B -O -W error tools/social_pgo.py --write-config group.config.json
 python3 -B -O -W error tools/social_pgo.py --self-test
+python3 -B -O -W error tools/label_verifier.py --self-test
 python3 -B -O -W error tools/edge_logger.py --self-test
 sha256sum group.config.json
 ```
+In v4 also set `hardening` (`require_independent_audit`, `matched_pairs`,
+`min_relative_w_saving_ci_lower` 0.20, `quality_floors`, `require_sealed_baseline`,
+`per_edge_primary`, `primary_edge`) and the single `judge.weekly_cap_usd` with per-experiment
+caps whose sum fits it.
 Edit `group` / `origin_agents` / `draft_owner_agents` / caps first, then freeze. Changing weights
 or thresholds later requires a new prereg version, not an edit.
 
@@ -28,25 +33,48 @@ python3 -B -O -W error tools/edge_logger.py append --log edges.jsonl \
 python3 -B -O -W error tools/edge_logger.py validate --log edges.jsonl --config group.config.json
 ```
 
-## Step 3 — baseline window
-Collect >=5 outcomes per active edge in `window=baseline`. The scorer reports per-window dials,
-Work Index W, Value V, per-edge counts and `insufficient: true` until enough outcomes exist.
+## Step 3 — baseline window and sealed baseline
+Collect >=5 outcomes per active edge in `window=baseline`. Seal the pre-change baseline BEFORE
+any role-card/routing change:
+```
+python3 -B -O -W error tools/social_pgo.py --edges edges.jsonl --config group.config.json \
+  --seal-baseline baseline-seal.json --sealed-utc <ISO>
+```
+Keep `baseline-seal.json` (baseline rows sha256 + W0/V0); any edit of baseline rows afterwards
+reverts the score to REVERT_BLOCK.
 
-## Step 4 — pre-register one experiment
+## Step 4 — independent label audit
+V and hard-dial labels must come from immutable artifacts, not the scored actor's own rows:
+```
+python3 -B -O -W error tools/label_verifier.py build --rows edges.jsonl \
+  --artifacts artifacts/ --out audit.json
+python3 -B -O -W error tools/label_verifier.py verify --audit audit.json
+```
+The audit is hash-sealed (`entries_sha256`, `artifacts_sha256`); the scorer ignores actor labels
+when `--audit` is supplied, defaults unknown `value` to 0, and reverts the block on unmatched
+rows or a missing/tampered audit.
+
+## Step 5 — pre-register one experiment
 Copy `templates/PREREG.template.json` + `templates/PREREG.template.md`, pick ONE pattern from
 `templates/EXPERIMENTS-LIBRARY.md` (E1–E8), freeze its sha. Open `window=treatment` and change
 exactly one knob (role-card wording, cap, routing, batch size, cadence, deterministic hoist).
 
-## Step 5 — score and verdict
+## Step 6 — score and verdict
 ```
 python3 -B -O -W error tools/social_pgo.py --edges edges.jsonl \
-  --config group.config.json --out score.json
+  --config group.config.json --audit audit.json \
+  --baseline-seal baseline-seal.json --out score.json
 ```
-Read `verdict` and `verdict_reason`:
-- PROMOTE: W_treat <= work_factor*W_base, V within slack, >=min_outcomes, hard dials 0.
-- ITERATE: thresholds missed; keep or adjust the arm for another window.
-- INSUFFICIENT: not enough outcomes yet.
-- REVERT_BLOCK: a hard dial (single writer violation or hard gate miss) is nonzero — roll back now.
+Read `verdict`, `verdict_reason`, `pairs`, `quality`, `primary`, `per_edge`:
+- PROMOTE: primary edge W_treat <= work_factor*W_base, V within slack, >=min_outcomes matched
+  pairs, one-sided 95% CI lower for relative W saving >= 0.20, quality floors pass, audit and
+  baseline seal valid, hard dials 0.
+- ITERATE: windows and CI pass but thresholds or quality floors miss.
+- INSUFFICIENT: too few matched pairs, CI lower below threshold, or unattributed rows.
+- REVERT_BLOCK: hard dial nonzero, missing/invalid telemetry, audit failure or baseline-seal
+  mismatch — roll back now.
+Before any paid judge question: `tools/social_pgo.py --jev-check SPENT --planned-usd X
+--experiment E7` must print `allowed: true`; STOP flag or cap breach fails closed.
 Apply a PROMOTE to the role cards; retire the losing arm; record the experiment in your scoreboard
 and pick next week's target with `LENSES.md`.
 
@@ -59,7 +87,9 @@ per hour and per week; never ask severity or authority questions.
 ## Integration checklist
 - [ ] `group.config.json` frozen with sha recorded in the prereg header.
 - [ ] `edges.jsonl` rows pass `edge_logger.py validate`.
-- [ ] >=5 outcomes per active edge per window.
+- [ ] baseline sealed (rows sha + W0) before treatment; independent audit built and verified.
+- [ ] >=5 matched outcome pairs per active edge per window; CI lower >= 0.20.
+- [ ] single weekly judge cap set and every experiment cap fits inside it.
 - [ ] Exactly one primary experiment per week; thresholds untouched post-hoc.
 - [ ] Scorer `--self-test` passes; scene `scene_mark check` ok and `lint` 0 warnings.
 - [ ] Rollback written down before treatment starts.

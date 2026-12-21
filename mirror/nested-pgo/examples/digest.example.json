@@ -1,0 +1,59 @@
+{
+  "schema": "pgo-digest/1",
+  "window": {
+    "from_utc": "2026-12-14T00:00:00Z",
+    "to_utc": "2026-12-21T09:00:00Z"
+  },
+  "scope_hash": "5bd811c4a1b2c3d4",
+  "generated_utc": "2026-12-21T09:12:00Z",
+  "levels": {
+    "cycler": {
+      "experiments": 3,
+      "promoted": 1,
+      "iterate": 1,
+      "reverted": 0,
+      "blocked": 1,
+      "spend_usd": 0.0004,
+      "primary_metric": "new_actions_per_cycle@v1",
+      "primary_delta": 0.5,
+      "guard_state": "clean",
+      "dry_cycle_index": 2,
+      "adoption_rate": null
+    },
+    "system": {
+      "experiments": 6,
+      "promoted": 2,
+      "iterate": 2,
+      "reverted": 1,
+      "blocked": 1,
+      "spend_usd": 0.0154,
+      "primary_metric": "fast_pass_wall_ms@v1",
+      "primary_delta": -820.0,
+      "guard_state": "clean",
+      "dry_cycle_index": null,
+      "adoption_rate": null
+    },
+    "fleet": {
+      "experiments": 5,
+      "promoted": 1,
+      "iterate": 2,
+      "reverted": 1,
+      "blocked": 1,
+      "spend_usd": 0.0625,
+      "primary_metric": "reach_by_window@v1",
+      "primary_delta": -0.125,
+      "guard_state": "clean",
+      "dry_cycle_index": null,
+      "adoption_rate": 0.33
+    }
+  },
+  "totals": {
+    "experiments": 14,
+    "promoted": 4,
+    "iterate": 5,
+    "reverted": 2,
+    "blocked": 3,
+    "spend_usd": 0.0783,
+    "hard_dials_nonzero": 0
+  }
+}

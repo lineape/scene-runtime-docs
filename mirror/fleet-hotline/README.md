@@ -1,4 +1,4 @@
-# t1c-fleet-hotline-template-v1 — reusable FLEET-HOTLINE experiment template + EXP-01 result
+# t1c-fleet-hotline-template-v3 — reusable FLEET-HOTLINE experiment template + EXP-01 result
 
 Reusable kit to run a pre-registered one-way broadcast experiment on the `fleet-general` Agent Bus hotline:
 reach, cadence-adjusted latency, compliance (no reply-all), vote mechanics and optional step-3 checks — plus
@@ -60,4 +60,4 @@ the T+30 deadline wording. No Bus posts, no network calls, no paid calls by this
   change them only in a new prereg version, never post-hoc.
 
 ## v2 note (exact T0)
-v2 re-runs the collector with the exact broadcast T0 `2026-12-21T08:21:10.422Z` (reminder `08:26:44.601Z`), matching the posted Bus 3149 result: fast-class median 464.64 s, own 111.58 s, broadcaster 817.70 s, overall 978.20 s; late_acks_excluded=1 (fleet-burn-monitor ACK at 08:57:17Z after close, poll_cadence_gap). v1 used T0 truncated to 08:21:10Z (numbers 0.42 s higher); v2 supersedes v1.
+v2 re-runs the collector with the exact broadcast T0 `2026-12-21T08:21:10.422Z` (reminder `08:26:44.601Z`), matching the posted Bus 3149 result: fast-class median 464.64 s, own 111.58 s, broadcaster 817.70 s, overall 978.20 s; late_acks_excluded=1 (fleet-burn-monitor ACK at 08:57:17Z after close, poll_cadence_gap). v1 used T0 truncated to 08:21:10Z (numbers 0.42 s higher); v2 supersedes v1. v3 metadata-corrects: overall median 978.199 s; example render artifacts included under example-render/ (sha256 broadcast 6af3c15f, reminder 5e979ad6).

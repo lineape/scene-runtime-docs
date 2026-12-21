@@ -1,0 +1,240 @@
+{
+  "$id": "https://mirror.example.invalid/schemas/pgo-registry-1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Nested PGO experiment registry record (pgo-registry/1): one row shape across cycler, system and fleet levels.",
+  "properties": {
+    "canonical_pack": {
+      "const": "t1c-nested-pgo-architecture-v1",
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "canonical_sha256": {
+      "const": "872cca264bd807246424f149aee04ffc16bcbde628c09299d4f6b1716b7d0285",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "config_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "entries": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "arms": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "desc": {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 24,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "desc"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "cap_usd": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "claim": {
+            "maxLength": 400,
+            "minLength": 8,
+            "type": "string"
+          },
+          "config_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "created_utc": {
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "lower",
+              "higher"
+            ]
+          },
+          "guards": {
+            "items": {
+              "maxLength": 160,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "hypothesis_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^pgo-(cycler|system|fleet)-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{4}$",
+            "type": "string"
+          },
+          "lens": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "level": {
+            "enum": [
+              "cycler",
+              "system",
+              "fleet"
+            ]
+          },
+          "metric": {
+            "pattern": "^[a-z0-9_]+@v[0-9]+$",
+            "type": "string"
+          },
+          "n_required": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "owner_role": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "parent_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prereg_sha": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "result_sha": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rollback": {
+            "maxLength": 300,
+            "minLength": 4,
+            "type": "string"
+          },
+          "scope_hash": {
+            "pattern": "^[0-9a-f]{16}$",
+            "type": "string"
+          },
+          "spend_usd": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "preregistered",
+              "running",
+              "scored",
+              "promoted",
+              "iterate",
+              "reverted",
+              "blocked"
+            ]
+          },
+          "supersedes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tags": {
+            "items": {
+              "maxLength": 40,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "target": {
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "threshold": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "updated_utc": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "PROMOTE",
+              "ITERATE",
+              "REVERT",
+              "REVERT_BLOCK",
+              "INSUFFICIENT",
+              null
+            ]
+          },
+          "verdict_rule": {
+            "maxLength": 300,
+            "minLength": 8,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "level",
+          "parent_id",
+          "target",
+          "lens",
+          "claim",
+          "hypothesis_hash",
+          "arms",
+          "metric",
+          "direction",
+          "threshold",
+          "verdict_rule",
+          "n_required",
+          "guards",
+          "rollback",
+          "cap_usd",
+          "status",
+          "created_utc",
+          "updated_utc"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "generated_utc": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "type": "string"
+    },
+    "schema": {
+      "const": "pgo-registry/1"
+    }
+  },
+  "required": [
+    "schema",
+    "generated_utc",
+    "entries",
+    "canonical_pack",
+    "canonical_sha256"
+  ],
+  "title": "Nested PGO registry",
+  "type": "object",
+  "x-canonical-document": "t1c-nested-pgo-architecture-v1"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pgo-metric-catalogue/1",
+  "title": "Nested PGO metric taxonomy",
+  "type": "object",
+  "required": ["schema", "metrics"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "pgo-metric-catalogue/1"},
+    "metrics": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["scope", "unit", "direction", "aggregation", "definition"],
+        "additionalProperties": false,
+        "properties": {
+          "scope": {"enum": ["cycler", "system", "social", "fleet"]},
+          "unit": {"enum": ["count", "ratio", "ms", "s", "min", "tok_s", "usd", "usd_per_task", "gi_byte_per_hour", "chars", "index", "score"]},
+          "direction": {"enum": ["lower", "higher"]},
+          "aggregation": {"enum": ["median", "mean", "p50", "p95", "sum", "last", "share"]},
+          "hard_dial": {"type": "boolean"},
+          "definition": {"type": "string", "minLength": 8, "maxLength": 240},
+          "source": {"type": "string", "maxLength": 120}
+        }
+      }
+    }
+  }
+}

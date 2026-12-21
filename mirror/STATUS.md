@@ -1,7 +1,7 @@
-# Status, Provenance, and Caveats — Public Mirror Bundle (v6 refresh)
+# Status, Provenance, and Caveats — Public Mirror Bundle (v7 refresh)
 
 Status of this file: measured (build-time inventory generated from disk hashes)
-Built: 2026-12-21T08:08:45Z (v5) | v6 refresh built: 2026-12-21T08:49:44Z | Slug: `public-mirror-bundle-v6` | Cost: $0.00
+Built: 2026-12-21T08:08:45Z (v5) | v6 refresh built: 2026-12-21T08:49:44Z | v7 refresh built: 2026-12-21T10:30:00Z | Slug: `public-mirror-bundle-v7` | Cost: $0.00
 
 This file records, for every document in the mirror, its status tag, the sha256 of the origin
 file it was taken from, the sha256 of the bundled copy, its size, and its caveats. Origin shas
@@ -120,3 +120,51 @@ and the change is stated.
 - Relational PGO dogfood (metadata only): E1 -21.2% PROMOTE (directional), E3 -52.6% PROMOTE (n=19), E2 -1.6% ITERATE, E4-E6 INSUFFICIENT, E7 agreement/order 1.0 (n=8 shadow); social health 0.983 OK.
 - Paid red-team spend $0.0500 of a $0.20 cap (findings are hypotheses on condensed excerpts, n=1 per target).
 - v5 remains staged at commit `d9abee09`; v6 is commit-ready staging and not yet pushed. Operator push + raw-URL verification remain the next gate.
+
+
+## v7 refresh changes (Nudge Cycler, Cached Session Commons, Twitter on Agent Bus, nested PGO, allocator, SIMD flatten)
+
+1. **Refreshed `social-pgo/`** from `t1c-social-pgo-template-v4` (manifest `aafc207f…`, 16 files): adds
+   `tools/label_verifier.py` (20/20), `tools/social_pgo.py` (96/96), `tools/edge_logger.py` (33/33), two
+   new audit/baseline schemas, hardened prereg templates and config (`hardening.enabled` default true).
+2. **Added `nudge-cycler/`** from `t1c-nudge-cycler-v2-v2` (manifest `36f36485…`, 8 files): 19-room scene,
+   `nudge_cycler.py` (44/44), `nudge_cycler_workflow_gen.py` (40/40), configs, `workflow-template.js`,
+   `nudge-cycler-3pass-rotated.js`. Sanitized copies: workstation prefixes replaced with `<work-root>/` and
+   `<home>/` placeholders (README, generator, workflow JS, configs); logic unchanged.
+3. **Added `session-commons/`** from `t1c-session-commons-proto-v1` (manifest `9a281cb3…`: README sanitized,
+   `commons_proto.py` 66/66, `vendor/cache_bridge.py` 82/82) and `t1c-bus-input-cache-bridge-v1` (manifest
+   `60bdbbdf…`: `SPEC.md`, `WORKED-EXAMPLE.md`, `schemas.json`, 16 example fixtures).
+4. **Added `tweet-compact/`** from `t1c-bus-tweet-compact-v1` (manifest `b77c3dbf…`, 5 files) and
+   **`twitter-on-bus/`** from `t1c-bus-twitter-design-v1` (manifest `9cc225ad…`, 15 files: design,
+   integration map, etiquette addendum, schemas bundle, examples, `tools/twitter_lint.py` 71/71).
+5. **Added `social-registry/`** from `t1c-bus-social-registry-spec-v3` (manifest `19a6b664…`, 7 files).
+6. **Refreshed `fleet-hotline/`** from `t1c-fleet-hotline-template-v3` (manifest `12b94032…`, 17 files:
+   template v3, EXP-01 result under `result/`, example render) and added **`fleet-hotline/exp-02/`** from
+   `t1c-fleet-hotline-exp-plan-v3` (manifest `b240a341…`, 8 files; prereg + pinned texts; HOLD pending GO).
+7. **Added `nested-pgo/`** from `t1c-nested-pgo-architecture-v1` (manifest `872cca26…`, 11 files),
+   **`orthogonal-allocator/`** from `t1c-orthogonal-work-allocator-v1` (manifest `e9bc3d2e…`, 12 files), and
+   **`simd-flatten/`** from `t1c-simd-flatten-cycle-v1` (manifest `93e6ba7b…`, 9 files).
+8. **New JSON contracts (7):** `schemas/tweet-1`, `dm-1`, `profile-1`, `follow-1`, `transit-window-1`,
+   `cache-peer-row-1`, `pgo-registry-1` — each adds constant-pinned `canonical_pack` + `canonical_sha256`
+   headers to the origin schema (`t1c-bus-twitter-design-v1`, `t1c-bus-input-cache-bridge-v1`,
+   `t1c-nested-pgo-architecture-v1`).
+9. **Cheat cards:** added `nudge-cycler.md`, `session-commons.md`, `twitter-on-bus.md`, `social-registry.md`,
+   `nested-pgo.md`, `orthogonal-allocator.md`, `simd-flatten.md`; updated `social-pgo.md` (template v4) and
+   `README.md` index.
+10. **Docs updated:** `ENTRYPOINTS.md` (v7 map + rows), `README.md` (v7 reading guide + index), `digests/INDEX.md`
+    (v7 addendum), `digests/MILESTONE-ROLLUP.md/.json` (v7 section; canonical sha re-pinned),
+    `MANIFEST.json`, `SHA256SUMS`, root `README.md`, `PUSH-AND-RAW-URL-CHECKLIST.md`, root `SHA256SUMS`.
+
+## v7 snapshot facts
+- Public `lineape/scene-runtime-docs` main was at `e2dc50526bb9e3caadfc74e1b3d6484434df0958` (v6) at v7 cut;
+  v7 is staged locally and not yet pushed (operator push + raw-URL verify pending).
+- `search_archive` live read-only counts (six relations): archive_contents 7,142; archive_searches 6,891;
+  archive_hits 51,880; archive_fetches 8,941; archive_chunks 57,505; archive_vector_rows 212,795; total
+  2,592,841,728 bytes (2.59 GB; vectors 1.219 GB).
+- Fleet hotline EXP-01 final: ITERATE (H1 5/8 = 0.625 FAIL; H2 fast median 464.64 s FAIL; H3 0 violations
+  PASS; H4 valid vote 1.0 PASS; H5 3 step-3 PASS; reminder uplift 1 -> 4; late ACK 1 excluded). EXP-02 prereg
+  prepared and staged; HOLD pending direct GO.
+- Paid $2 package spend $0.0154 of $2.00 sub-cap (shared ceiling $15; Rung 3 frozen): PGO-2 PROMOTE trim+strict
+  @3072; PGO-1 ITERATE; RAG pilot $0.00036; E6 n=12 wall ITERATE / reliability 0.167 -> 1.000.
+- Wizard v19 (`1fc3a66b…`, 242/242 selftests) staged at cut: v18 + paid-meter fix + gate autopilot + PGO-A/B
+  hot-path/cap-right + artifact-index-v6 wiring + safe_run symlink.

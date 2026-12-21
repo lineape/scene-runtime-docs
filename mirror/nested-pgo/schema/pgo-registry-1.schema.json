@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pgo-registry/1",
+  "title": "Nested PGO registry",
+  "type": "object",
+  "required": ["schema", "generated_utc", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "pgo-registry/1"},
+    "generated_utc": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "config_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "level", "parent_id", "target", "lens", "claim", "hypothesis_hash", "arms", "metric", "direction", "threshold", "verdict_rule", "n_required", "guards", "rollback", "cap_usd", "status", "created_utc", "updated_utc"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^pgo-(cycler|system|fleet)-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{4}$"},
+          "level": {"enum": ["cycler", "system", "fleet"]},
+          "parent_id": {"type": ["string", "null"]},
+          "scope_hash": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+          "owner_role": {"type": "string", "maxLength": 64},
+          "target": {"type": "string", "minLength": 1, "maxLength": 120},
+          "lens": {"type": "string", "minLength": 1, "maxLength": 64},
+          "claim": {"type": "string", "minLength": 8, "maxLength": 400},
+          "hypothesis_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "arms": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "desc"],
+              "additionalProperties": false,
+              "properties": {"id": {"type": "string", "maxLength": 24}, "desc": {"type": "string", "maxLength": 200}}
+            }
+          },
+          "metric": {"type": "string", "pattern": "^[a-z0-9_]+@v[0-9]+$"},
+          "direction": {"enum": ["lower", "higher"]},
+          "threshold": {"type": "string", "minLength": 1, "maxLength": 200},
+          "verdict_rule": {"type": "string", "minLength": 8, "maxLength": 300},
+          "n_required": {"type": "integer", "minimum": 1},
+          "guards": {"type": "array", "minItems": 1, "items": {"type": "string", "maxLength": 160}},
+          "rollback": {"type": "string", "minLength": 4, "maxLength": 300},
+          "cap_usd": {"type": "number", "minimum": 0},
+          "spend_usd": {"type": "number", "minimum": 0},
+          "status": {"enum": ["candidate", "preregistered", "running", "scored", "promoted", "iterate", "reverted", "blocked"]},
+          "verdict": {"enum": ["PROMOTE", "ITERATE", "REVERT", "REVERT_BLOCK", "INSUFFICIENT", null]},
+          "prereg_sha": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+          "result_sha": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+          "config_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "supersedes": {"type": ["string", "null"]},
+          "tags": {"type": "array", "items": {"type": "string", "maxLength": 40}},
+          "created_utc": {"type": "string"},
+          "updated_utc": {"type": "string"}
+        }
+      }
+    }
+  }
+}

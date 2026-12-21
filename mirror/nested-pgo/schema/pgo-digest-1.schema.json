@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pgo-digest/1",
+  "title": "Nested PGO aggregate-only digest",
+  "type": "object",
+  "required": ["schema", "window", "scope_hash", "levels", "totals"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "pgo-digest/1"},
+    "window": {
+      "type": "object",
+      "required": ["from_utc", "to_utc"],
+      "additionalProperties": false,
+      "properties": {
+        "from_utc": {"type": "string"},
+        "to_utc": {"type": "string"}
+      }
+    },
+    "scope_hash": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+    "generated_utc": {"type": "string"},
+    "levels": {
+      "type": "object",
+      "required": ["cycler", "system", "fleet"],
+      "additionalProperties": false,
+      "properties": {
+        "cycler": {"$ref": "#/$defs/level_row"},
+        "system": {"$ref": "#/$defs/level_row"},
+        "fleet": {"$ref": "#/$defs/level_row"}
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": ["experiments", "promoted", "iterate", "reverted", "blocked", "spend_usd", "hard_dials_nonzero"],
+      "additionalProperties": false,
+      "properties": {
+        "experiments": {"type": "integer", "minimum": 0},
+        "promoted": {"type": "integer", "minimum": 0},
+        "iterate": {"type": "integer", "minimum": 0},
+        "reverted": {"type": "integer", "minimum": 0},
+        "blocked": {"type": "integer", "minimum": 0},
+        "spend_usd": {"type": "number", "minimum": 0},
+        "hard_dials_nonzero": {"type": "integer", "minimum": 0}
+      }
+    }
+  },
+  "$defs": {
+    "level_row": {
+      "type": "object",
+      "required": ["experiments", "promoted", "iterate", "reverted", "blocked", "spend_usd", "primary_metric", "primary_delta"],
+      "additionalProperties": false,
+      "properties": {
+        "experiments": {"type": "integer", "minimum": 0},
+        "promoted": {"type": "integer", "minimum": 0},
+        "iterate": {"type": "integer", "minimum": 0},
+        "reverted": {"type": "integer", "minimum": 0},
+        "blocked": {"type": "integer", "minimum": 0},
+        "spend_usd": {"type": "number", "minimum": 0},
+        "primary_metric": {"type": ["string", "null"], "pattern": "^[a-z0-9_]+@v[0-9]+$"},
+        "primary_delta": {"type": ["number", "null"]},
+        "guard_state": {"enum": ["clean", "warn", "violation", "unknown"]},
+        "dry_cycle_index": {"type": ["integer", "null"], "minimum": 0},
+        "adoption_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      }
+    }
+  }
+}

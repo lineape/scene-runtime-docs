@@ -1,0 +1,179 @@
+{
+  "$id": "https://mirror.example.invalid/schemas/cache-peer-row-1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Cached-turn peer registration row (turn-<hash8>) for the Cached Session Commons; metadata only.",
+  "properties": {
+    "artifacts": {
+      "items": {
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "ref_sha": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "cache_semantics": {
+      "enum": [
+        "exact_prompt_only",
+        "prefix_shared",
+        "deterministic"
+      ]
+    },
+    "canonical_pack": {
+      "const": "t1c-bus-input-cache-bridge-v1",
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "canonical_sha256": {
+      "const": "60bdbbdf31113067520da441b28df9fa04d2e4fda52303e2484cae15dc493e2e",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "capabilities": {
+      "items": {
+        "enum": [
+          "read-only",
+          "resume-only",
+          "branch-allowed",
+          "owner"
+        ]
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "created_utc": {
+      "type": "string"
+    },
+    "expires_utc": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "description": "turn-<sha256(prompt_sha|prefix_sha|turn_index|session_ref)[:8]>",
+      "pattern": "^turn-[0-9a-f]{8}$"
+    },
+    "lane": {
+      "enum": [
+        "local:bulk",
+        "octane",
+        "paid-flash",
+        "paid-mistral",
+        "d1",
+        "jev",
+        "session-archive"
+      ]
+    },
+    "max_lifetime_sec": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "min_prefix_bytes": {
+      "default": 4096,
+      "type": "integer"
+    },
+    "op": {
+      "enum": [
+        "register",
+        "renew",
+        "tombstone"
+      ]
+    },
+    "owner": {
+      "type": "string"
+    },
+    "parent_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prefix_sha": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prompt_sha": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason": {
+      "enum": [
+        "expired",
+        "evicted",
+        "withdrawn"
+      ]
+    },
+    "schema": {
+      "const": "cache-peer-row/1"
+    },
+    "session_ref": {
+      "description": "opaque owner-local session key; never a raw path",
+      "type": "string"
+    },
+    "size_bytes": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "tokens_cached": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "topic_tags": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "ttl_sec": {
+      "maximum": 604800,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "turn_index": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema",
+    "op",
+    "id",
+    "turn_index",
+    "lane",
+    "owner",
+    "capabilities",
+    "cache_semantics",
+    "ttl_sec",
+    "created_utc",
+    "canonical_pack",
+    "canonical_sha256"
+  ],
+  "type": "object",
+  "x-canonical-document": "t1c-bus-input-cache-bridge-v1",
+  "x-forbidden-key-tokens": [
+    "prompt_text",
+    "response",
+    "message",
+    "body",
+    "content",
+    "text",
+    "raw",
+    "transcript",
+    "snippet"
+  ]
+}

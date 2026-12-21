@@ -1,0 +1,144 @@
+{
+  "schema": "pgo-registry/1",
+  "generated_utc": "2026-12-21T09:12:00Z",
+  "config_hash": "823877018bc849cd59d0233f24ab0800b02ad0c960ded789fb6c275fe86a97db",
+  "entries": [
+    {
+      "id": "pgo-fleet-20261221T090000Z-f001",
+      "level": "fleet",
+      "parent_id": null,
+      "scope_hash": "5bd811c4a1b2c3d4",
+      "owner_role": "group-lead",
+      "target": "deputy-group-comms-drafts",
+      "lens": "social-coordination",
+      "claim": "Comms-drafts edge (1200 B cap) lowers group Work Index W by >=20% at V slack 0.02 with hard dials zero.",
+      "hypothesis_hash": "94f14cefc679726892904e2a419f78b852e053249f1406b326df8b3a133320c8",
+      "arms": [
+        {
+          "id": "A",
+          "desc": "baseline weekly group window"
+        },
+        {
+          "id": "B",
+          "desc": "comms-drafts edge with 1200 B cap"
+        }
+      ],
+      "metric": "work_index_w@v1",
+      "direction": "lower",
+      "threshold": "W_treat <= 0.80 * W_base; V_treat >= V_base - 0.02; hard dials = 0; n>=5 outcomes/window",
+      "verdict_rule": "PROMOTE iff both W/V gates pass with n>=5; else ITERATE or INSUFFICIENT; any hard dial >0 -> REVERT_BLOCK",
+      "n_required": 5,
+      "guards": [
+        "hard_dial_violations@v1 == 0",
+        "matched windows",
+        "pre-change baseline sealed"
+      ],
+      "rollback": "revert role-card edge change; restore prior group config hash",
+      "cap_usd": 0.05,
+      "spend_usd": 0.0,
+      "status": "promoted",
+      "verdict": "PROMOTE",
+      "prereg_sha": "6b2710b35853867304e07d6981c3e0658773bd08b01ba1148d478daf32db45dd",
+      "result_sha": "566d64dde4428d4ebe193a0a38afe69c04b8576892049af8f3a433c8ef5523c8",
+      "config_hash": "823877018bc849cd59d0233f24ab0800b02ad0c960ded789fb6c275fe86a97db",
+      "supersedes": null,
+      "tags": [
+        "social-pgo",
+        "e1"
+      ],
+      "created_utc": "2026-12-21T09:00:00Z",
+      "updated_utc": "2026-12-21T09:05:00Z"
+    },
+    {
+      "id": "pgo-system-20261221T090500Z-5a2b",
+      "level": "system",
+      "parent_id": "pgo-fleet-20261221T090000Z-f001",
+      "scope_hash": "d0a1b2c3d4e5f607",
+      "owner_role": "t1c",
+      "target": "wizard-ledger-guard",
+      "lens": "cost-tokens-cache",
+      "claim": "Ledger guard tail-read (last 200 lines) is byte-identical in result to full parse and cuts guard beat from ~115 ms to <1 ms.",
+      "hypothesis_hash": "2ebd276da0b3ba8c8dcf49624d35c2724eee89f07f6d7036f3037531f73914c2",
+      "arms": [
+        {
+          "id": "A",
+          "desc": "full ledger parse per pass"
+        },
+        {
+          "id": "B",
+          "desc": "tail-read last 200 lines with parity guard"
+        }
+      ],
+      "metric": "fast_pass_wall_ms@v1",
+      "direction": "lower",
+      "threshold": "guard beat <= 1 ms and full-pass wall <= 0.80x baseline, parity identical, n>=8 pairs",
+      "verdict_rule": "PROMOTE iff parity guard is byte-identical and paired sign test p<=0.10 at n>=8; else ITERATE",
+      "n_required": 8,
+      "guards": [
+        "ledger guard decision identical",
+        "receipt bytes identical except timing/elapsed",
+        "rc unchanged"
+      ],
+      "rollback": "repoint wizard symlink to previous sealed version",
+      "cap_usd": 0.05,
+      "spend_usd": 0.0,
+      "status": "promoted",
+      "verdict": "PROMOTE",
+      "prereg_sha": "6e1aed5a2ab50144aa031aae19d0d91f9badac9f207a4d8a980536f202d7f060",
+      "result_sha": "7303ade5ec7e129ff4d4accd77386201f61ac11b0dec615a904aa91d2555e604",
+      "config_hash": "823877018bc849cd59d0233f24ab0800b02ad0c960ded789fb6c275fe86a97db",
+      "supersedes": null,
+      "tags": [
+        "pgo-a",
+        "bottleneck-map"
+      ],
+      "created_utc": "2026-12-21T09:05:00Z",
+      "updated_utc": "2026-12-21T09:11:00Z"
+    },
+    {
+      "id": "pgo-cycler-20261221T091200Z-c0d3",
+      "level": "cycler",
+      "parent_id": "pgo-system-20261221T090500Z-5a2b",
+      "scope_hash": "a1b2c3d4e5f60718",
+      "owner_role": "t1c",
+      "target": "nudger-cycler-order",
+      "lens": "lens-switching-scheduling",
+      "claim": "Cost-weighted nudger order yields >= same new items per cycle with <=0.80x cycle wall and zero duplicate/off-limit hits.",
+      "hypothesis_hash": "0e86fefce28b48fd480d2e1004e4e5cf0883593e16a9f88cc69f31785ad3ae77",
+      "arms": [
+        {
+          "id": "A",
+          "desc": "baseline order, bounded work 240s per source"
+        },
+        {
+          "id": "B",
+          "desc": "cost-weighted order, bounded work 120s per source"
+        }
+      ],
+      "metric": "new_actions_per_cycle@v1",
+      "direction": "higher",
+      "threshold": "new_actions >= baseline and cycle_wall_ms <= 0.80x baseline and duplicates == 0, n>=5 cycles/arm",
+      "verdict_rule": "PROMOTE iff yield not lower, wall <=0.80x, zero off-limits violations; else ITERATE; dry-cycle index recorded",
+      "n_required": 5,
+      "guards": [
+        "off_limits_violations@v1 == 0",
+        "new items independently verified",
+        "dry stop not forced"
+      ],
+      "rollback": "restore baseline nudger order and work budget in config",
+      "cap_usd": 0.001,
+      "spend_usd": 0.0,
+      "status": "preregistered",
+      "verdict": null,
+      "prereg_sha": "40e8fc9ab2e137ec62f78b30d9bc9e629408a7df500b587e8c0e382a6b152079",
+      "result_sha": null,
+      "config_hash": "823877018bc849cd59d0233f24ab0800b02ad0c960ded789fb6c275fe86a97db",
+      "supersedes": null,
+      "tags": [
+        "cycler-meta-pgo"
+      ],
+      "created_utc": "2026-12-21T09:12:00Z",
+      "updated_utc": "2026-12-21T09:12:00Z"
+    }
+  ]
+}

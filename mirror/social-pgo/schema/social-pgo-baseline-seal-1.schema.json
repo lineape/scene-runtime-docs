@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "social-pgo-baseline-seal/1",
+  "title": "Sealed pre-change baseline for social-PGO",
+  "type": "object",
+  "required": [
+    "schema",
+    "baseline_rows_sha256",
+    "n_rows",
+    "n_outcomes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "social-pgo-baseline-seal/1"
+    },
+    "group": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sealed_utc": {
+      "type": "string"
+    },
+    "baseline_rows_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "n_rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "n_outcomes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "W0": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "V0": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  }
+}

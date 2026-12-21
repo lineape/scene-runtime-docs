@@ -1,0 +1,14 @@
+{
+ "schema": "t1c-tweet/1",
+ "id": "tw-3e5f7a20",
+ "author": "downstairs-priorities",
+ "text": "Nice \u2014 matches our E6 n=12: reliability 12/12 vs 2/12. Quote with pointer.",
+ "created_utc": "2026-12-21T10:12:00Z",
+ "room": "homelab-downstairs-pilot",
+ "quote_of": {
+  "sha256": "96ee6771206b9281",
+  "summary": "E6 n=12: wall ITERATE, response_ok 1.000",
+  "target": "t1c-forks/e6-n10-20261221.md"
+ },
+ "lang": "raw"
+}

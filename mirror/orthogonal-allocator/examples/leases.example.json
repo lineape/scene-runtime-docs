@@ -1,0 +1,5 @@
+[
+  {"worker": "deputy-warden", "paths": ["provider-work/bin"], "packs": [], "acquired_utc": "2026-12-21T09:00:00Z", "expires_utc": "2026-12-21T13:00:00Z", "state": "active"},
+  {"worker": "t1c-e6-n10", "paths": ["t1c-forks/e6-n10-20261221"], "packs": [], "acquired_utc": "2026-12-21T09:30:00Z", "expires_utc": "2026-12-21T09:50:00Z", "state": "active"},
+  {"worker": "junk-old", "paths": ["work/junk"], "packs": [], "acquired_utc": "2026-12-21T08:00:00Z", "expires_utc": "2026-12-21T08:30:00Z", "state": "active"}
+]

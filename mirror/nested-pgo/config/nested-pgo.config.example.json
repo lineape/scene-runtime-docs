@@ -1,0 +1,128 @@
+{
+  "schema": "nested-pgo-config/1",
+  "group": "downstairs-default",
+  "config_hash": "823877018bc849cd59d0233f24ab0800b02ad0c960ded789fb6c275fe86a97db",
+  "polarity": {
+    "paid_rung_frozen": true,
+    "rung3_paid_pgo": "FROZEN"
+  },
+  "levels": {
+    "cycler": {
+      "max_cycles": 3,
+      "work_budget_s": 240,
+      "cap_usd_per_run": 0.001,
+      "dry_stop": true,
+      "default_spend_usd": 0.0
+    },
+    "system": {
+      "cadence_tiers": [
+        "micro",
+        "fast",
+        "hourly",
+        "weekly"
+      ],
+      "hourly_top_n": 3,
+      "max_primary_experiments_per_week": 1,
+      "cap_usd_per_hour": 0.05,
+      "lens_selector": "ucb1",
+      "cooldown_hours": 6,
+      "anti_monoculture": {
+        "repeat_lens_penalty": 0.35,
+        "repeat_target_penalty": 0.5
+      }
+    },
+    "fleet": {
+      "shared_cap_usd": 15.0,
+      "package_caps_usd": {
+        "render": 0.7,
+        "prompt_ab": 0.2,
+        "rag": 0.25,
+        "golden": 0.25,
+        "redteam": 0.25,
+        "hotline": 0.25,
+        "reserve": 0.1
+      },
+      "digest_cadence": "weekly",
+      "registry_share": "aggregate_only",
+      "league": {
+        "normalise_by": "baseline",
+        "dedupe": "hypothesis_hash"
+      }
+    }
+  },
+  "inheritance": {
+    "cap_rule": "child_cap <= parent_cap",
+    "off_limits": "append-only from parent",
+    "freeze": "parent freeze wins",
+    "config_hash_chain": "sha256(parent_cfg_hash || canonical(own_cfg))"
+  },
+  "nudgers": [
+    {
+      "key": "self-poker",
+      "source": "nudger_v3_self_poker.py"
+    },
+    {
+      "key": "hourly-wayfinder",
+      "source": "hourly-reports/STATUS.json"
+    },
+    {
+      "key": "oracle-f5",
+      "source": "oracle.py"
+    },
+    {
+      "key": "five-blockers",
+      "source": "five_blockers.py"
+    },
+    {
+      "key": "pipeline-beats",
+      "source": "hourly_pipeline_beats.py"
+    },
+    {
+      "key": "social-registry",
+      "source": "social_beats.py"
+    },
+    {
+      "key": "science-queue",
+      "source": "hourly-science-queue.jsonl"
+    },
+    {
+      "key": "profiler-tldr",
+      "source": "receipt.profiler"
+    }
+  ],
+  "lenses": [
+    "value-priorities",
+    "latency-fps",
+    "cost-tokens-cache",
+    "reliability-gates",
+    "hoist-lanes",
+    "social-coordination",
+    "render-scene-quality",
+    "models-routing-triage",
+    "data-hygiene-ops",
+    "science-meta",
+    "lens-switching-scheduling",
+    "general-scenes",
+    "queue-wip-kill"
+  ],
+  "promote_rule": {
+    "min_n_pairs": 5,
+    "min_n_hoist_or_prefilter": 30,
+    "alpha_small_n": 0.1,
+    "hard_dials_must_equal": 0,
+    "require_prereg_sha": true,
+    "require_rollback": true,
+    "one_sided_ci_lower_min": 0.2
+  },
+  "off_limits": [
+    "no Bus posts or external sends",
+    "no git pushes or repo mutations",
+    "no permission or settings edits",
+    "no port exposure",
+    "no reading or echoing credentials or private keys",
+    "no raw transcripts or private paths/IPs/emails in outputs (DOT-05=0)",
+    "no mutation of live files, bin symlinks or sealed packs",
+    "no paid calls beyond inherited caps; Rung 3 frozen"
+  ],
+  "rollback": "repoint config hash / symlink to previous sealed version; restore arm; no state edits"
+}

@@ -1,12 +1,13 @@
 # scene-runtime-docs — Downstairs R&D public-safe mirror (staging repo)
 
-Status: published — v4 refresh live at commit `0dd83570daea7642f096b61e5381423d4d45a727` on the public repository
-`github.com/lineape/scene-runtime-docs` (branch `main`). This checkout carries v5 (staged `d9abee09`) and
-adds a v6 refresh (commit-ready, not yet pushed): commit-pinned entrypoints, per-subsystem one-page cheat
-cards, minimal JSON schemas with canonical headers, a milestone digest rollup, and adopter packages for
-social-PGO, the wayfinder conformance kit, and the Agent-Bus relay queue.
+Status: published — v4 (`0dd8357`), v5 (`d9abee09`), and v6 (`e2dc50526bb9e3caadfc74e1b3d6484434df0958`) are live
+on the public repository `github.com/lineape/scene-runtime-docs` (branch `main`). This checkout adds a v7
+refresh (commit-ready, not yet pushed): Nudge Cycler, Cached Session Commons, Twitter on Agent Bus,
+social-circle registry v3, nested PGO architecture, orthogonal work allocator, SIMD-flattened cycle,
+social-PGO template v4, fleet-hotline template v3 + EXP-02 prereg, 7 new JSON schemas and 7 new cheat
+cards; entrypoints and milestone rollup updated.
 
-Built: 2026-12-21 (UTC) | Cost: $0.00 | Source: `t1c-public-mirror-bundle-v6` refresh of the v5 mirror
+Built: 2026-12-21 (UTC) | Cost: $0.00 | Source: `t1c-public-mirror-bundle-v7` refresh of the v6 mirror
 
 This repository is the commit-ready staging copy of the Downstairs R&D public-safe documentation
 mirror. It is plain Markdown, JSON, and one stdlib Python verifier, designed to be read over
@@ -38,6 +39,14 @@ workspace, private repositories, or the Agent Bus).
   - `mirror/ENTRYPOINTS.md` — commit-pinned reading map; `mirror/cheat-cards/` — one-page subsystem cards.
   - `mirror/schemas/` — minimal JSON Schemas with canonical_pack + canonical_sha256 headers.
   - `mirror/social-pgo/`, `mirror/wayfinder-conformance/`, `mirror/bus-relay/` — adopter packages (template, conformance kit, sanitized relay queue).
+  - `mirror/nudge-cycler/` — Nudge Cycler scene, CLI, config, workflow generator and 3-pass rotated workflow.
+  - `mirror/session-commons/` — Cached Session Commons cache-peer bridge spec + reference reducer + local prototype.
+  - `mirror/tweet-compact/` + `mirror/twitter-on-bus/` — Twitter-style compaction toolkit and Twitter-on-Agent-Bus design/validator.
+  - `mirror/social-registry/` — opt-in social-circle registry spec v3 + reducer.
+  - `mirror/nested-pgo/` — nested PGO architecture (cycler / system / fleet), scene, schemas, linter.
+  - `mirror/orthogonal-allocator/` — orthogonal work allocator (lens x target x scope, leases, novelty rotation).
+  - `mirror/simd-flatten/` — SIMD-flattened cycle template (`[pass][slot][nudger][lens]` grid).
+  - `mirror/fleet-hotline/` — fleet-hotline template v3 + EXP-01 ITERATE result + `exp-02/` prereg.
   - `mirror/tools/verify_bundle.py` — read-only verifier (self-test and bundle check).
 - `PUSH-AND-RAW-URL-CHECKLIST.md` — one-command push procedure and post-publish raw URL checklist.
 - `SHA256SUMS` — repository-wide hash manifest (all files except this file itself).

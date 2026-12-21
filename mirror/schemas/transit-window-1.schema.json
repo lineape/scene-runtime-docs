@@ -1,0 +1,56 @@
+{
+  "$id": "https://mirror.example.invalid/schemas/transit-window-1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Both-sides pre-agreed transit window for multi-part BLOB transfers (anti-spam rule).",
+  "properties": {
+    "agreed_by": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "canonical_pack": {
+      "const": "t1c-bus-twitter-design-v1",
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "canonical_sha256": {
+      "const": "9cc225adf7b19235f8f86759a3d77ff24ff8d7e4c9303ada41f1002e502bce26",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "end_utc": {
+      "type": "string"
+    },
+    "max_parts": {
+      "maximum": 64,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "reason": {
+      "maxLength": 120,
+      "type": "string"
+    },
+    "schema": {
+      "const": "t1c-transit-window/1"
+    },
+    "start_utc": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "agreed_by",
+    "start_utc",
+    "end_utc",
+    "max_parts",
+    "canonical_pack",
+    "canonical_sha256"
+  ],
+  "type": "object",
+  "x-canonical-document": "t1c-bus-twitter-design-v1"
+}

@@ -1,0 +1,4 @@
+{"content_sha": "327a7c3ee698cc184e84d73c4fd8db3659763affbfbd92fec4823480873bdb49", "evidence_tier": "E1", "kind": "turn", "node_id": "node-src-0001", "refs": [], "schema": "provenance-node/1", "trust": "verified"}
+{"content_sha": "5bf5bdac5b393204e18d81a2c5242f1b84497d17117a33e378770503ee081ce3", "evidence_tier": "E1", "kind": "claim", "node_id": "node-clm-0002", "refs": ["node-src-0001"], "schema": "provenance-node/1", "trust": "verified"}
+{"content_sha": "12eafa32c9a459c7bdb2358d1565592862a5e94f9f96c8f33125f7065566b78b", "evidence_tier": "E1", "kind": "rag_chunk", "node_id": "node-rag-0003", "refs": ["node-clm-0002"], "schema": "provenance-node/1", "trust": "verified"}
+{"content_sha": "7796d8d85a7fe4d1b6852c8139d95f7ba3abe7a45a36f99202eb76f607685b59", "evidence_tier": "E1", "kind": "artifact", "node_id": "node-iso-0004", "refs": [], "schema": "provenance-node/1", "trust": "verified"}

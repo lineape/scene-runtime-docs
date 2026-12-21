@@ -1,0 +1,6 @@
+{
+  "remove_all": true,
+  "requester": "owner",
+  "schema": "privacy-removal/1",
+  "session_id": "sess-001"
+}

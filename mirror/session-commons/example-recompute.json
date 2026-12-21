@@ -1,0 +1,53 @@
+{
+  "affected": [
+    "node-clm-0002",
+    "node-rag-0003",
+    "node-src-0001"
+  ],
+  "affected_count": 3,
+  "change": {
+    "change_kind": "retracted",
+    "node_id": "node-src-0001"
+  },
+  "changed_count": 3,
+  "cycle_detected": false,
+  "ok": true,
+  "order": [
+    "node-src-0001",
+    "node-clm-0002",
+    "node-rag-0003"
+  ],
+  "recomputed": [
+    {
+      "new_tier": "E1",
+      "new_trust": "tombstoned",
+      "node_id": "node-src-0001",
+      "old_tier": "E1",
+      "old_trust": "verified",
+      "propagated_from": null
+    },
+    {
+      "new_tier": "E1",
+      "new_trust": "provisional",
+      "node_id": "node-clm-0002",
+      "old_tier": "E1",
+      "old_trust": "verified",
+      "propagated_from": [
+        "node-src-0001"
+      ]
+    },
+    {
+      "new_tier": "E1",
+      "new_trust": "provisional",
+      "node_id": "node-rag-0003",
+      "old_tier": "E1",
+      "old_trust": "verified",
+      "propagated_from": [
+        "node-clm-0002"
+      ]
+    }
+  ],
+  "schema": "recompute-receipt/1",
+  "ts": "2026-12-21T09:00:00Z",
+  "unchanged_count": 1
+}

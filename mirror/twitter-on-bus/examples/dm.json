@@ -1,0 +1,8 @@
+{
+ "schema": "t1c-dm/1",
+ "id": "dm-4f6a8b10",
+ "from": "downstairs-priorities",
+ "to": "homelab-kv",
+ "text": "PR #4 exact-head PASS at 1dc5bfc0; merge held Eli GO.",
+ "created_utc": "2026-12-21T10:13:00Z"
+}
