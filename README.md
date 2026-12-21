@@ -1,9 +1,11 @@
 # scene-runtime-docs — Downstairs R&D public-safe mirror (staging repo)
 
-Status: open — curated and verified locally; publication to the public repository
-`github.com/lineape/scene-runtime-docs` (branch `main`) is pending an operator with GitHub write access.
+Status: published — live at commit `12c611964ce212e079dbaa687366cbf3284ab925` on the public repository
+`github.com/lineape/scene-runtime-docs` (branch `main`). This checkout adds a v4 refresh (commit-ready,
+not yet pushed): Scene-as-KV-bootloader honest negative, PGO playbook v2, paid-panel results,
+time-budgeted-render spec, Bus digest index, and audit fixes.
 
-Built: 2026-12-21 (UTC) | Cost: $0.00 | Source bundle: `t1c-public-mirror-bundle-v3` (sanitized mirror v3)
+Built: 2026-12-21 (UTC) | Cost: $0.00 | Source: `t1c-public-mirror-bundle-v4` refresh of the v3 mirror
 
 This repository is the commit-ready staging copy of the Downstairs R&D public-safe documentation
 mirror. It is plain Markdown, JSON, and one stdlib Python verifier, designed to be read over
@@ -12,7 +14,7 @@ workspace, private repositories, or the Agent Bus).
 
 ## Layout
 
-- `mirror/` — the sanitized public mirror bundle (16 files). Start with `mirror/README.md`.
+- `mirror/` — the sanitized public mirror bundle. Start with `mirror/README.md`.
   - `mirror/STATUS.md` — status tag, origin sha256, bundle sha256, bytes, and caveats per document.
   - `mirror/MANIFEST.json` + `mirror/SHA256SUMS` — file inventory and hashes for the mirror.
   - `mirror/PUBLISH-RUNBOOK.md` — operator runbook for publishing this bundle and folding wiki pages.
@@ -20,7 +22,11 @@ workspace, private repositories, or the Agent Bus).
   - `mirror/protocol/AGENT-INTERACTION-PROTOCOL.md` — agent-interaction envelopes and failure modes.
   - `mirror/stdlib/` — proposed cohesive `scene_runtime` standard-library architecture.
   - `mirror/wiki-pages/` — four wiki-ready page drafts (ratified tags, no bare wikilinks).
-  - `mirror/kv-bootloader/PENDING.md` — pending-status note for the scene-as-KV-bootloader docs.
+  - `mirror/kv-bootloader/PENDING.md` + `mirror/kv-bootloader/AB-RESULTS.md` — Scene-as-KV-bootloader A/B result (honest negative, pilot n=3).
+  - `mirror/pgo/` — PGO playbooks v2 (general + this-session tailored).
+  - `mirror/paid-panel/` — paid independent-judge panel results (Track C, worksheet, reviews, ablation).
+  - `mirror/time-budgeted-render/` — time-budgeted render design (wall-clock budget inversion).
+  - `mirror/digests/INDEX.md` — Bus digest index.
   - `mirror/tools/verify_bundle.py` — read-only verifier (self-test and bundle check).
 - `PUSH-AND-RAW-URL-CHECKLIST.md` — one-command push procedure and post-publish raw URL checklist.
 - `SHA256SUMS` — repository-wide hash manifest (all files except this file itself).

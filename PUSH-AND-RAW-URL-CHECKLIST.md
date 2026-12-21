@@ -1,6 +1,6 @@
 # Push + raw URL checklist — scene-runtime-docs (lineape/scene-runtime-docs, main)
 
-Status: open (operator action pending) | DOT-05: clean, public-safe only
+Status: v3 published at `12c611964ce212e079dbaa687366cbf3284ab925`; v4 refresh commit staged for a follow-up push | DOT-05: clean, public-safe only
 
 ## Preconditions (operator)
 

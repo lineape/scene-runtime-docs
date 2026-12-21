@@ -1,148 +1,197 @@
 {
- "bundle": "Downstairs R&D Public Mirror Bundle v3",
- "files": [
-  {
-   "bytes": 12917,
-   "origin": "authored",
-   "origin_sha256": null,
-   "path": "PUBLISH-RUNBOOK.md",
-   "sha256": "43ea8d5d35f15ccac3f75dbd4d9a7c208526bf1a74f51ee5dbcca28bbca636f8",
-   "status": "open"
+  "bundle": "Downstairs R&D Public Mirror Bundle v4 refresh",
+  "files": [
+    {
+      "bytes": 12917,
+      "origin": "authored",
+      "origin_sha256": null,
+      "path": "PUBLISH-RUNBOOK.md",
+      "sha256": "43ea8d5d35f15ccac3f75dbd4d9a7c208526bf1a74f51ee5dbcca28bbca636f8",
+      "status": "open"
+    },
+    {
+      "bytes": 9497,
+      "origin": "authored (v4 revision)",
+      "origin_sha256": null,
+      "path": "README.md",
+      "sha256": "34dae71e0be67f6cef90bb5851be342348af47d2960daa5c9e6f8428a3b2902b",
+      "status": "measured"
+    },
+    {
+      "bytes": 10968,
+      "origin": "authored (v4 revision)",
+      "origin_sha256": null,
+      "path": "STATUS.md",
+      "sha256": "b4d4c7e11a80081d2f5609e5f7a2722cab9df41b38f41f8b69fa71a17c8da4ca",
+      "status": "measured"
+    },
+    {
+      "bytes": 3482,
+      "origin": "t1c-bus-digest-pack-v2/INDEX.md (title line updated to v2)",
+      "origin_sha256": "7883b5a208dbde7a6d9c5d2c6f6cab70836896f76592042cf98243b8e7ac079c",
+      "path": "digests/INDEX.md",
+      "sha256": "9cd4347a262187d0a5419750539a62d1791176717efd171de8a0035b14d3cea6",
+      "status": "measured"
+    },
+    {
+      "bytes": 6545,
+      "origin": "t1c-fractal-fork-flywheel-v1/ATTACKABLE-CLAIMS.json (v4 edit)",
+      "origin_sha256": "45d9ffd8fc502db2d9ebfe73b41bf6b91f22fac09205917b1ad8fa06630acf18",
+      "path": "flywheel/ATTACKABLE-CLAIMS.json",
+      "sha256": "24edaece2f58a90065bfd1ca14e17e3c07f2c6c46148d980041ba60d95ead0dd",
+      "status": "open"
+    },
+    {
+      "bytes": 8264,
+      "origin": "t1c-fractal-fork-flywheel-v1/FRACTAL-FORK-FLYWHEEL.md (v4 edit)",
+      "origin_sha256": "e591fa972fb3e177e68a1d7a00f91f975f97f2c64da3acddb5fa9133c5b3db5b",
+      "path": "flywheel/FRACTAL-FORK-FLYWHEEL.md",
+      "sha256": "4ab76af9a0c5c35b293ea42cd3ac73ffe3bdaeb143874a63e082a238cf953eb2",
+      "status": "open"
+    },
+    {
+      "bytes": 12935,
+      "origin": "t1c-scene-kv-bootloader-v1/SCENE-KV-BOOTLOADER-AB-RESULTS.md",
+      "origin_sha256": "e831079c79bb69e534cf9d2a33067814439bfaddac864166ae9094a80b34c68b",
+      "path": "kv-bootloader/AB-RESULTS.md",
+      "sha256": "e831079c79bb69e534cf9d2a33067814439bfaddac864166ae9094a80b34c68b",
+      "status": "measured"
+    },
+    {
+      "bytes": 2436,
+      "origin": "authored v4 (summarizes scene-kv-bootloader pack MANIFEST ec42cb9a...)",
+      "origin_sha256": "e831079c79bb69e534cf9d2a33067814439bfaddac864166ae9094a80b34c68b",
+      "path": "kv-bootloader/PENDING.md",
+      "sha256": "2dc2beeabe80e8d221a78bc00df7f124c23036bd76144dc2e5ab4b4bb13b91ca",
+      "status": "measured"
+    },
+    {
+      "bytes": 5823,
+      "origin": "t1c-paid-panel-2usd-v1/PAID-PANEL-2USD-REPORT.md",
+      "origin_sha256": "304260312963857c370743897104646820ec0095e393f2b800beb51b48f6576a",
+      "path": "paid-panel/PAID-PANEL-2USD-REPORT.md",
+      "sha256": "304260312963857c370743897104646820ec0095e393f2b800beb51b48f6576a",
+      "status": "measured"
+    },
+    {
+      "bytes": 32754,
+      "origin": "t1c-pgo-this-session-playbook-v2/PGO-PLAYBOOK.md",
+      "origin_sha256": "f394e3827aa7f3b395971e7c7d58b771f91a01785d854abfd4c38cdfa464e39a",
+      "path": "pgo/PGO-PLAYBOOK-SESSION-20261221.md",
+      "sha256": "f394e3827aa7f3b395971e7c7d58b771f91a01785d854abfd4c38cdfa464e39a",
+      "status": "projected"
+    },
+    {
+      "bytes": 22106,
+      "origin": "t1c-pgo-general-strategy-v2/PGO-PLAYBOOK.md",
+      "origin_sha256": "b2d7f59bb846beb064f38cb2923d93eb8b65c776bab2e7599f7f539a5fd8a6fa",
+      "path": "pgo/PGO-PLAYBOOK.md",
+      "sha256": "b2d7f59bb846beb064f38cb2923d93eb8b65c776bab2e7599f7f539a5fd8a6fa",
+      "status": "projected"
+    },
+    {
+      "bytes": 7418,
+      "origin": "authored (v3 revision)",
+      "origin_sha256": null,
+      "path": "protocol/AGENT-INTERACTION-PROTOCOL.md",
+      "sha256": "129f2b9d0b730343b7629624a78a984a8661fcd25e045f0a43a0ee1c471f1d54",
+      "status": "measured"
+    },
+    {
+      "bytes": 2976,
+      "origin": "scene-runtime-v0-repo/ARCHITECTURE.md",
+      "origin_sha256": "94988570f76ddbd53efce3b8fcbcd6d05a5c021eee99b0fb61f0057ca43050d6",
+      "path": "stdlib/ARCHITECTURE.md",
+      "sha256": "94988570f76ddbd53efce3b8fcbcd6d05a5c021eee99b0fb61f0057ca43050d6",
+      "status": "projected"
+    },
+    {
+      "bytes": 1640,
+      "origin": "scene-runtime-v0-repo/README.md",
+      "origin_sha256": "89efb62e9b5eab8693813ed5cfc0c22f9351cd61e74c32e9592aa0b8a2662f1a",
+      "path": "stdlib/README.md",
+      "sha256": "89efb62e9b5eab8693813ed5cfc0c22f9351cd61e74c32e9592aa0b8a2662f1a",
+      "status": "projected"
+    },
+    {
+      "bytes": 7297,
+      "origin": "t1c-time-budgeted-render-v1/TIME-BUDGETED-RENDER.md",
+      "origin_sha256": "103f3f510582afaf452ccc21bb5780a0d4574fd2c2f085d4b524cd8436ff3593",
+      "path": "time-budgeted-render/TIME-BUDGETED-RENDER.md",
+      "sha256": "103f3f510582afaf452ccc21bb5780a0d4574fd2c2f085d4b524cd8436ff3593",
+      "status": "projected"
+    },
+    {
+      "bytes": 16275,
+      "origin": "authored",
+      "origin_sha256": null,
+      "path": "tools/verify_bundle.py",
+      "sha256": "a8fc38f78e645282f0167ef7301621c88a47113b386af748fb52d7989cf3b2e6",
+      "status": "measured"
+    },
+    {
+      "bytes": 7366,
+      "origin": "authored (v3 revision)",
+      "origin_sha256": null,
+      "path": "wiki-pages/agent-interaction-protocol.md",
+      "sha256": "f839430939767a81bd8bcf57d45d0edf243bd8f80958cc0d45bc78581dc1d48f",
+      "status": "measured"
+    },
+    {
+      "bytes": 4888,
+      "origin": "t1c-fractal-fork-flywheel-v1/pages/fractal-fork-flywheel.md",
+      "origin_sha256": "875fbce115c669a38801f4f7edf03f1ae8075103c3410d2e7caee3861cdbeb53",
+      "path": "wiki-pages/fractal-fork-flywheel.md",
+      "sha256": "875fbce115c669a38801f4f7edf03f1ae8075103c3410d2e7caee3861cdbeb53",
+      "status": "open"
+    },
+    {
+      "bytes": 5452,
+      "origin": "t1c-upstream-pr-wiki-packet-v1/pages/scene-runtime-stdlib-loop.md",
+      "origin_sha256": "638193fbebe6bd69102cef35f00d945a5382a56caa3dec657bf38be27f73d35c",
+      "path": "wiki-pages/scene-runtime-stdlib-loop.md",
+      "sha256": "638193fbebe6bd69102cef35f00d945a5382a56caa3dec657bf38be27f73d35c",
+      "status": "open"
+    },
+    {
+      "bytes": 3754,
+      "origin": "t1c-upstream-pr-wiki-packet-v1/pages/zero-dollar-local-loop-receipts-20261221.md",
+      "origin_sha256": "566bbdf840a176226b981c241ebeb0c05b06ba810c7c7b886fd274fa7174e77b",
+      "path": "wiki-pages/zero-dollar-local-loop-receipts-20261221.md",
+      "sha256": "566bbdf840a176226b981c241ebeb0c05b06ba810c7c7b886fd274fa7174e77b",
+      "status": "measured"
+    }
+  ],
+  "generated_utc": "2026-12-21T06:57:52Z",
+  "not_included": [
+    "sealed pack directories and archives (internal; private workspace paths/operational text)",
+    "source code and binaries from sealed packs (out of scope; text mirror)",
+    "large corpora, datasets, judge outputs, local scene snapshots (size, review, draft provenance)",
+    "raw transcripts, Agent Bus logs, internal handoff/state files (not public-safe)",
+    "credentials, tokens, keys, private host paths, LAN IPs, hostnames (strict DOT-05)",
+    "reviewer audit reports and parallel wiki single-page quick-PR (separate workstreams)",
+    "internal deputy role cards and operator runbooks"
+  ],
+  "sanitization": [
+    "protocol/AGENT-INTERACTION-PROTOCOL.md: private workspace path literals abstracted (control-area paths not published); glossary and provenance labels added in v3",
+    "wiki-pages/agent-interaction-protocol.md: glossary, provenance labels, defined status labels, open-items table added in v3",
+    "all other source documents copied byte-for-byte from their origins (origin sha256 equals bundle sha256)",
+    "only loopback literals retained from measurements: 127.0.0.1, localhost, ::1",
+    "v4: new docs copied byte-for-byte except digests/INDEX.md (title line v1->v2) and editorial edits to README.md, flywheel/FRACTAL-FORK-FLYWHEEL.md, flywheel/ATTACKABLE-CLAIMS.json, kv-bootloader/PENDING.md (audit fixes)"
+  ],
+  "schema": "t1c-public-mirror-bundle/1",
+  "slug": "public-mirror-bundle-v4",
+  "status_legend": {
+    "measured": "backed by live-local or offline run with recorded counts/hashes/receipts; usually n=1 or one session",
+    "open": "unresolved claim, pending artifact, or publication step",
+    "projected": "design, target layout, or forward-looking plan not yet validated upstream or at scale",
+    "synthetic": "depends on synthetic fixtures or draft corpus; no whole doc tagged synthetic, individual claims/receipts marked synthetic"
   },
-  {
-   "bytes": 8619,
-   "origin": "authored",
-   "origin_sha256": null,
-   "path": "README.md",
-   "sha256": "50746b3af739dd34b3e37bb82f67673580ce1d7e9d0859be503d1c3dcd2edb64",
-   "status": "open"
-  },
-  {
-   "bytes": 11602,
-   "origin": "authored",
-   "origin_sha256": null,
-   "path": "STATUS.md",
-   "sha256": "fb9f2c35f8374f06a6e70e86737df2064031ac972d5fc515799525a98531017a",
-   "status": "measured"
-  },
-  {
-   "bytes": 5934,
-   "origin": "t1c-fractal-fork-flywheel-v1/ATTACKABLE-CLAIMS.json",
-   "origin_sha256": "45d9ffd8fc502db2d9ebfe73b41bf6b91f22fac09205917b1ad8fa06630acf18",
-   "path": "flywheel/ATTACKABLE-CLAIMS.json",
-   "sha256": "45d9ffd8fc502db2d9ebfe73b41bf6b91f22fac09205917b1ad8fa06630acf18",
-   "status": "open"
-  },
-  {
-   "bytes": 7666,
-   "origin": "t1c-fractal-fork-flywheel-v1/FRACTAL-FORK-FLYWHEEL.md",
-   "origin_sha256": "e591fa972fb3e177e68a1d7a00f91f975f97f2c64da3acddb5fa9133c5b3db5b",
-   "path": "flywheel/FRACTAL-FORK-FLYWHEEL.md",
-   "sha256": "e591fa972fb3e177e68a1d7a00f91f975f97f2c64da3acddb5fa9133c5b3db5b",
-   "status": "open"
-  },
-  {
-   "bytes": 1299,
-   "origin": "scene-kv-bootloader (pending; no source doc)",
-   "origin_sha256": null,
-   "path": "kv-bootloader/PENDING.md",
-   "sha256": "85b3be23f7d3ac050c6c98596bfa20ef0efd077b4e49788d3e416e67115d7c59",
-   "status": "open"
-  },
-  {
-   "bytes": 7418,
-   "origin": "authored (v3 revision)",
-   "origin_sha256": null,
-   "path": "protocol/AGENT-INTERACTION-PROTOCOL.md",
-   "sha256": "129f2b9d0b730343b7629624a78a984a8661fcd25e045f0a43a0ee1c471f1d54",
-   "status": "measured"
-  },
-  {
-   "bytes": 2976,
-   "origin": "scene-runtime-v0-repo/ARCHITECTURE.md",
-   "origin_sha256": "94988570f76ddbd53efce3b8fcbcd6d05a5c021eee99b0fb61f0057ca43050d6",
-   "path": "stdlib/ARCHITECTURE.md",
-   "sha256": "94988570f76ddbd53efce3b8fcbcd6d05a5c021eee99b0fb61f0057ca43050d6",
-   "status": "projected"
-  },
-  {
-   "bytes": 1640,
-   "origin": "scene-runtime-v0-repo/README.md",
-   "origin_sha256": "89efb62e9b5eab8693813ed5cfc0c22f9351cd61e74c32e9592aa0b8a2662f1a",
-   "path": "stdlib/README.md",
-   "sha256": "89efb62e9b5eab8693813ed5cfc0c22f9351cd61e74c32e9592aa0b8a2662f1a",
-   "status": "projected"
-  },
-  {
-   "bytes": 16275,
-   "origin": "authored",
-   "origin_sha256": null,
-   "path": "tools/verify_bundle.py",
-   "sha256": "a8fc38f78e645282f0167ef7301621c88a47113b386af748fb52d7989cf3b2e6",
-   "status": "measured"
-  },
-  {
-   "bytes": 7366,
-   "origin": "authored (v3 revision)",
-   "origin_sha256": null,
-   "path": "wiki-pages/agent-interaction-protocol.md",
-   "sha256": "f839430939767a81bd8bcf57d45d0edf243bd8f80958cc0d45bc78581dc1d48f",
-   "status": "measured"
-  },
-  {
-   "bytes": 4888,
-   "origin": "t1c-fractal-fork-flywheel-v1/pages/fractal-fork-flywheel.md",
-   "origin_sha256": "875fbce115c669a38801f4f7edf03f1ae8075103c3410d2e7caee3861cdbeb53",
-   "path": "wiki-pages/fractal-fork-flywheel.md",
-   "sha256": "875fbce115c669a38801f4f7edf03f1ae8075103c3410d2e7caee3861cdbeb53",
-   "status": "open"
-  },
-  {
-   "bytes": 5452,
-   "origin": "t1c-upstream-pr-wiki-packet-v1/pages/scene-runtime-stdlib-loop.md",
-   "origin_sha256": "638193fbebe6bd69102cef35f00d945a5382a56caa3dec657bf38be27f73d35c",
-   "path": "wiki-pages/scene-runtime-stdlib-loop.md",
-   "sha256": "638193fbebe6bd69102cef35f00d945a5382a56caa3dec657bf38be27f73d35c",
-   "status": "open"
-  },
-  {
-   "bytes": 3754,
-   "origin": "t1c-upstream-pr-wiki-packet-v1/pages/zero-dollar-local-loop-receipts-20261221.md",
-   "origin_sha256": "566bbdf840a176226b981c241ebeb0c05b06ba810c7c7b886fd274fa7174e77b",
-   "path": "wiki-pages/zero-dollar-local-loop-receipts-20261221.md",
-   "sha256": "566bbdf840a176226b981c241ebeb0c05b06ba810c7c7b886fd274fa7174e77b",
-   "status": "measured"
+  "url_pattern_when_published": "https://raw.githubusercontent.com/<org>/<repo>/<commit_sha>/mirror/<path>",
+  "wiki_destinations": {
+    "wiki-pages/agent-interaction-protocol.md": "knowledge/downstairs-rd/wiki/agent-interaction-protocol.md",
+    "wiki-pages/fractal-fork-flywheel.md": "knowledge/downstairs-rd/wiki/fractal-fork-flywheel.md",
+    "wiki-pages/scene-runtime-stdlib-loop.md": "knowledge/downstairs-rd/wiki/scene-runtime-stdlib-loop-proposal.md",
+    "wiki-pages/zero-dollar-local-loop-receipts-20261221.md": "knowledge/downstairs-rd/wiki/zero-dollar-local-loop-receipts-20261221.md"
   }
- ],
- "generated_utc": "2026-12-21T06:32:46Z",
- "not_included": [
-  "sealed pack directories and archives (internal; private workspace paths/operational text)",
-  "source code and binaries from sealed packs (out of scope; text mirror)",
-  "large corpora, datasets, judge outputs, local scene snapshots (size, review, draft provenance)",
-  "raw transcripts, Agent Bus logs, internal handoff/state files (not public-safe)",
-  "credentials, tokens, keys, private host paths, LAN IPs, hostnames (strict DOT-05)",
-  "reviewer audit reports and parallel wiki single-page quick-PR (separate workstreams)",
-  "internal deputy role cards and operator runbooks"
- ],
- "sanitization": [
-  "protocol/AGENT-INTERACTION-PROTOCOL.md: private workspace path literals abstracted (control-area paths not published); glossary and provenance labels added in v3",
-  "wiki-pages/agent-interaction-protocol.md: glossary, provenance labels, defined status labels, open-items table added in v3",
-  "all other source documents copied byte-for-byte from their origins (origin sha256 equals bundle sha256)",
-  "only loopback literals retained from measurements: 127.0.0.1, localhost, ::1"
- ],
- "schema": "t1c-public-mirror-bundle/1",
- "slug": "public-mirror-bundle-v3",
- "status_legend": {
-  "measured": "backed by live-local or offline run with recorded counts/hashes/receipts; usually n=1 or one session",
-  "open": "unresolved claim, pending artifact, or publication step",
-  "projected": "design, target layout, or forward-looking plan not yet validated upstream or at scale",
-  "synthetic": "depends on synthetic fixtures or draft corpus; no whole doc tagged synthetic, individual claims/receipts marked synthetic"
- },
- "url_pattern_when_published": "https://raw.githubusercontent.com/<org>/<repo>/<commit_sha>/mirror/<path>",
- "wiki_destinations": {
-  "wiki-pages/agent-interaction-protocol.md": "knowledge/downstairs-rd/wiki/agent-interaction-protocol.md",
-  "wiki-pages/fractal-fork-flywheel.md": "knowledge/downstairs-rd/wiki/fractal-fork-flywheel.md",
-  "wiki-pages/scene-runtime-stdlib-loop.md": "knowledge/downstairs-rd/wiki/scene-runtime-stdlib-loop-proposal.md",
-  "wiki-pages/zero-dollar-local-loop-receipts-20261221.md": "knowledge/downstairs-rd/wiki/zero-dollar-local-loop-receipts-20261221.md"
- }
 }

@@ -27,7 +27,7 @@ Every spiral ends in a **sealed artifact**:
 ### Stage 3 — Link-back
 - Artifacts are **scenes**: beat-annotated graphs with gates, red-controls, file pointers, and named handoffs. Scenes link to scenes through the four envelopes: `ForkRequest`, `Artifact`, `Receipt`, `Handoff`, plus permission envelopes and the single-writer/Warden rule.
 - **Scene-as-KV-bootloader:** compile a beat-annotated graph into one small byte-pinned prefix (~2–4 KB: shape, intents, gates, red-controls, pointers) and append only a 3-line dynamic beat suffix. An agent booted from the graph shape + 3 lines can act at beat N without chat history.
-- **Measured so far (single-scene loopback):** warm pinned prefix 1245/1250 tokens cached (~99.6%); salted cold prefix 0 → warm 1286/1291; ~53–80 tok/s wall-inclusive on loopback. Controlled blind-vs-global-shape A/B is **OPEN** (in flight at time of writing).
+- **Measured so far (single-scene loopback, exact-prompt repeat only):** repeating the same prompt gave 1245/1250 tokens cached (~99.6%); salted cold prefix 0 → warm 1286/1291; ~53–80 tok/s wall-inclusive on loopback. A frozen 2–4 KB prefix + *varying* suffix got **0 cached tokens** (`local:bulk` caches exact prompts only). The controlled blind-vs-global-shape A/B/C pilot (n=3) is done: Arm A blind compat 0.0, Arm B graph prefix 0.667, Arm C hand-written 10-line cheat 1.0; **B was NOT promoted (REVERT/NULL)** — see `kv-bootloader/PENDING.md`.
 
 ### Stage 4 — Prune, fold, PGO
 - **Mission-conditioned views:** for each node/edge/note class try **omit / sample / fold**; score variants on the same receipt spine: downstream contract compatibility (beat N+1), red-control fail-closed accuracy, `cached_tokens %`, total tokens, wall ms, `$0`.
@@ -56,8 +56,8 @@ Each stage feeds the next: sealed scenes become prefix candidates; A/B and ablat
 |---|---|---|
 | Fork ≈ one turn; main keeps pointers | practice | session accounting, fork reports pointer+sha |
 | Subagent can spawn Agent, not Workflow/TaskCreate | measured once | fork-spawn-test 2026-12-21 |
-| Pinned prefix gives ~99.6% warm cache | measured (n=1 scene, loopback) | 1245/1250 cached; cold 0 → warm 1286/1291 |
-| Scene graph prefix beats 3-line blind beat prompt | **OPEN** | A/B in flight at writing time |
+| Exact-prompt repeat gives ~99.6% warm cache (**exact-prompt only**; shared prefix + varying suffix = 0 cached on local:bulk) | measured (n=1 scene, loopback) | 1245/1250 cached on repeat; cold 0 → warm 1286/1291; varying-suffix prefix 0 cached |
+| Scene graph prefix beats 3-line blind beat prompt | **REVERT / NULL (pilot n=3)** | A/B/C: A 0.0, B 0.667, C cheat 1.0 on contract/handoff compat; B loses to flat 10-line cheat (1/3 tokens, 2.5x less wall); cached 0 across differing suffixes (pack `ec42cb9a`, Bus 2974) |
 | Prune/fold keeps red-control accuracy at lower tokens | **OPEN** | pruner not yet run |
 | Stable edges hoist to deterministic Python | synthetic n=12 | 38 HOIST, 34/34 template-fit; re-mine pending |
 | Deputy team improves throughput/safety | projected | PGO iter3 measured:false |

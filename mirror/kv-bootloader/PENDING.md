@@ -1,26 +1,48 @@
-# Scene KV Bootloader Documentation — PENDING
+# Scene KV Bootloader — A/B Result: Honest Negative (Pilot n=3)
 
-Status: open (documentation pending)
+Status: measured (live-local pilot; n=3 tasks x 4 beats per arm; 2026-12-21)
+Verdict: **NOT PROMOTED — REVERT / NULL (pre-registered)**
+Source pack: `t1c-scene-kv-bootloader-v1` (MANIFEST sha256 `ec42cb9a...`); per-call receipts in the pack.
 
-The source directory for the scene-kv-bootloader work was inspected at build time. It contained
-only runnable code and task fixtures, with no public-safe documentation file (no README or spec
-Markdown), and the output directory was empty. A sanitized summary is therefore pending rather
-than reconstructed here.
+## What was tested
 
-## What was inspected (not included)
+Compile a beat-annotated Mermaid scene into one byte-pinned 2-4 KB prefix (graph shape, beat intents,
+gates, red-controls, artifacts, next beats) and append a 3-line beat suffix. Pre-registered three
+arms (Bus 2956 attack design; matched token/wall caps; blind `d1-2b` scoring; `local:bulk` c=1):
 
-- `scene_kv_bootloader.py` — sha256 `5fbfc2faa629263043d739a639147ccaad3280528797605fc59eed1d9f1983a5`.
-  Compiles a beat-annotated Mermaid scene into a byte-pinned prefix and runs a loopback A/B harness.
-- `task_specs.json` — sha256 `eeffd89daee4e6f692fc9847ecfadd956dc5d779b24cda19ba3aef305a87d42b`;
-  plus three `.mmd` task fixtures. These are internal operational scenarios that mention operator
-  and host details and are not public-safe as-is.
+- **Arm A (blind):** 3-line beat suffix only.
+- **Arm B (graph-prefix KV bootloader):** frozen scene prefix + same 3-line suffix.
+- **Arm C (cheat/control):** flat hand-written 10-line cheat sheet + same 3-line suffix.
 
-## Why not copied
+## Headline result (live `$0`, 36 local:bulk + 36 d1 calls)
 
-The fixtures are internal operational material; publishing them would require line-level redaction
-and review. The code is self-contained but out of scope for a documentation mirror.
+| metric | Arm A blind | Arm B graph prefix | Arm C cheat |
+|---|---:|---:|---:|
+| Try-1 downstream contract compatibility | 0.0 | 0.667 | 1.0 |
+| Handoff compatibility (beats 1-3) | 0.0 | 0.667 | 1.0 |
+| JSON parse ok | 0.75 | 1.0 | 1.0 |
+| cached_tokens (shared prefix + varying suffix) | 0.0 | **0.0** | 0.0 |
+| total prompt tokens | 1,157 | 10,065 | 3,665 |
+| total wall ms (bulk) | 237,644 | 155,795 | 63,083 |
 
-## To close this item
+Arm B beats blind Arm A on compatibility, **but loses to the flat 10-line cheat at 1/3 the prompt
+tokens and ~2.5x less wall time**. The active ingredient is mission-brief content, not graph-prefix
+format.
 
-Produce a short sanitized scene-kv-bootloader README (inputs, prefix/suffix contract, measurement
-status) under strict DOT-05, then add it here with a source sha and a status tag.
+## Cache finding
+
+The frozen 2-4 KB prefix received **0 cached tokens across differing 3-line suffixes** on
+`local:bulk`; the local gateway caches exact prompts only (same prompt repeated: 708/713 cached).
+"Scene graph as frozen KV cache across beats" is therefore **unproven** here — it requires an
+engine with real shared-prefix KV caching (e.g. vLLM APC / Strata), where a 2/4/8 KB prefix sweep
+is planned but not yet run.
+
+## Next steps (not claims)
+
+- Iterate the compiler as a compact distilled mission-brief generator (auto-brief vs human cheat vs
+  graph prefix; blind; matched caps; n>=30 held-out tasks).
+- Test shared-prefix KV only on a prefix-caching engine; no KV-bootloader claim until cache hit
+  >=90% on that engine.
+- Keep Arm C as a baseline in all future comparisons.
+
+Full per-call tables: `kv-bootloader/AB-RESULTS.md` (sanitized copy of `SCENE-KV-BOOTLOADER-AB-RESULTS.md`).

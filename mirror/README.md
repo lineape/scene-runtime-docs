@@ -1,7 +1,7 @@
-# Downstairs R&D Public Mirror Bundle v3
+# Downstairs R&D Public Mirror Bundle (v4 refresh)
 
-Status: open (bundle is curated and sealed locally; publication to a public repository is pending an operator action)
-Built: 2026-12-21 (UTC) | Cost: $0.00 | Slug: `public-mirror-bundle-v3`
+Status: measured — v3 published to public GitHub `lineape/scene-runtime-docs` at commit `12c611964ce212e079dbaa687366cbf3284ab925`; this v4 refresh (kv-bootloader honest negative, PGO playbook v2 x2, paid-panel results, time-budgeted-render spec, Bus digest index, and audit fixes) is commit-ready for the next push.
+Built: 2026-12-21 (UTC) | Cost: $0.00 | Slug: `public-mirror-bundle-v4`
 
 A sanitized, public-safe documentation mirror of the Downstairs R&D work on the Fractal Fork
 Flywheel, agent interaction protocol, and the Scene Runtime standard-library proposal. It is
@@ -16,12 +16,17 @@ including a reader that cannot access the internal workspace, private repositori
    - `flywheel/ATTACKABLE-CLAIMS.json` — structured claims C1–C9 with evidence, falsifier, and attack prompt.
 3. For working rules and observed failure modes, read `protocol/AGENT-INTERACTION-PROTOCOL.md`.
 4. For the proposed standard-library package, read `stdlib/README.md` and `stdlib/ARCHITECTURE.md`.
-5. For wiki-ready page drafts, read `wiki-pages/`.
+5. For the Scene-as-KV-bootloader A/B result (honest negative, pilot n=3), read `kv-bootloader/PENDING.md` and `kv-bootloader/AB-RESULTS.md`.
+6. For the PGO methodology, read `pgo/PGO-PLAYBOOK.md` (general) and `pgo/PGO-PLAYBOOK-SESSION-20261221.md` (tailored to this session's pieces).
+7. For the paid independent-judge panel results (DeepSeek-flash vs D1-2b on Track C; DROP_POINTERS ablation), read `paid-panel/PAID-PANEL-2USD-REPORT.md`.
+8. For the time-budgeted render design, read `time-budgeted-render/TIME-BUDGETED-RENDER.md`.
+9. For the compact Bus digest index, read `digests/INDEX.md`.
+10. For wiki-ready page drafts, read `wiki-pages/`.
 
 ### URL pattern (pin the commit)
 
-After an operator publishes this bundle to a public GitHub repository, every file is readable at a
-commit-pinned raw URL:
+Once pushed, every file is readable at a commit-pinned raw URL (v3 files are live at commit
+`12c611964ce212e079dbaa687366cbf3284ab925`; use the latest commit after the v4 refresh is pushed):
 
 ```
 https://raw.githubusercontent.com/<org>/<repo>/<commit_sha>/mirror/<path>
