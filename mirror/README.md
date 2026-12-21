@@ -1,12 +1,13 @@
-# Downstairs R&D Public Mirror Bundle (v4 refresh)
+# Downstairs R&D Public Mirror Bundle (v5 refresh)
 
-Status: measured — v3 published to public GitHub `lineape/scene-runtime-docs` at commit `12c611964ce212e079dbaa687366cbf3284ab925`; this v4 refresh (kv-bootloader honest negative, PGO playbook v2 x2, paid-panel results, time-budgeted-render spec, Bus digest index, and audit fixes) is commit-ready for the next push.
-Built: 2026-12-21 (UTC) | Cost: $0.00 | Slug: `public-mirror-bundle-v4`
+Status: measured — previous refresh (v4, commit `0dd83570daea7642f096b61e5381423d4d45a727`) is live on public GitHub `lineape/scene-runtime-docs`; this v5 refresh (Hourly Wayfinder Protocol v2, time ladder, micro-frame, measured time-PGO and local-lane iterations, router cache tracking, social beats, PGO cheat card, dogfood plan, and the sanitized Cult-of-Eli counts/hashes digest) is commit-ready for the next push.
+Built: 2026-12-21 (UTC) | Cost: $0.00 | Slug: `public-mirror-bundle-v5`
 
 A sanitized, public-safe documentation mirror of the Downstairs R&D work on the Fractal Fork
-Flywheel, agent interaction protocol, and the Scene Runtime standard-library proposal. It is
-plain Markdown and JSON designed to be read over unauthenticated public HTTPS by any reader,
-including a reader that cannot access the internal workspace, private repositories, or the Agent Bus.
+Flywheel, agent interaction protocol, the Scene Runtime standard-library proposal, and the
+Hourly Wayfinder loop. It is plain Markdown and JSON designed to be read over unauthenticated
+public HTTPS by any reader, including a reader that cannot access the internal workspace, private
+repositories, or the Agent Bus.
 
 ## How to read this (for Gemini or any reader)
 
@@ -17,16 +18,21 @@ including a reader that cannot access the internal workspace, private repositori
 3. For working rules and observed failure modes, read `protocol/AGENT-INTERACTION-PROTOCOL.md`.
 4. For the proposed standard-library package, read `stdlib/README.md` and `stdlib/ARCHITECTURE.md`.
 5. For the Scene-as-KV-bootloader A/B result (honest negative, pilot n=3), read `kv-bootloader/PENDING.md` and `kv-bootloader/AB-RESULTS.md`.
-6. For the PGO methodology, read `pgo/PGO-PLAYBOOK.md` (general) and `pgo/PGO-PLAYBOOK-SESSION-20261221.md` (tailored to this session's pieces).
+6. For the PGO methodology, read `pgo/PGO-PLAYBOOK.md`, `pgo/PGO-PLAYBOOK-SESSION-20261221.md`, and `pgo/PGO-CHEAT-CARD.md`.
 7. For the paid independent-judge panel results (DeepSeek-flash vs D1-2b on Track C; DROP_POINTERS ablation), read `paid-panel/PAID-PANEL-2USD-REPORT.md`.
-8. For the time-budgeted render design, read `time-budgeted-render/TIME-BUDGETED-RENDER.md`.
-9. For the compact Bus digest index, read `digests/INDEX.md`.
-10. For wiki-ready page drafts, read `wiki-pages/`.
+8. For the time-budgeted render design, read `time-budgeted-render/TIME-BUDGETED-RENDER.md`; for the time ladder across frame rates read `time-ladder/`.
+9. For the Hourly Wayfinder loop, read `hourly-wayfinder/PROCLAMATION.md`, `RUNBOOK.md`, and `QUICKSTART.md`; the generic template is in `wayfinder-template/`; the 5-second micro-frame tool is in `wayfinder-microframe/`.
+10. For measured iteration latency and time-PGO results, read `time-pgo/TIMING-TABLE.md` and `local-lane/LOCAL-LANE-ITERATION-LOOP.md`.
+11. For router cache accounting and social/duty-health beats, read `router-cache/README.md` and `social-beats/README.md`.
+12. For the staged rollout plan, read `dogfood-wide-net-plan/PLAN.md`.
+13. For the sanitized Cult-of-Eli digest (counts and hashes only; raw text stays owner-local), read `cult-of-eli/DIGEST.md` and `DIGEST.json`.
+14. For the compact Bus digest index, read `digests/INDEX.md`.
+15. For wiki-ready page drafts, read `wiki-pages/` (six drafts).
 
 ### URL pattern (pin the commit)
 
-Once pushed, every file is readable at a commit-pinned raw URL (v3 files are live at commit
-`12c611964ce212e079dbaa687366cbf3284ab925`; use the latest commit after the v4 refresh is pushed):
+Every file is readable at a commit-pinned raw URL (v4 files are live at commit
+`0dd83570daea7642f096b61e5381423d4d45a727`; use the latest commit after the v5 refresh is pushed):
 
 ```
 https://raw.githubusercontent.com/<org>/<repo>/<commit_sha>/mirror/<path>
@@ -42,8 +48,8 @@ Examples (replace placeholders):
 
 ```
 https://raw.githubusercontent.com/<org>/<repo>/<commit_sha>/mirror/README.md
-https://raw.githubusercontent.com/<org>/<repo>/<commit_sha>/mirror/flywheel/ATTACKABLE-CLAIMS.json
-https://raw.githubusercontent.com/<org>/<repo>/<commit_sha>/mirror/wiki-pages/scene-runtime-stdlib-loop.md
+https://raw.githubusercontent.com/<org>/<repo>/<commit_sha>/mirror/hourly-wayfinder/PROCLAMATION.md
+https://raw.githubusercontent.com/<org>/<repo>/<commit_sha>/mirror/cult-of-eli/DIGEST.json
 ```
 
 Always use a 40-character `<commit_sha>`, not a branch name: branch URLs move and are not a stable
@@ -92,27 +98,57 @@ entry in `SHA256SUMS` or `MANIFEST.json`; `PUBLISH-RUNBOOK.md` gives a curl chec
 | `flywheel/FRACTAL-FORK-FLYWHEEL.md` | open | Framing synthesis: how short briefs, sealed artifacts, frozen KV prefixes, PGO pruning, and a stdlib loop compound. Unmeasured assertions are marked open. |
 | `flywheel/ATTACKABLE-CLAIMS.json` | open | Machine-readable claims C1–C9, each with status, evidence, falsifier, and attack prompt. |
 | `protocol/AGENT-INTERACTION-PROTOCOL.md` | measured | Working protocol: forks, workflows, deputy duty split and permission envelopes, verified failure modes, D1 single-question contract, 17-field receipt, seal v2. |
-| `kv-bootloader/PENDING.md` | open | Notes that no public-safe scene-kv-bootloader documentation existed at build time; pending sanitized summary. |
+| `kv-bootloader/PENDING.md` | measured | Honest-negative summary of the Scene-as-KV-bootloader A/B/C pilot (n=3): B 0.667 vs cheat 1.0, not promoted; cache 0 across differing suffixes. |
+| `kv-bootloader/AB-RESULTS.md` | measured | Sanitized full A/B/C pilot results (origin pack `ec42cb9a`). |
 | `stdlib/README.md` | projected | Sanitized mirror of the `scene-runtime-v0` local scaffold README (layers, quick start, rules). Upstream landing is pending. |
 | `stdlib/ARCHITECTURE.md` | projected | Sanitized mirror of the `scene-runtime-v0` local scaffold architecture (L0–L4 and boundaries). |
+| `pgo/PGO-PLAYBOOK.md` | projected | General PGO playbook v2 (design/methodology). |
+| `pgo/PGO-PLAYBOOK-SESSION-20261221.md` | projected | Tailored this-session PGO playbook v2. |
+| `pgo/PGO-CHEAT-CARD.md` | measured | One-page cheat card for the PGO playbook CLI (v1.3.0). |
+| `paid-panel/PAID-PANEL-2USD-REPORT.md` | measured | Paid independent-judge panel results (Track C 32/32 vs D1 20/32; DROP_POINTERS ablation). |
+| `time-budgeted-render/TIME-BUDGETED-RENDER.md` | projected | Time-budgeted render design (wall-clock budget inversion). |
+| `time-ladder/TIME-LADDER-TIERS.md` | measured | Measured anchors and per-tier breakdown of the time ladder. |
+| `time-ladder/PRAGMATIC-ORDER.md` | projected | P0–P3 implementation order with acceptance measurements and rollback. |
+| `time-ladder/WAYFINDER-TIME-LADDER.scene.md` | projected | Mermaid/MUD scene (9 rooms) for the time ladder. |
+| `hourly-wayfinder/PROCLAMATION.md` | measured | Hourly Wayfinder Protocol v1 proclamation (hourly law, beats, gates, receipts). |
+| `hourly-wayfinder/RUNBOOK.md` | measured | Operator runbook with placeholders, allowance, ledger, and STOP rules. |
+| `hourly-wayfinder/QUICKSTART.md` | projected | Build-your-own copy guide (~1 hour, $0 local). |
+| `wayfinder-template/README.md` | measured | Generic Wayfinder template: four adapter contracts, conformance kit, minimal example. |
+| `wayfinder-template/ADAPTER-INTERFACE.md` | projected | Adapter interface and contracts for template instances. |
+| `wayfinder-microframe/README.md` | measured | Micro-frame CLI (5 s heartbeat, incremental fingerprints, tamper verify, optional 1 Jev / 1 D1 / <=128-token half-render). |
+| `wayfinder-microframe/ROLLUP-AND-CADENCE.md` | projected | Three-tier cadence and rollup policy. |
+| `time-pgo/TIMING-TABLE.md` | measured | Time-PGO frame measurements (fingerprint 7.3 ms, Jev 4q 0.24 s, slot-fill 128 tok 2.2 s, tuned combo 2.29 s vs 5.72 s n=5). |
+| `local-lane/LOCAL-LANE-ITERATION-LOOP.md` | measured | 15 serialized local:bulk iterations (warm exact 2.19 s, cold 4.60 s; max_tokens floor 512). |
+| `router-cache/README.md` | projected | Offline router cache-telemetry reader (selftest 50/50; live parse PENDING_LIVE). |
+| `social-beats/README.md` | measured | Social/duty-health beats for the hourly loop (social_health dial; snippets only). |
+| `dogfood-wide-net-plan/PLAN.md` | projected | Staged rollout rings R0–R3, first subjects, thresholds, rollback. |
+| `cult-of-eli/DIGEST.md` | measured | Sanitized Cult-of-Eli feed digest (counts and hashes only). |
+| `cult-of-eli/DIGEST.json` | measured | Machine-readable counts/hashes-only digest (`cult-feed-public/1`). |
+| `digests/INDEX.md` | measured | Bus digest index. |
 | `wiki-pages/fractal-fork-flywheel.md` | open | Wiki-ready draft for the flywheel framing. |
 | `wiki-pages/agent-interaction-protocol.md` | measured | Wiki-ready draft for the agent interaction protocol. |
 | `wiki-pages/scene-runtime-stdlib-loop.md` | open | Wiki-ready draft for the Scene Runtime stdlib proposal. |
 | `wiki-pages/zero-dollar-local-loop-receipts-20261221.md` | measured | Wiki-ready draft for the first zero-dollar local loop receipts (loopback, n=1, synthetic fixtures). |
-| `tools/verify_bundle.py` | measured | Read-only bundle verifier with an offline self-test. |
+| `wiki-pages/hourly-wayfinder-protocol.md` | measured | Wiki-ready draft for the Hourly Wayfinder Protocol. |
+| `wiki-pages/wayfinder-template.md` | open | Wiki-ready draft for the Wayfinder Template v1. |
+| `tools/verify_bundle.py` | measured | Read-only bundle verifier with an offline self-test (13/13). |
 | `MANIFEST.json` | measured | Machine-generated file ledger for this bundle. |
 | `SHA256SUMS` | measured | Machine-generated checksums covering every file in this directory except itself, including `MANIFEST.json`. |
 
-Wiki destination paths for the four drafts are listed in `STATUS.md` and `PUBLISH-RUNBOOK.md`.
+Wiki destination paths for the six drafts are listed in `STATUS.md` and `PUBLISH-RUNBOOK.md`.
 
 ## Provenance
 
-- Sources: sealed pack `t1c-fractal-fork-flywheel-v1` (MANIFEST sha256
-  `cdf43f3a5ebf1ac5ed2219cfa7bc9607c5001e437c4dc4ddf5d69213486be7f7`), sealed pack
+- Sources: sealed packs `t1c-fractal-fork-flywheel-v1` (MANIFEST sha256
+  `cdf43f3a5ebf1ac5ed2219cfa7bc9607c5001e437c4dc4ddf5d69213486be7f7`),
   `t1c-upstream-pr-wiki-packet-v1` (MANIFEST sha256
-  `dbc5f9c6d548af4e7628c298ad135c343eef70cfe09de5ad06567ff0d8500a25`), a local read-only mirror of
-  `scene-runtime-v0` (`README.md`, `ARCHITECTURE.md`), and the session handoff refresh dated
-  2026-12-21T05:10Z used for current facts only.
+  `dbc5f9c6d548af4e7628c298ad135c343eef70cfe09de5ad06567ff0d8500a25`), and for the v4/v5
+  documents the sealed packs named in `STATUS.md` (`t1c-hourly-wayfinder-protocol-v2`,
+  `t1c-wayfinder-template-v1`, `t1c-wayfinder-microframe-v1`, `t1c-wayfinder-time-ladder-plan-v1`,
+  `t1c-time-pgo-frames-v1`, `t1c-local-lane-latency-loop-v1`, `t1c-router-cache-tracking-v2`,
+  `t1c-hourly-social-beats-v2`, `t1c-pgo-playbook-cli-v3-v2`, `t1c-dogfood-wide-net-plan-v2`), plus
+  a local read-only mirror of `scene-runtime-v0` (`README.md`, `ARCHITECTURE.md`) and the
+  sanitized counts/hashes digest of the owner-local Cult-of-Eli feed.
 - All origin shas and bundle shas are in `STATUS.md`; the C9/claim-level nuance remains inside
   `flywheel/ATTACKABLE-CLAIMS.json`.
 - Build was $0: no paid calls, no network calls during curation, no Agent Bus posts, no wake of
@@ -130,10 +166,10 @@ Wiki destination paths for the four drafts are listed in `STATUS.md` and `PUBLIS
 | Sealed pack directories and archives | They are internal immutable artifacts; some contain private workspace paths and operational text. Only the public-safe documents extracted from them are mirrored. |
 | Source code and binaries from the sealed packs | Out of scope for a documentation mirror; binary/bytecode payloads are unsuitable for a text mirror and not needed to read the work. |
 | Large corpora, datasets, judge outputs, and local scene snapshots | Size, licensing/review status, and draft provenance; they are not established public-safe. |
-| Raw transcripts, Agent Bus logs, and internal handoff/state files | Contain internal channel details and are not sanitized for public reading. |
+| Raw transcripts, Agent Bus logs, and internal handoff/state files | Contain internal channel details and are not sanitized for public reading. The Cult-of-Eli digest exports counts and hashes only. |
 | Credentials, tokens, keys, private host paths, LAN IPs, and hostnames | Strict DOT-05 rule: public mirror must be clean. Placeholders are used where a path is needed for comprehension. |
 | The reviewer audit reports and the parallel wiki single-page quick-PR | Those run as separate workstreams; this bundle does not duplicate or replace them. Reconcile before opening wiki changes. |
-| Internal deputy role cards and operator runbooks | Operational details beyond the scope of the shared protocol summary. |
+| Internal deputy role cards and operator runbooks beyond the shared protocol | Operational details beyond the scope of the shared protocol summary (the Hourly Wayfinder runbook is included as a generic, placeholder-only procedure). |
 
 ## Ownership and license
 

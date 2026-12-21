@@ -1,0 +1,21 @@
+{
+  "by_kind": {
+    "direct": 425,
+    "relay": 479,
+    "upstream": 549
+  },
+  "by_source": {
+    "bus_inbox": 549,
+    "claude_transcript": 779,
+    "p2p_mail": 125
+  },
+  "entries_total": 1453,
+  "files_tracked": 44,
+  "generated_utc": "2026-12-21T08:07:18Z",
+  "latest_ts": "2026-12-21T08:05:46.314Z",
+  "new_this_run": 4,
+  "note": "Owner-local raw text is never included in this digest; counts and hashes only.",
+  "schema": "cult-feed-public/1",
+  "tool": "t1c-cult-feed/1.0.0",
+  "uids_chain_sha256": "8b3f58072403c11a0130b9fa4c322381d9ff6b8dc70abdac9c024c641e8a0247"
+}

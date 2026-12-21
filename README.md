@@ -1,11 +1,12 @@
 # scene-runtime-docs — Downstairs R&D public-safe mirror (staging repo)
 
-Status: published — live at commit `12c611964ce212e079dbaa687366cbf3284ab925` on the public repository
-`github.com/lineape/scene-runtime-docs` (branch `main`). This checkout adds a v4 refresh (commit-ready,
-not yet pushed): Scene-as-KV-bootloader honest negative, PGO playbook v2, paid-panel results,
-time-budgeted-render spec, Bus digest index, and audit fixes.
+Status: published — v4 refresh live at commit `0dd83570daea7642f096b61e5381423d4d45a727` on the public repository
+`github.com/lineape/scene-runtime-docs` (branch `main`). This checkout adds a v5 refresh (commit-ready,
+not yet pushed): Hourly Wayfinder Protocol v2, time ladder, micro-frame, measured time-PGO and
+local-lane iterations, router cache tracking, social beats, PGO cheat card, dogfood plan, and the
+sanitized Cult-of-Eli counts/hashes digest.
 
-Built: 2026-12-21 (UTC) | Cost: $0.00 | Source: `t1c-public-mirror-bundle-v4` refresh of the v3 mirror
+Built: 2026-12-21 (UTC) | Cost: $0.00 | Source: `t1c-public-mirror-bundle-v5` refresh of the v4 mirror
 
 This repository is the commit-ready staging copy of the Downstairs R&D public-safe documentation
 mirror. It is plain Markdown, JSON, and one stdlib Python verifier, designed to be read over
@@ -21,11 +22,18 @@ workspace, private repositories, or the Agent Bus).
   - `mirror/flywheel/` — Fractal Fork Flywheel framing and attackable claims C1–C9.
   - `mirror/protocol/AGENT-INTERACTION-PROTOCOL.md` — agent-interaction envelopes and failure modes.
   - `mirror/stdlib/` — proposed cohesive `scene_runtime` standard-library architecture.
-  - `mirror/wiki-pages/` — four wiki-ready page drafts (ratified tags, no bare wikilinks).
+  - `mirror/wiki-pages/` — six wiki-ready page drafts (ratified tags, no bare wikilinks).
   - `mirror/kv-bootloader/PENDING.md` + `mirror/kv-bootloader/AB-RESULTS.md` — Scene-as-KV-bootloader A/B result (honest negative, pilot n=3).
-  - `mirror/pgo/` — PGO playbooks v2 (general + this-session tailored).
+  - `mirror/pgo/` — PGO playbooks v2 (general + this-session tailored) and the PGO cheat card.
   - `mirror/paid-panel/` — paid independent-judge panel results (Track C, worksheet, reviews, ablation).
   - `mirror/time-budgeted-render/` — time-budgeted render design (wall-clock budget inversion).
+  - `mirror/time-ladder/` — time-ladder tiers, pragmatic order, and scene.
+  - `mirror/hourly-wayfinder/` — Hourly Wayfinder Protocol v1 proclamation, runbook, quickstart.
+  - `mirror/wayfinder-template/` + `mirror/wayfinder-microframe/` — template adapters/conformance kit and 5 s micro-frame CLI.
+  - `mirror/time-pgo/` + `mirror/local-lane/` — measured time-PGO timings and local-lane iteration loop.
+  - `mirror/router-cache/` + `mirror/social-beats/` — router cache-telemetry reader and social/duty-health beats.
+  - `mirror/dogfood-wide-net-plan/` — staged rollout rings plan.
+  - `mirror/cult-of-eli/DIGEST.md` + `DIGEST.json` — sanitized counts/hashes-only Cult-of-Eli digest.
   - `mirror/digests/INDEX.md` — Bus digest index.
   - `mirror/tools/verify_bundle.py` — read-only verifier (self-test and bundle check).
 - `PUSH-AND-RAW-URL-CHECKLIST.md` — one-command push procedure and post-publish raw URL checklist.

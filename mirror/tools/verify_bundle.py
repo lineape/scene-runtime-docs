@@ -38,6 +38,8 @@ WIKI_REQUIRED = (
     "wiki-pages/agent-interaction-protocol.md",
     "wiki-pages/scene-runtime-stdlib-loop.md",
     "wiki-pages/zero-dollar-local-loop-receipts-20261221.md",
+    "wiki-pages/hourly-wayfinder-protocol.md",
+    "wiki-pages/wayfinder-template.md",
 )
 ALL_REQUIRED = REQUIRED + WIKI_REQUIRED
 STRICT_PATTERNS = (

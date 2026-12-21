@@ -1,5 +1,5 @@
 {
-  "bundle": "Downstairs R&D Public Mirror Bundle v4 refresh",
+  "bundle": "Downstairs R&D Public Mirror Bundle v5 refresh",
   "files": [
     {
       "bytes": 12917,
@@ -10,19 +10,35 @@
       "status": "open"
     },
     {
-      "bytes": 9497,
-      "origin": "authored (v4 revision)",
+      "bytes": 13965,
+      "origin": "authored (v5 revision)",
       "origin_sha256": null,
       "path": "README.md",
-      "sha256": "34dae71e0be67f6cef90bb5851be342348af47d2960daa5c9e6f8428a3b2902b",
+      "sha256": "d2e94d499245faad486229afcc8d243506d5004b92dde25b2269e5efd402dbba",
       "status": "measured"
     },
     {
-      "bytes": 10968,
-      "origin": "authored (v4 revision)",
+      "bytes": 20271,
+      "origin": "authored (v5 revision)",
       "origin_sha256": null,
       "path": "STATUS.md",
-      "sha256": "b4d4c7e11a80081d2f5609e5f7a2722cab9df41b38f41f8b69fa71a17c8da4ca",
+      "sha256": "e3fc9a5539a9f63f2f55ecbfb6d9fa2a5b12ca4db4a6253650e2ebbabc9a0741",
+      "status": "measured"
+    },
+    {
+      "bytes": 579,
+      "origin": "authored (copy of the owner-local public-digest.json from t1c-cult-feed)",
+      "origin_sha256": "1b1ff3385b1f4cfafaaddac80a8768e027db7f44a0d3b1fbc5dd615a693109d8",
+      "path": "cult-of-eli/DIGEST.json",
+      "sha256": "ce729908e436122ae0d2e6398faebdcc4ecf3e3d6c0d8afe94cf26c2372f5d5b",
+      "status": "measured"
+    },
+    {
+      "bytes": 1223,
+      "origin": "authored",
+      "origin_sha256": "1b1ff3385b1f4cfafaaddac80a8768e027db7f44a0d3b1fbc5dd615a693109d8",
+      "path": "cult-of-eli/DIGEST.md",
+      "sha256": "4ea2dc48350dd3a2b868f3ace6f5a84ef0c10c5d2b3913a2526378e726618085",
       "status": "measured"
     },
     {
@@ -32,6 +48,14 @@
       "path": "digests/INDEX.md",
       "sha256": "9cd4347a262187d0a5419750539a62d1791176717efd171de8a0035b14d3cea6",
       "status": "measured"
+    },
+    {
+      "bytes": 9732,
+      "origin": "t1c-dogfood-wide-net-plan-v2/PLAN.md",
+      "origin_sha256": "088257a50a736925199c8be0f9a7d4252312282fcfeb093c77820db578d92be0",
+      "path": "dogfood-wide-net-plan/PLAN.md",
+      "sha256": "088257a50a736925199c8be0f9a7d4252312282fcfeb093c77820db578d92be0",
+      "status": "projected"
     },
     {
       "bytes": 6545,
@@ -50,6 +74,30 @@
       "status": "open"
     },
     {
+      "bytes": 9763,
+      "origin": "t1c-hourly-wayfinder-protocol-v2/PROCLAMATION.md",
+      "origin_sha256": "fa313cce1d2ad9586e0481aa0eaacc3abb2cc8ed54965604af6c88325f10f606",
+      "path": "hourly-wayfinder/PROCLAMATION.md",
+      "sha256": "fa313cce1d2ad9586e0481aa0eaacc3abb2cc8ed54965604af6c88325f10f606",
+      "status": "measured"
+    },
+    {
+      "bytes": 7088,
+      "origin": "t1c-hourly-wayfinder-protocol-v2/QUICKSTART.md",
+      "origin_sha256": "b050cad4fd249cc582f02bf85efeeef3698fd6da23bad70dfec3d6a5a8648695",
+      "path": "hourly-wayfinder/QUICKSTART.md",
+      "sha256": "b050cad4fd249cc582f02bf85efeeef3698fd6da23bad70dfec3d6a5a8648695",
+      "status": "projected"
+    },
+    {
+      "bytes": 6272,
+      "origin": "t1c-hourly-wayfinder-protocol-v2/RUNBOOK.md",
+      "origin_sha256": "766ce6a5f59859f18671642f97e4d9462c873057407df13e59e2bf63059f228c",
+      "path": "hourly-wayfinder/RUNBOOK.md",
+      "sha256": "766ce6a5f59859f18671642f97e4d9462c873057407df13e59e2bf63059f228c",
+      "status": "measured"
+    },
+    {
       "bytes": 12935,
       "origin": "t1c-scene-kv-bootloader-v1/SCENE-KV-BOOTLOADER-AB-RESULTS.md",
       "origin_sha256": "e831079c79bb69e534cf9d2a33067814439bfaddac864166ae9094a80b34c68b",
@@ -66,11 +114,27 @@
       "status": "measured"
     },
     {
+      "bytes": 4838,
+      "origin": "t1c-local-lane-latency-loop-v1/LOCAL-LANE-ITERATION-LOOP.md",
+      "origin_sha256": "92842d65ad9e9b6d9da5f85dd099dbb4aebbc177d4f237a8027387535a8b538c",
+      "path": "local-lane/LOCAL-LANE-ITERATION-LOOP.md",
+      "sha256": "92842d65ad9e9b6d9da5f85dd099dbb4aebbc177d4f237a8027387535a8b538c",
+      "status": "measured"
+    },
+    {
       "bytes": 5823,
       "origin": "t1c-paid-panel-2usd-v1/PAID-PANEL-2USD-REPORT.md",
       "origin_sha256": "304260312963857c370743897104646820ec0095e393f2b800beb51b48f6576a",
       "path": "paid-panel/PAID-PANEL-2USD-REPORT.md",
       "sha256": "304260312963857c370743897104646820ec0095e393f2b800beb51b48f6576a",
+      "status": "measured"
+    },
+    {
+      "bytes": 2015,
+      "origin": "t1c-pgo-playbook-cli-v3-v2/CHEAT-CARD.md",
+      "origin_sha256": "48d58220e7d05064eb5aec174d177f776d10ad9141b0ac76c197f7f637e0371a",
+      "path": "pgo/PGO-CHEAT-CARD.md",
+      "sha256": "48d58220e7d05064eb5aec174d177f776d10ad9141b0ac76c197f7f637e0371a",
       "status": "measured"
     },
     {
@@ -98,6 +162,22 @@
       "status": "measured"
     },
     {
+      "bytes": 5431,
+      "origin": "t1c-router-cache-tracking-v2/README.md",
+      "origin_sha256": "3aa2a670f19454796aab73f1db7ff1a656e439a40735a4a94b30a071da403a25",
+      "path": "router-cache/README.md",
+      "sha256": "3aa2a670f19454796aab73f1db7ff1a656e439a40735a4a94b30a071da403a25",
+      "status": "projected"
+    },
+    {
+      "bytes": 3372,
+      "origin": "t1c-hourly-social-beats-v2/README.md",
+      "origin_sha256": "99500b9ff4fd551e18c5787352b74ae4619c4129137ecea13105f3354d1cda87",
+      "path": "social-beats/README.md",
+      "sha256": "99500b9ff4fd551e18c5787352b74ae4619c4129137ecea13105f3354d1cda87",
+      "status": "measured"
+    },
+    {
       "bytes": 2976,
       "origin": "scene-runtime-v0-repo/ARCHITECTURE.md",
       "origin_sha256": "94988570f76ddbd53efce3b8fcbcd6d05a5c021eee99b0fb61f0057ca43050d6",
@@ -122,11 +202,75 @@
       "status": "projected"
     },
     {
-      "bytes": 16275,
-      "origin": "authored",
+      "bytes": 1984,
+      "origin": "t1c-wayfinder-time-ladder-plan-v1/PRAGMATIC-ORDER.md",
+      "origin_sha256": "d3e1ee74b90f594a83abed72ad64ff7e12403e6d64954d9596e2c4437a44712d",
+      "path": "time-ladder/PRAGMATIC-ORDER.md",
+      "sha256": "d3e1ee74b90f594a83abed72ad64ff7e12403e6d64954d9596e2c4437a44712d",
+      "status": "projected"
+    },
+    {
+      "bytes": 2828,
+      "origin": "t1c-wayfinder-time-ladder-plan-v1/TIME-LADDER-TIERS.md",
+      "origin_sha256": "968d4efe9d987b8dd3a7635a769454ae6b9347c1b0a7118b2c1d711f226bbf3c",
+      "path": "time-ladder/TIME-LADDER-TIERS.md",
+      "sha256": "968d4efe9d987b8dd3a7635a769454ae6b9347c1b0a7118b2c1d711f226bbf3c",
+      "status": "measured"
+    },
+    {
+      "bytes": 15296,
+      "origin": "t1c-wayfinder-time-ladder-plan-v1/WAYFINDER-TIME-LADDER.scene.md",
+      "origin_sha256": "30626f3c04a9b12a2cee22d0fe2ae56452e0988ae0a63e2bdf9ef9e3fb320584",
+      "path": "time-ladder/WAYFINDER-TIME-LADDER.scene.md",
+      "sha256": "30626f3c04a9b12a2cee22d0fe2ae56452e0988ae0a63e2bdf9ef9e3fb320584",
+      "status": "projected"
+    },
+    {
+      "bytes": 3688,
+      "origin": "t1c-time-pgo-frames-v1/TIMING-TABLE.md",
+      "origin_sha256": "3cddbe8d6c8f9bd356b858785b2b6e0a27b08b6ad270558952baab43b49eae6c",
+      "path": "time-pgo/TIMING-TABLE.md",
+      "sha256": "3cddbe8d6c8f9bd356b858785b2b6e0a27b08b6ad270558952baab43b49eae6c",
+      "status": "measured"
+    },
+    {
+      "bytes": 16362,
+      "origin": "authored (v5 revision: WIKI_REQUIRED adds two pages)",
       "origin_sha256": null,
       "path": "tools/verify_bundle.py",
-      "sha256": "a8fc38f78e645282f0167ef7301621c88a47113b386af748fb52d7989cf3b2e6",
+      "sha256": "0c14ce176f16f2afb601aa4178157c4e1b45ec38449567d742d1f33de306b518",
+      "status": "measured"
+    },
+    {
+      "bytes": 4879,
+      "origin": "t1c-wayfinder-microframe-v1/README.md (one workspace path replaced with placeholder)",
+      "origin_sha256": "c9e066da731d9cb86e74ed5047a260239139a49b80fd695672aa87ceac38eb40",
+      "path": "wayfinder-microframe/README.md",
+      "sha256": "afdec6cbb03531eb9b27e6c56a4434164eb5261e298273f4088bcc09e6866394",
+      "status": "measured"
+    },
+    {
+      "bytes": 2457,
+      "origin": "t1c-wayfinder-microframe-v1/ROLLUP-AND-CADENCE.md",
+      "origin_sha256": "1de945413cad142aae238445e98764761f94fa70a41813b2671a31cf1ececb96",
+      "path": "wayfinder-microframe/ROLLUP-AND-CADENCE.md",
+      "sha256": "1de945413cad142aae238445e98764761f94fa70a41813b2671a31cf1ececb96",
+      "status": "projected"
+    },
+    {
+      "bytes": 8305,
+      "origin": "t1c-wayfinder-template-v1/ADAPTER-INTERFACE.md",
+      "origin_sha256": "e1aca26c9af21423db3c86e34668b6645d4cded569ae5598df4b2a25518a99d1",
+      "path": "wayfinder-template/ADAPTER-INTERFACE.md",
+      "sha256": "e1aca26c9af21423db3c86e34668b6645d4cded569ae5598df4b2a25518a99d1",
+      "status": "projected"
+    },
+    {
+      "bytes": 7754,
+      "origin": "t1c-wayfinder-template-v1/README.md",
+      "origin_sha256": "8f51d0c3dfed550daa4473e05682eed611f6ba2aba92a1590737b17bfbbd8efa",
+      "path": "wayfinder-template/README.md",
+      "sha256": "8f51d0c3dfed550daa4473e05682eed611f6ba2aba92a1590737b17bfbbd8efa",
       "status": "measured"
     },
     {
@@ -146,11 +290,27 @@
       "status": "open"
     },
     {
+      "bytes": 6235,
+      "origin": "t1c-hourly-wayfinder-protocol-v2/wiki-page/hourly-wayfinder-protocol.md",
+      "origin_sha256": "6f03075f7c70b2886317fe6b548c949d4f71329ef4b44ca880f720829fa3d9fe",
+      "path": "wiki-pages/hourly-wayfinder-protocol.md",
+      "sha256": "6f03075f7c70b2886317fe6b548c949d4f71329ef4b44ca880f720829fa3d9fe",
+      "status": "measured"
+    },
+    {
       "bytes": 5452,
       "origin": "t1c-upstream-pr-wiki-packet-v1/pages/scene-runtime-stdlib-loop.md",
       "origin_sha256": "638193fbebe6bd69102cef35f00d945a5382a56caa3dec657bf38be27f73d35c",
       "path": "wiki-pages/scene-runtime-stdlib-loop.md",
       "sha256": "638193fbebe6bd69102cef35f00d945a5382a56caa3dec657bf38be27f73d35c",
+      "status": "open"
+    },
+    {
+      "bytes": 4689,
+      "origin": "t1c-wayfinder-template-v1/wiki-page/wayfinder-template.md",
+      "origin_sha256": "8b82a4371c92e4cbcfa313b2bf1d031b9d63428316d23a427009e7957a104ecf",
+      "path": "wiki-pages/wayfinder-template.md",
+      "sha256": "8b82a4371c92e4cbcfa313b2bf1d031b9d63428316d23a427009e7957a104ecf",
       "status": "open"
     },
     {
@@ -162,7 +322,7 @@
       "status": "measured"
     }
   ],
-  "generated_utc": "2026-12-21T06:58:57Z",
+  "generated_utc": "2026-12-21T08:08:45Z",
   "not_included": [
     "sealed pack directories and archives (internal; private workspace paths/operational text)",
     "source code and binaries from sealed packs (out of scope; text mirror)",
@@ -178,10 +338,13 @@
     "all other source documents copied byte-for-byte from their origins (origin sha256 equals bundle sha256)",
     "only loopback literals retained from measurements: 127.0.0.1, localhost, ::1",
     "v4: new docs copied byte-for-byte except digests/INDEX.md (title line v1->v2) and editorial edits to README.md, flywheel/FRACTAL-FORK-FLYWHEEL.md, flywheel/ATTACKABLE-CLAIMS.json, kv-bootloader/PENDING.md (audit fixes)",
-    "v4: wiki-pages/fractal-fork-flywheel.md line 34/table updated to match pilot result and exact-prompt-only cache caveat"
+    "v4: wiki-pages/fractal-fork-flywheel.md line 34/table updated to match pilot result and exact-prompt-only cache caveat",
+    "wayfinder-microframe/README.md: one workspace path literal replaced with a placeholder (<work-root>/hourly-reports/); all other v5 documents copied byte-for-byte from their sealed-pack origins (origin sha256 equals bundle sha256)",
+    "cult-of-eli/DIGEST.json: sanitized counts/hashes-only digest copied from the owner-local feed (no raw text); cult-of-eli/DIGEST.md: authored render of the same counts/hashes",
+    "README.md, STATUS.md, tools/verify_bundle.py, PUSH-AND-RAW-URL-CHECKLIST.md, root README.md: v5 editorial updates"
   ],
   "schema": "t1c-public-mirror-bundle/1",
-  "slug": "public-mirror-bundle-v4",
+  "slug": "public-mirror-bundle-v5",
   "status_legend": {
     "measured": "backed by live-local or offline run with recorded counts/hashes/receipts; usually n=1 or one session",
     "open": "unresolved claim, pending artifact, or publication step",
@@ -192,7 +355,9 @@
   "wiki_destinations": {
     "wiki-pages/agent-interaction-protocol.md": "knowledge/downstairs-rd/wiki/agent-interaction-protocol.md",
     "wiki-pages/fractal-fork-flywheel.md": "knowledge/downstairs-rd/wiki/fractal-fork-flywheel.md",
+    "wiki-pages/hourly-wayfinder-protocol.md": "knowledge/downstairs-rd/wiki/hourly-wayfinder-protocol.md",
     "wiki-pages/scene-runtime-stdlib-loop.md": "knowledge/downstairs-rd/wiki/scene-runtime-stdlib-loop-proposal.md",
+    "wiki-pages/wayfinder-template.md": "knowledge/downstairs-rd/wiki/wayfinder-template.md",
     "wiki-pages/zero-dollar-local-loop-receipts-20261221.md": "knowledge/downstairs-rd/wiki/zero-dollar-local-loop-receipts-20261221.md"
   }
 }

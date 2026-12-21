@@ -1,6 +1,6 @@
 # Push + raw URL checklist — scene-runtime-docs (lineape/scene-runtime-docs, main)
 
-Status: v3 published at `12c611964ce212e079dbaa687366cbf3284ab925`; v4 refresh commit staged for a follow-up push | DOT-05: clean, public-safe only
+Status: v4 published at `0dd83570daea7642f096b61e5381423d4d45a727`; v5 refresh commit staged for a follow-up push | DOT-05: clean, public-safe only
 
 ## Preconditions (operator)
 
@@ -79,6 +79,26 @@ body sha256 must equal the hash of `mirror/$p` in `mirror/SHA256SUMS`.
 - [ ] `wiki-pages/scene-runtime-stdlib-loop.md`
 - [ ] `wiki-pages/zero-dollar-local-loop-receipts-20261221.md`
 - [ ] `tools/verify_bundle.py`
+- [ ] `hourly-wayfinder/PROCLAMATION.md`
+- [ ] `hourly-wayfinder/RUNBOOK.md`
+- [ ] `hourly-wayfinder/QUICKSTART.md`
+- [ ] `wayfinder-template/README.md`
+- [ ] `wayfinder-template/ADAPTER-INTERFACE.md`
+- [ ] `wayfinder-microframe/README.md`
+- [ ] `wayfinder-microframe/ROLLUP-AND-CADENCE.md`
+- [ ] `time-ladder/TIME-LADDER-TIERS.md`
+- [ ] `time-ladder/PRAGMATIC-ORDER.md`
+- [ ] `time-ladder/WAYFINDER-TIME-LADDER.scene.md`
+- [ ] `time-pgo/TIMING-TABLE.md`
+- [ ] `local-lane/LOCAL-LANE-ITERATION-LOOP.md`
+- [ ] `router-cache/README.md`
+- [ ] `social-beats/README.md`
+- [ ] `pgo/PGO-CHEAT-CARD.md`
+- [ ] `dogfood-wide-net-plan/PLAN.md`
+- [ ] `cult-of-eli/DIGEST.md`
+- [ ] `cult-of-eli/DIGEST.json`
+- [ ] `wiki-pages/hourly-wayfinder-protocol.md`
+- [ ] `wiki-pages/wayfinder-template.md`
 
 Automated check (run from this repository; needs network):
 
@@ -103,7 +123,7 @@ the URL. Also confirm a wrong path returns 404 and that a private repository URL
 PUBLISHED docs mirror: github.com/lineape/scene-runtime-docs commit <commit_sha>
 Raw base: https://raw.githubusercontent.com/lineape/scene-runtime-docs/<commit_sha>/mirror/
 Start: README.md then STATUS.md; flywheel/ATTACKABLE-CLAIMS.json; protocol; stdlib; wiki-pages.
-Verify: mirror/MANIFEST.json sha256 <manifest_sha>; mirror/SHA256SUMS sha256 <sums_sha>; all 16 sha256sum -c OK; 16/16 raw fetch sha match.
+Verify: mirror/MANIFEST.json sha256 <manifest_sha>; mirror/SHA256SUMS sha256 <sums_sha>; all sha256sum -c OK; every listed raw fetch sha matches.
 DOT-05=0, public-safe only, no secrets. Rung 3 paid frozen.
 ```
 
