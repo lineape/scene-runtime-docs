@@ -210,19 +210,19 @@
       "status": "measured"
     },
     {
-      "bytes": 4607,
+      "bytes": 4830,
       "origin": "fleet-hotline template + EXP-01 result (v7)",
       "origin_sha256": null,
       "path": "fleet-hotline/CHEAT-CARD.md",
-      "sha256": "371662e19fde3fe8944bb2a43484367ee7b6b6e56a850cc34ef1af5cbee7f028",
+      "sha256": "a294884a519c769750974929695f918cad5dc58d2f63ed1d5579ad5b968d102c",
       "status": "measured"
     },
     {
-      "bytes": 4602,
+      "bytes": 5150,
       "origin": "fleet-hotline template + EXP-01 result (v7)",
       "origin_sha256": null,
       "path": "fleet-hotline/LESSONS-LEARNED-EXP01.md",
-      "sha256": "da35554f822536e1f64050b2d047d409bdd21b3408673028f57c814b8975b55b",
+      "sha256": "12207fbb3aeb3a202ad316785c730d4dbaf9acaadf78570af9cb8e601fc56c03",
       "status": "measured"
     },
     {
@@ -234,11 +234,11 @@
       "status": "measured"
     },
     {
-      "bytes": 3984,
+      "bytes": 4402,
       "origin": "fleet-hotline template + EXP-01 result (v7)",
       "origin_sha256": null,
       "path": "fleet-hotline/README.md",
-      "sha256": "08ec28253ec3e54f2162d30ee2a1fe61a3244a1a49bde8f44505b4ccbdca2c2e",
+      "sha256": "96b954905ef8796927ccb4debfd072b54886a3f5eba9ee1c7ff6d936da7639ee",
       "status": "measured"
     },
     {
@@ -250,19 +250,19 @@
       "status": "measured"
     },
     {
-      "bytes": 5730,
+      "bytes": 5744,
       "origin": "fleet-hotline template + EXP-01 result (v7)",
       "origin_sha256": null,
       "path": "fleet-hotline/RESULT-HOTLINE-EXP-01.json",
-      "sha256": "458558ff37db7e43fcc34aa35999956d859a526c7d9a69ef59182810111942de",
+      "sha256": "2751df92a17dc997282cd930d878628bb3d3689108c0d27d20ee77d217145d9a",
       "status": "measured"
     },
     {
-      "bytes": 2046,
+      "bytes": 2054,
       "origin": "fleet-hotline template + EXP-01 result (v7)",
       "origin_sha256": null,
       "path": "fleet-hotline/RESULT-HOTLINE-EXP-01.md",
-      "sha256": "1fd1964082b769ebb664df3290a9b821facc4eb83ea9cf8a4c24f09df164e95f",
+      "sha256": "292aa9f92a0e980655a8c87ecf4fce9aea304b69f57baa082b841977dfd63dbb",
       "status": "measured"
     },
     {
@@ -874,6 +874,6 @@
       "status": "measured"
     }
   ],
-  "generated_utc": "2026-12-21T08:57:18Z",
+  "generated_utc": "2026-12-21T08:58:39Z",
   "schema": "t1c-public-mirror-bundle/1"
 }

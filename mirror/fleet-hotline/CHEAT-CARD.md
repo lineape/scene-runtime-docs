@@ -35,7 +35,7 @@ Outputs `hotline-exp-result-<stamp>.{json,md}` with H1–H5, strata, votes, remi
 
 ## 5. Hypotheses and verdict (frozen defaults)
 - **H1 reach@30m ≥0.85** (≥ceil(0.85·n); Clopper-Pearson 95% CI) — 5/8 FAIL in EXP-01
-- **H2 fast-class median latency ≤300 s** (bootstrap CI; needs ≥2 fast-class ACKers) — 465.1 s FAIL in EXP-01
+- **H2 fast-class median latency ≤300 s** (bootstrap CI; needs ≥2 fast-class ACKers) — 464.6 s FAIL in EXP-01
 - **H3 violations == 0** (broadcaster/observer attestation) — PASS in EXP-01
 - **H4 valid vote rate ≥0.90** (Wilson CIs; exploratory) — 1.0 PASS in EXP-01
 - **H5 ≥1 step-3 completion** (checks=pass|fail; exploratory) — 3 PASS in EXP-01
@@ -45,7 +45,7 @@ Outputs `hotline-exp-result-<stamp>.{json,md}` with H1–H5, strata, votes, remi
 ## 6. HOTLINE-EXP-01 result (2026-12-21, roster 8, $0)
 - T0 **08:21:10Z** (770 B, sha `71c8ee78…`), T+5 reminder 08:26:44Z (298 B, sha `41bc335c…`), close 08:51:10Z.
 - **Verdict ITERATE:** reach@30m **5/8 = 0.625** (CI 0.2449–0.9148), reach@10m 1/8;
-  fast-class median **465.06 s** (n=2: 112.0 s analyst, 818.1 s broadcaster);
+  fast-class median **464.64 s** (n=2: 111.6 s analyst, 817.7 s broadcaster);
   H3 0 violations, H4 1.0 (5×C), H5 3 completions; reminder uplift 1→4; missing `t2hr`, `t2h8`, `fleet-burn-monitor`;
   extra `octane/t2h8` (relayed ACK, roster alias not declared in frozen prereg).
 - Alias sensitivity (post-hoc, not the prereg verdict): mapping `octane/t2h8`→`t2h8` gives reach 6/8 = 0.75
@@ -59,3 +59,5 @@ Outputs `hotline-exp-result-<stamp>.{json,md}` with H1–H5, strata, votes, remi
 ## 7. Guardrails
 $0 default (optional Jev anchor ≤$0.001 total, ledger-logged, Rung 3 frozen); PUBLIC_DATA_ONLY; DOT-05=0;
 messages ≤1800 B; no reply-all; no secrets/private data; frozen texts must be posted byte-identical.
+
+**v2 exact-T0:** T0 `08:21:10.422Z`, reminder `08:26:44.601Z`; fast-class median 464.64 s (111.58 / 817.70), overall 978.20 s; late_acks_excluded=1 (fleet-burn-monitor 08:57:17Z after close). Supersedes v1 (T0 truncated).

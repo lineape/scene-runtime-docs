@@ -14,7 +14,7 @@
     "downstairs-priorities": {
       "cadence_class": "fast",
       "checks": "pass",
-      "latency_s": 112.0,
+      "latency_s": 111.578,
       "status": "ok",
       "ts": "2026-12-21T08:23:02Z",
       "via": "self_ack",
@@ -24,7 +24,7 @@
     "gemini-champion": {
       "cadence_class": "slow_hourly",
       "checks": "pass",
-      "latency_s": 978.621,
+      "latency_s": 978.199,
       "status": "ok",
       "ts": "2026-12-21T08:37:28.621Z",
       "via": "inbox",
@@ -34,7 +34,7 @@
     "gemini-chat": {
       "cadence_class": "medium_scheduled",
       "checks": "skipped",
-      "latency_s": 1504.617,
+      "latency_s": 1504.195,
       "status": "ok",
       "ts": "2026-12-21T08:46:14.617Z",
       "via": "inbox",
@@ -44,7 +44,7 @@
     "homelab-kv": {
       "cadence_class": "fast",
       "checks": "skipped",
-      "latency_s": 818.117,
+      "latency_s": 817.695,
       "status": "ok",
       "ts": "2026-12-21T08:34:48.117Z",
       "via": "inbox",
@@ -54,7 +54,7 @@
     "neon-worker-2": {
       "cadence_class": "slow_hourly",
       "checks": "pass",
-      "latency_s": 1621.884,
+      "latency_s": 1621.462,
       "status": "ok",
       "ts": "2026-12-21T08:48:11.884Z",
       "via": "inbox",
@@ -66,7 +66,7 @@
   "extra_ackers": [
     "octane/t2h8"
   ],
-  "generated_utc": "2026-12-21T08:51:29Z",
+  "generated_utc": "2026-12-21T08:58:00Z",
   "hypotheses": {
     "H1": {
       "ci95_clopper_pearson": [
@@ -83,17 +83,17 @@
     },
     "H2": {
       "fast_class_ci95_bootstrap": [
-        112.0,
-        818.117
+        111.578,
+        817.695
       ],
-      "fast_class_median_s": 465.0585,
+      "fast_class_median_s": 464.6365,
       "fast_class_n": 2,
       "inconclusive": false,
       "overall_ci95_bootstrap": [
-        112.0,
-        1621.884
+        111.578,
+        1621.462
       ],
-      "overall_median_s": 978.621,
+      "overall_median_s": 978.199,
       "pass": false,
       "threshold": "fast-class median <= 300s (>=2 fast-class ACKers)"
     },
@@ -116,27 +116,27 @@
     }
   },
   "inbox_meta": {
-    "late_acks_excluded": 0,
-    "lines": 569,
+    "late_acks_excluded": 1,
+    "lines": 578,
     "unparsed_fleet_ack_lines": 3
   },
   "latency": {
     "fast_class_median_ci95_bootstrap": [
-      112.0,
-      818.117
+      111.578,
+      817.695
     ],
-    "fast_class_median_s": 465.0585,
+    "fast_class_median_s": 464.6365,
     "fast_class_n": 2,
-    "max_s": 1621.884,
-    "mean_s": 1007.048,
+    "max_s": 1621.462,
+    "mean_s": 1006.626,
     "median_ci95_bootstrap": [
-      112.0,
-      1621.884
+      111.578,
+      1621.462
     ],
-    "median_s": 978.621,
-    "min_s": 112.0,
+    "median_s": 978.199,
+    "min_s": 111.578,
     "n": 5,
-    "p95_s": 1621.884
+    "p95_s": 1621.462
   },
   "missing": [
     "t2hr",
@@ -167,10 +167,10 @@
       "acked": 2,
       "acked_10m": 1,
       "latencies_s": [
-        112.0,
-        818.117
+        111.578,
+        817.695
       ],
-      "median_latency_s": 465.0585,
+      "median_latency_s": 464.6365,
       "reach_rate": 1.0,
       "reach_rate_10m": 0.5,
       "roster_n": 2
@@ -188,9 +188,9 @@
       "acked": 1,
       "acked_10m": 0,
       "latencies_s": [
-        1504.617
+        1504.195
       ],
-      "median_latency_s": 1504.617,
+      "median_latency_s": 1504.195,
       "reach_rate": 1.0,
       "reach_rate_10m": 0.0,
       "roster_n": 1
@@ -199,10 +199,10 @@
       "acked": 2,
       "acked_10m": 0,
       "latencies_s": [
-        978.621,
-        1621.884
+        978.199,
+        1621.462
       ],
-      "median_latency_s": 1300.2525,
+      "median_latency_s": 1299.8305,
       "reach_rate": 1.0,
       "reach_rate_10m": 0.0,
       "roster_n": 2

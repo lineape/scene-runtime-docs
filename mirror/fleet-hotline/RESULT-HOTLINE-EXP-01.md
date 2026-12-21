@@ -1,9 +1,9 @@
 # FLEET-HOTLINE-EXP-01 result — hotline-exp-001
 
-- generated_utc: 2026-12-21T08:51:29Z
+- generated_utc: 2026-12-21T08:58:00Z
 - T0: 2026-12-21T08:21:10Z | reminder: 2026-12-21T08:26:44Z
 - roster_n: 8 | reach@30m: 5/8 (0.625, CI95 [0.2449, 0.9148]) | reach@10m: 1/8
-- latency_s: fast-class median=465.0585 (n=2, CI95=[112.0, 818.117]) | overall median=978.621 CI95=[112.0, 1621.884] mean=1007.048 p95=1621.884
+- latency_s: fast-class median=464.6365 (n=2, CI95=[111.578, 817.695]) | overall median=978.199 CI95=[111.578, 1621.462] mean=1006.626 p95=1621.462
 - missing: t2hr, t2h8, fleet-burn-monitor
 - extra_ackers: octane/t2h8
 - violations: 0
@@ -13,16 +13,16 @@
 
 ## Hypotheses
 - H1: FAIL — {"reach_count": 5, "roster_n": 8, "reach_rate": 0.625, "ci95_clopper_pearson": [0.2449, 0.9148], "threshold": ">=0.85 (>=7/8) by T+30m", "reach_10m": 1, "reach_rate_10m": 0.125}
-- H2: FAIL — {"inconclusive": false, "fast_class_n": 2, "fast_class_median_s": 465.0585, "fast_class_ci95_bootstrap": [112.0, 818.117], "overall_median_s": 978.621, "overall_ci95_bootstrap": [112.0, 1621.884], "threshold": "fast-class median <= 300s (>=2 fast-class ACKers)"}
+- H2: FAIL — {"inconclusive": false, "fast_class_n": 2, "fast_class_median_s": 464.6365, "fast_class_ci95_bootstrap": [111.578, 817.695], "overall_median_s": 978.199, "overall_ci95_bootstrap": [111.578, 1621.462], "threshold": "fast-class median <= 300s (>=2 fast-class ACKers)"}
 - H3: PASS — {"violations": 0, "threshold": "==0"}
 - H4: PASS — {"valid_vote_rate": 1.0, "threshold": ">=0.90", "exploratory": true}
 - H5: PASS — {"completed_step3": 3, "threshold": ">=1 completion", "exploratory": true}
 
 ## Strata (cadence)
-- fast: acked=2/2 (at 10m: 1) median_s=465.0585
+- fast: acked=2/2 (at 10m: 1) median_s=464.6365
 - medium: acked=0/2 (at 10m: 0) median_s=None
-- medium_scheduled: acked=1/1 (at 10m: 0) median_s=1504.617
-- slow_hourly: acked=2/2 (at 10m: 0) median_s=1300.2525
+- medium_scheduled: acked=1/1 (at 10m: 0) median_s=1504.195
+- slow_hourly: acked=2/2 (at 10m: 0) median_s=1299.8305
 - unknown_medium: acked=0/1 (at 10m: 0) median_s=None
 
 ## Verdict: ITERATE (primary/secondary threshold not met; no safety violation)
