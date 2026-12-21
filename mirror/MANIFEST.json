@@ -138,11 +138,11 @@
       "status": "measured"
     },
     {
-      "bytes": 4888,
+      "bytes": 5158,
       "origin": "t1c-fractal-fork-flywheel-v1/pages/fractal-fork-flywheel.md",
       "origin_sha256": "875fbce115c669a38801f4f7edf03f1ae8075103c3410d2e7caee3861cdbeb53",
       "path": "wiki-pages/fractal-fork-flywheel.md",
-      "sha256": "875fbce115c669a38801f4f7edf03f1ae8075103c3410d2e7caee3861cdbeb53",
+      "sha256": "f420960cfe50aa4ceec21f969883d20c3afc84578ccf1b892939ea1adeb0598b",
       "status": "open"
     },
     {
@@ -162,7 +162,7 @@
       "status": "measured"
     }
   ],
-  "generated_utc": "2026-12-21T06:57:52Z",
+  "generated_utc": "2026-12-21T06:58:57Z",
   "not_included": [
     "sealed pack directories and archives (internal; private workspace paths/operational text)",
     "source code and binaries from sealed packs (out of scope; text mirror)",
@@ -177,7 +177,8 @@
     "wiki-pages/agent-interaction-protocol.md: glossary, provenance labels, defined status labels, open-items table added in v3",
     "all other source documents copied byte-for-byte from their origins (origin sha256 equals bundle sha256)",
     "only loopback literals retained from measurements: 127.0.0.1, localhost, ::1",
-    "v4: new docs copied byte-for-byte except digests/INDEX.md (title line v1->v2) and editorial edits to README.md, flywheel/FRACTAL-FORK-FLYWHEEL.md, flywheel/ATTACKABLE-CLAIMS.json, kv-bootloader/PENDING.md (audit fixes)"
+    "v4: new docs copied byte-for-byte except digests/INDEX.md (title line v1->v2) and editorial edits to README.md, flywheel/FRACTAL-FORK-FLYWHEEL.md, flywheel/ATTACKABLE-CLAIMS.json, kv-bootloader/PENDING.md (audit fixes)",
+    "v4: wiki-pages/fractal-fork-flywheel.md line 34/table updated to match pilot result and exact-prompt-only cache caveat"
   ],
   "schema": "t1c-public-mirror-bundle/1",
   "slug": "public-mirror-bundle-v4",

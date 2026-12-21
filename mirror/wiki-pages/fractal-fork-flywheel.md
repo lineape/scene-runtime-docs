@@ -31,7 +31,7 @@ One short brief. The whole instruction budget; the fork already shares the conte
 ### 3. Link-back
 - Artifacts are scenes: beat-annotated graphs with gates, red-controls, file pointers and named handoffs. Four envelopes link them: `ForkRequest`, `Artifact`, `Receipt`, `Handoff`, with permission envelopes and a single-writer Warden rule.
 - Scene-as-KV-bootloader: compile a beat-annotated graph into a ~2–4 KB byte-pinned prefix (shape, intents, gates, red-controls, pointers) and append only a 3-line beat suffix.
-- Loopback measurement on one scene: 1245/1250 tokens cached warm (~99.6%); salted cold prefix 0 to 1286/1291 warm; ~53–80 tok/s wall-inclusive. Blind-vs-graph-shape A/B is open.
+- Loopback exact-prompt repeat on one scene: 1245/1250 tokens cached warm (~99.6%); salted cold prefix 0 to 1286/1291 warm; ~53–80 tok/s wall-inclusive. A frozen prefix + varying suffix got 0 cached (local:bulk exact-prompt only). A/B/C pilot (n=3): blind 0.0, graph prefix 0.667, hand-written 10-line cheat 1.0 -> graph prefix NOT promoted (REVERT/NULL); see kv-bootloader/PENDING.md.
 
 ### 4. Prune, fold, PGO
 - Per mission, try omit / sample / fold per node class; score on next-beat contract compatibility, red-control fail-closed accuracy, cached tokens %, total tokens, wall ms, zero cost.
@@ -56,8 +56,8 @@ One short brief. The whole instruction budget; the fork already shares the conte
 |---|---|
 | Fork is about one turn; main keeps pointers | practice |
 | Subagent spawns Agent, not Workflow/TaskCreate | measured once |
-| Pinned prefix gives ~99.6% warm cache | measured, n=1 loopback |
-| Graph prefix beats 3-line blind prompt | open (A/B in flight) |
+| Exact-prompt repeat gives ~99.6% warm cache (varying-suffix prefix 0 cached) | measured, n=1 loopback |
+| Graph prefix beats 3-line blind prompt | REVERT/NULL pilot n=3 (B 0.667 vs cheat 1.0) |
 | Prune/fold keeps red-controls at lower tokens | open |
 | Stable edges hoist to deterministic code | synthetic n=12, template-fit 34/34 |
 | Deputy team improves throughput/safety | projected |
