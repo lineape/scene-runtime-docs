@@ -1,0 +1,81 @@
+{
+  "schema": "t1c-attackable-claims/1",
+  "generated_utc": "2026-12-21T06:40:00Z",
+  "topic": "fractal-fork-flywheel",
+  "cost_usd": 0.0,
+  "projection": true,
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "A frozen beat-annotated graph prefix (~2-4 KB) + 3-line beat suffix (Arm B) beats a blind 3-line beat prompt (Arm A) on next-beat contract compatibility and red-control fail-closed accuracy.",
+      "status": "OPEN",
+      "evidence": "Loopback n=1 warm cache 1245/1250 (~99.6%) on a single scene; controlled A/B was in flight at writing time, no results yet.",
+      "falsifier": "Arm B <= Arm A on next-beat compatibility or red-control accuracy in the A/B; or cached_tokens % too low to matter across beats.",
+      "attack": "Propose a cheaper or stronger baseline (e.g. full transcript replay, or a minimal hand-written 10-line cheat sheet) and a pre-registered scoring rule that cannot be gamed by prompt length."
+    },
+    {
+      "id": "C2",
+      "claim": "Per-mission pruning, sampling and folding of graph nodes preserves gate accuracy while reducing tokens and wall ms.",
+      "status": "OPEN",
+      "evidence": "None yet; pruner PGO not run. Hoist-rules first mine suggests some edges are stable.",
+      "falsifier": "Any ablation that loses a red-control or next-beat compatibility while saving < some threshold of tokens.",
+      "attack": "Define an ablation schedule and a Pareto rule; identify the node class most likely to be unsafe to omit."
+    },
+    {
+      "id": "C3",
+      "claim": "Stable sampled edges can be hoisted into deterministic Python; first mine found 38 HOIST rules including ct-01/02/03/07 and 9 scene_mark error-code gates.",
+      "status": "SYNTHETIC_ONLY",
+      "evidence": "38 HOIST / 7 KEEP_AS_CHECK / 6 DO_NOT_HOIST_YET; 34/34 template-fit calibration; live-local crosscheck reproduced PASS and REVERT; caveat n=12 synthetic edge evidence from a draft local corpus.",
+      "falsifier": "Re-mining on real SceneMark scenes yields materially lower hoist precision or hoisted gates disagree with model/D1 verdicts.",
+      "attack": "Name the confound most likely inflating 34/34 (template fit, shared authoring); propose a held-out hoist test."
+    },
+    {
+      "id": "C4",
+      "claim": "A fork spiral is cheaper than doing the same thinking inline because a fork costs roughly one warm-cache turn and the main session keeps only pointer + sha.",
+      "status": "UNMEASURED",
+      "evidence": "Operational practice across many forks; no controlled token/context accounting.",
+      "falsifier": "Measured total tokens or wall time for N forks exceeds N inline turns, or main-context savings vanish once staging/verification is counted.",
+      "attack": "Propose the cheapest fair experiment (same task inline vs fork) and what metric should decide it."
+    },
+    {
+      "id": "C5",
+      "claim": "The scene_runtime scaffold (5 layers, unified CLI, CI) slots into github.com/lineape/scene-runtime-v0 as a PR with modest rework.",
+      "status": "OPEN",
+      "evidence": "Scaffold v2 sealed (86 files, 33 self-test rows failed=0, 33 unittests OK); repo is private, main; conventions: regenerate FROZEN-MANIFEST.sha256 + boundary tests; no read-only mirror received yet.",
+      "falsifier": "Upstream CI or layout review rejects the package shape, or boundary tests require a full rewrite of the scene/engine layers.",
+      "attack": "Predict the biggest incompatibility with the real repo layout and CI; propose a slimmer PR-1 slice."
+    },
+    {
+      "id": "C6",
+      "claim": "The four-session deputy team (Warden single-writer + read-only comms/verifier/tick) improves throughput and safety, scoring 1.0 on the deputy-relationship PGO in iteration 3.",
+      "status": "PROJECTED",
+      "evidence": "iter1 dontAsk REVERT 0.1366 (6/7 sends held, 3 prompt blocks, 1 single-writer violation); iter2 bypass+deny+path-feed ITERATE 0.9187; iter3 PROMOTE 1.0 marked measured:false.",
+      "falsifier": "Next measured cycle scores below promote threshold, or the Warden becomes a bottleneck/incident source.",
+      "attack": "What should the next measured cycle include so the score cannot be self-graded? Propose an adversarial metric."
+    },
+    {
+      "id": "C7",
+      "claim": "Folded graph projections make a useful, provenance-tracked wiki that keeps itself current as the graph is PGO-pruned.",
+      "status": "OPEN",
+      "evidence": "Design only; existing wiki pages were hand-written from receipts.",
+      "falsifier": "Folded pages omit safety gates, drift from receipts, or readers cannot tell which claims are measured vs projected.",
+      "attack": "Propose a folding rule that preserves gates and measured-vs-open status, and a review check."
+    },
+    {
+      "id": "C8",
+      "claim": "Seal-contract v2 makes independent verification cheap: one manifest schema, in-pack strict DOT-05 scan, self-test transcript, receipt, no post-seal files.",
+      "status": "MEASURED_PARTIAL",
+      "evidence": "Verifier caught 2 FAIL and pyc/unmanifested issues before v2; verifier still cannot recompute bytes or re-run self-tests read-only; Warden runs recompute.",
+      "falsifier": "Verifier findings keep depending on manual inspection, or v2 packs themselves fail verify after staging.",
+      "attack": "Find a remaining hole in the v2 verify contract (e.g. self-test transcript trust, generated-file semantics, binary scan exclusion)."
+    },
+    {
+      "id": "C9",
+      "claim": "Prose dials in a scene graph measurably change model behavior enough to PGO (v1.1 score 100 vs v2 score 85 on one render).",
+      "status": "ANECDOTAL",
+      "evidence": "One model, few renders, non-deterministic risk notes at temperature 0.",
+      "falsifier": "Repeated renders show variance dominates the dial effect.",
+      "attack": "Design the minimum replicates and a noise control to separate dial effect from sampling noise."
+    }
+  ]
+}
