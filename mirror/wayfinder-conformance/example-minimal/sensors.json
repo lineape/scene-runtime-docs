@@ -1,0 +1,14 @@
+{
+ "schema": "wayfinder-template-sensors/1",
+ "note": "Each sensor is one cheap fingerprint. Placeholders like <work-root> are replaced by the instance; no absolute host path belongs in a template.",
+ "sensors": [
+  {"name": "state_cursor", "target": "<work-root>/context/t19-state.json", "method": "stat_sha", "ttl_sec": 5},
+  {"name": "bus_inbox_tail", "target": "<work-root>/context/local-bus/inbox.jsonl", "method": "read_tail", "ttl_sec": 5},
+  {"name": "blocker_board", "target": "<work-root>/provider-work/t1c-forks/BLOCKER-BOARD.json", "method": "stat_sha", "ttl_sec": 15},
+  {"name": "stage_inbox", "target": "<context-root>/stage-inbox", "method": "dir_listing", "ttl_sec": 10},
+  {"name": "vibe_packs", "target": "<work-root>/provider-work/vibe-builds-20261221", "method": "dir_listing", "ttl_sec": 30},
+  {"name": "ledger_tail", "target": "<work-root>/ledger.jsonl", "method": "read_tail", "ttl_sec": 30},
+  {"name": "d1_loopback", "target": "127.0.0.1:8088", "method": "probe_tcp", "ttl_sec": 60},
+  {"name": "daemon_pids", "target": "pids.txt", "method": "pid_alive", "ttl_sec": 60}
+ ]
+}

@@ -1,0 +1,166 @@
+{
+  "$id": "https://mirror.example.invalid/schemas/social-checkin-1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One agent's opt-in social-circle check-in row; metadata only (counts/bytes/state).",
+  "not": {
+    "anyOf": [
+      {
+        "required": [
+          "body"
+        ]
+      },
+      {
+        "required": [
+          "message"
+        ]
+      },
+      {
+        "required": [
+          "text"
+        ]
+      },
+      {
+        "required": [
+          "raw"
+        ]
+      },
+      {
+        "required": [
+          "prompt"
+        ]
+      },
+      {
+        "required": [
+          "transcript"
+        ]
+      }
+    ]
+  },
+  "properties": {
+    "as_of_utc": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{3}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "type": "string"
+    },
+    "bus_id": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "canonical_pack": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "canonical_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "outcomes": {
+      "additionalProperties": false,
+      "properties": {
+        "closed": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "duplicate_claims": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "open_asks": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stale_asks": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "peers": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "bus_id": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "bytes": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "channel": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "kind": {
+            "maxLength": 32,
+            "type": "string"
+          }
+        },
+        "required": [
+          "bus_id"
+        ],
+        "type": "object"
+      },
+      "maxItems": 64,
+      "type": "array"
+    },
+    "resources": {
+      "additionalProperties": false,
+      "properties": {
+        "lanes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "queue": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "spend_cap_usd": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "state": {
+          "enum": [
+            "ok",
+            "busy",
+            "idle",
+            "blocked",
+            "stale",
+            "absent",
+            "withdrawn"
+          ]
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "type": "object"
+    },
+    "schema": {
+      "const": "social-checkin/1"
+    }
+  },
+  "required": [
+    "canonical_pack",
+    "canonical_sha256",
+    "schema",
+    "bus_id",
+    "as_of_utc",
+    "peers",
+    "resources",
+    "outcomes"
+  ],
+  "title": "social-checkin/1 row (opt-in social-circle registry)",
+  "type": "object",
+  "x-canonical-pack": "t1c-bus-social-registry-spec-v1",
+  "x-canonical-sha256": "0923b60b7e6b27e78a30b92de3bb181fd40a313ad5f56d04b9f992dd7a319cb6"
+}

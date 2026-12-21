@@ -1,0 +1,157 @@
+{
+  "$id": "https://mirror.example.invalid/schemas/social-edge-row-1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Metadata-only edge row; body-bearing keys are denied. canonical_pack/sha256 pin the canonical template.",
+  "not": {
+    "anyOf": [
+      {
+        "required": [
+          "body"
+        ]
+      },
+      {
+        "required": [
+          "message"
+        ]
+      },
+      {
+        "required": [
+          "text"
+        ]
+      },
+      {
+        "required": [
+          "content"
+        ]
+      },
+      {
+        "required": [
+          "raw"
+        ]
+      },
+      {
+        "required": [
+          "prompt"
+        ]
+      },
+      {
+        "required": [
+          "transcript"
+        ]
+      }
+    ]
+  },
+  "properties": {
+    "bytes": {
+      "description": "serialized envelope size in bytes",
+      "minimum": 0,
+      "type": "number"
+    },
+    "canonical_pack": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "canonical_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "closed": {
+      "type": "boolean"
+    },
+    "expected_route": {
+      "type": "boolean"
+    },
+    "from": {
+      "description": "sender agent name",
+      "minLength": 1,
+      "type": "string"
+    },
+    "hard_gate_miss": {
+      "description": "hard gate misses",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "idle": {
+      "type": "boolean"
+    },
+    "kind": {
+      "enum": [
+        "request",
+        "result",
+        "draft",
+        "status",
+        "verdict",
+        "gather",
+        "ping",
+        "escalate",
+        "other"
+      ]
+    },
+    "latency_sec": {
+      "minimum": 0,
+      "type": "number"
+    },
+    "outcome": {
+      "description": "id linking rows that belong to one unit of work",
+      "type": "string"
+    },
+    "pointer_only": {
+      "type": "boolean"
+    },
+    "schema": {
+      "const": "social-edge-row/1"
+    },
+    "stale": {
+      "type": "boolean"
+    },
+    "to": {
+      "description": "recipient agent name or group",
+      "minLength": 1,
+      "type": "string"
+    },
+    "true_gate": {
+      "description": "for kind=escalate: whether escalation was a real gate",
+      "type": "boolean"
+    },
+    "ts": {
+      "description": "ISO-8601 UTC timestamp",
+      "minLength": 1,
+      "type": "string"
+    },
+    "turns": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "value": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "violation": {
+      "description": "single-writer or protocol violations",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "window": {
+      "enum": [
+        "baseline",
+        "treatment"
+      ]
+    }
+  },
+  "required": [
+    "canonical_pack",
+    "canonical_sha256",
+    "ts",
+    "from",
+    "to",
+    "kind",
+    "bytes"
+  ],
+  "title": "social-edge-row/1 (metadata-only coordination edge row)",
+  "type": "object",
+  "x-canonical-pack": "t1c-social-pgo-template-v1",
+  "x-canonical-sha256": "social-edge-row/1"
+}

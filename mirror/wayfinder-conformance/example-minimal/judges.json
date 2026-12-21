@@ -1,0 +1,12 @@
+{
+ "schema": "wayfinder-template-judges/1",
+ "note": "Lane ladder L0 pure in-memory deterministic, L1 cached/IO deterministic, L2 local model, L3 paid/remote tiny judge, L4 human. Key material is referenced by env var name or 0600 file path only; never inline.",
+ "lanes": {
+  "L0": {"kind": "deterministic_in_memory", "examples": ["schema_precheck", "triage_decide", "state_fingerprint", "prefix_sha"], "cost_per_question_usd": 0.0},
+  "L1": {"kind": "deterministic_io_cached", "examples": ["stat_sha", "sums_verify", "dir_fingerprint", "ledger_tail"], "cost_per_question_usd": 0.0},
+  "L2": {"kind": "local_system_one_or_model", "endpoint_family": "loopback", "endpoint": "127.0.0.1:8088", "questions_per_request": 1, "cost_per_question_usd": 0.0},
+  "L3": {"kind": "hosted_tiny_judge_or_remote", "endpoint_family": "https", "key_env_name": "T1C_JUDGE_KEY", "cost_per_question_usd": 0.00001, "cap_per_run_usd": 0.01},
+  "L4": {"kind": "human_or_operator_gate", "cost_per_question_usd": 0.0}
+ },
+ "escalation": {"unknown_band": [0.3, 0.7], "hard_families_deterministic_first": ["homonym_rename", "duplicate_id"], "anchors_required": true}
+}

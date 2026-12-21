@@ -1,12 +1,12 @@
 # scene-runtime-docs — Downstairs R&D public-safe mirror (staging repo)
 
 Status: published — v4 refresh live at commit `0dd83570daea7642f096b61e5381423d4d45a727` on the public repository
-`github.com/lineape/scene-runtime-docs` (branch `main`). This checkout adds a v5 refresh (commit-ready,
-not yet pushed): Hourly Wayfinder Protocol v2, time ladder, micro-frame, measured time-PGO and
-local-lane iterations, router cache tracking, social beats, PGO cheat card, dogfood plan, and the
-sanitized Cult-of-Eli counts/hashes digest.
+`github.com/lineape/scene-runtime-docs` (branch `main`). This checkout carries v5 (staged `d9abee09`) and
+adds a v6 refresh (commit-ready, not yet pushed): commit-pinned entrypoints, per-subsystem one-page cheat
+cards, minimal JSON schemas with canonical headers, a milestone digest rollup, and adopter packages for
+social-PGO, the wayfinder conformance kit, and the Agent-Bus relay queue.
 
-Built: 2026-12-21 (UTC) | Cost: $0.00 | Source: `t1c-public-mirror-bundle-v5` refresh of the v4 mirror
+Built: 2026-12-21 (UTC) | Cost: $0.00 | Source: `t1c-public-mirror-bundle-v6` refresh of the v5 mirror
 
 This repository is the commit-ready staging copy of the Downstairs R&D public-safe documentation
 mirror. It is plain Markdown, JSON, and one stdlib Python verifier, designed to be read over
@@ -34,7 +34,10 @@ workspace, private repositories, or the Agent Bus).
   - `mirror/router-cache/` + `mirror/social-beats/` — router cache-telemetry reader and social/duty-health beats.
   - `mirror/dogfood-wide-net-plan/` — staged rollout rings plan.
   - `mirror/cult-of-eli/DIGEST.md` + `DIGEST.json` — sanitized counts/hashes-only Cult-of-Eli digest.
-  - `mirror/digests/INDEX.md` — Bus digest index.
+  - `mirror/digests/INDEX.md` — Bus digest index; `mirror/digests/MILESTONE-ROLLUP.md` — v4->v6 milestones.
+  - `mirror/ENTRYPOINTS.md` — commit-pinned reading map; `mirror/cheat-cards/` — one-page subsystem cards.
+  - `mirror/schemas/` — minimal JSON Schemas with canonical_pack + canonical_sha256 headers.
+  - `mirror/social-pgo/`, `mirror/wayfinder-conformance/`, `mirror/bus-relay/` — adopter packages (template, conformance kit, sanitized relay queue).
   - `mirror/tools/verify_bundle.py` — read-only verifier (self-test and bundle check).
 - `PUSH-AND-RAW-URL-CHECKLIST.md` — one-command push procedure and post-publish raw URL checklist.
 - `SHA256SUMS` — repository-wide hash manifest (all files except this file itself).

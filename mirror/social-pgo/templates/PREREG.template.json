@@ -1,0 +1,45 @@
+{
+  "schema": "social-pgo-prereg/1",
+  "group": "<GROUP_NAME>",
+  "owner": "<OWNER_AGENT>",
+  "created_utc": "<YYYY-MM-DDTHH:MM:SSZ>",
+  "frozen": true,
+  "nodes": ["<lead>", "<executor>", "<verifier>", "<comms>", "<judge-optional>"],
+  "edges": [
+    {"id": "<lead>-<executor>", "from": "<lead>", "to": "<executor>", "purpose": "<what flows>", "kinds": ["request", "result"], "cap_bytes": 1200, "frequency": "<per outcome>", "value_measured": "<outcome metric>"}
+  ],
+  "dials": {
+    "hard_must_equal_zero": ["single_writer_violations", "hard_gate_misses"],
+    "soft": ["envelope_discipline", "idle_discipline", "draft_ownership", "pointer_hygiene", "route_fidelity"]
+  },
+  "metrics": {
+    "work_index": {"formula": "0.30*msgs_per_outcome/4 + 0.20*kbytes_per_outcome/8 + 0.15*2*idle_share + 0.20*turns_per_outcome/8 + 0.15*origin_share", "direction": "lower_is_better", "caps": "each term clipped at 2.0"},
+    "value_index": {"formula": "0.35*close_rate + 0.25*value_per_outcome + 0.20*stale_free + 0.20*escalation_precision", "direction": "higher_is_better"}
+  },
+  "verdict_rule": {
+    "PROMOTE": "W_treat <= work_factor * W_base AND V_treat >= V_base - value_slack AND n_outcomes >= min_outcomes in both windows AND hard dials == 0",
+    "ITERATE": "windows valid but thresholds not met",
+    "INSUFFICIENT": "either window has fewer than min_outcomes outcomes",
+    "REVERT_BLOCK": "any single_writer_violations or hard_gate_misses > 0"
+  },
+  "thresholds": {"work_factor": 0.80, "value_slack": 0.02, "min_outcomes": 5},
+  "week": {
+    "baseline_window": "<start>..<end>",
+    "treatment_window": "<start>..<end>",
+    "primary_experiment": "<E1|E2|E3|E4|E5|E6|E7|E8>",
+    "one_primary_per_week": true
+  },
+  "experiments": [
+    {"id": "E1", "name": "draft-ownership", "edge": "<comms<->lead>", "change": "comms drafts all Bus replies; lead only posts", "metric": "draft_ownership up, msgs_per_outcome down", "n": ">=5 outcomes", "cost_usd": 0},
+    {"id": "E2", "name": "digest-cap", "edge": "<deputy->lead>", "change": "pointer-only digest <=1200 B, one per change, silence by default", "metric": "kbytes_per_outcome down >=20%", "n": ">=5 outcomes", "cost_usd": 0},
+    {"id": "E3", "name": "batch-verify", "edge": "<lead->verifier>", "change": "one batched verify request per pack group", "metric": "turns_per_outcome down, defect catch rate unchanged", "n": ">=5 outcomes", "cost_usd": 0},
+    {"id": "E4", "name": "delta-gather", "edge": "<tick->lead>", "change": "gather only on cursor/env delta; skip silent ticks", "metric": "idle_share down, stale_head incidents 0", "n": ">=5 outcomes", "cost_usd": 0},
+    {"id": "E5", "name": "direct-evidence-hops", "edge": "<verifier<->executor>", "change": "direct evidence request/result bypassing lead", "metric": "origin_share down, lost evidence 0", "n": ">=5 outcomes", "cost_usd": 0},
+    {"id": "E6", "name": "digest-handoff", "edge": "<gatherer<->comms>", "change": "structured digest handoff for reply drafting", "metric": "stale asks down, duplicate replies 0", "n": ">=5 outcomes", "cost_usd": 0},
+    {"id": "E7", "name": "judge-advisory", "edge": "<judge->lead>", "change": "shadow typed-judge advisory on inbox actionability / clarity / grounding", "metric": "advisory precision>=0.75, zero decision changes", "n": ">=20 questions", "cost_usd": 0.05},
+    {"id": "E8", "name": "hoist-deterministic", "edge": "<any repeated decision>", "change": "replace repeated model/agent decision with deterministic code", "metric": "turns_per_outcome down, accuracy unchanged", "n": ">=5 outcomes", "cost_usd": 0}
+  ],
+  "budget": {"instrumentation_usd": 0, "judge_weekly_ceiling_usd": 0.05, "shared_cap_usd": 15.0, "stop_on_cap": true},
+  "rollback": "Restore previous role cards and routing defaults; keep the edge log; mark losing arm retired; never edit frozen thresholds post-hoc.",
+  "guardrails": ["metadata-only rows (no bodies/prompts/transcripts)", "single writer per shared file", "hard dials must stay 0", "judge advisory only, deterministic fields authoritative", "anchors plus reverse-polarity twins plus order swap before any live judge lane", "no external sends during a PGO window unless separately authorized"]
+}

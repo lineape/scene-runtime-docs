@@ -1,0 +1,4 @@
+{
+ "example_same_set_deduped": true,
+ "note": "anomaly_set_hash is order independent; identical sets dedupe, changed sets post; no_dedupe override posts."
+}

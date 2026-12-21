@@ -1,0 +1,30 @@
+{
+ "schema": "wayfinder-template-config/1",
+ "name": "example-minimal",
+ "description": "Minimal Wayfinder template instance: sensors + deterministic rules + judge lanes + dry-run actions; swap adapters for your fleet.",
+ "channel": "one-way broadcast + direct ACK to originator",
+ "cadence": {
+  "tiers": ["micro_5s", "fast_10s", "std_20s", "fast_15m", "deep_hourly"],
+  "cron": {"fast_15m": "7,22,37,52 * * * *", "deep_hourly": "7 * * * *"},
+  "render_policy": "auto",
+  "fast_frame_interval_sec": 5
+ },
+ "budget": {
+  "hourly_cap_usd": 0.05,
+  "shared_cap_usd": 15.0,
+  "max_f5_per_hour": 12,
+  "renders_per_hour": 1,
+  "paid_fallback": false,
+  "ledger": "<work-root>/ledger.jsonl"
+ },
+ "gates": ["dot05_zero", "stop_flag_respected", "no_external_push", "single_writer", "seal_contract_v4"],
+ "tiers": {
+  "micro_5s": {"max_wall_sec": 5, "render": false},
+  "fast_10s": {"max_wall_sec": 10, "render": false},
+  "std_20s": {"max_wall_sec": 20, "render": "slotfill_128"},
+  "fast_15m": {"max_wall_sec": 900, "render": "auto_delta"},
+  "deep_hourly": {"max_wall_sec": 3600, "render": "one_full"}
+ },
+ "dedupe": {"anomaly_set_hash": true, "no_dedupe_override": true},
+ "time_pgo": {"objective": "wall_sec", "min_n": 5, "promote_median_saving_pct": 20.0, "alpha": 0.10}
+}

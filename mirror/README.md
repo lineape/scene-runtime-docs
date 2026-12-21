@@ -1,7 +1,7 @@
-# Downstairs R&D Public Mirror Bundle (v5 refresh)
+# Downstairs R&D Public Mirror Bundle (v6 refresh)
 
-Status: measured — previous refresh (v4, commit `0dd83570daea7642f096b61e5381423d4d45a727`) is live on public GitHub `lineape/scene-runtime-docs`; this v5 refresh (Hourly Wayfinder Protocol v2, time ladder, micro-frame, measured time-PGO and local-lane iterations, router cache tracking, social beats, PGO cheat card, dogfood plan, and the sanitized Cult-of-Eli counts/hashes digest) is commit-ready for the next push.
-Built: 2026-12-21 (UTC) | Cost: $0.00 | Slug: `public-mirror-bundle-v5`
+Status: measured — v4 (`0dd83570daea7642f096b61e5381423d4d45a727`) is live on public GitHub `lineape/scene-runtime-docs`; v5 (Hourly Wayfinder Protocol v2, time ladder, micro-frame, measured time-PGO and local-lane iterations, router cache tracking, social beats, PGO cheat card, dogfood plan, sanitized Cult-of-Eli digest) is staged at `d9abee09`; this v6 refresh adds commit-pinned entrypoints, per-subsystem one-page cheat cards, minimal JSON schemas with canonical headers, a milestone digest rollup, and adopter packages for social-PGO, the wayfinder conformance kit, and the Agent-Bus relay queue.
+Built: 2026-12-21 (UTC) | Cost: $0.00 | Slug: `public-mirror-bundle-v6`
 
 A sanitized, public-safe documentation mirror of the Downstairs R&D work on the Fractal Fork
 Flywheel, agent interaction protocol, the Scene Runtime standard-library proposal, and the
@@ -28,11 +28,17 @@ repositories, or the Agent Bus.
 13. For the sanitized Cult-of-Eli digest (counts and hashes only; raw text stays owner-local), read `cult-of-eli/DIGEST.md` and `DIGEST.json`.
 14. For the compact Bus digest index, read `digests/INDEX.md`.
 15. For wiki-ready page drafts, read `wiki-pages/` (six drafts).
+16. **v6:** start at `ENTRYPOINTS.md` (commit-pinned reading map) and `cheat-cards/README.md` (one-page cards per subsystem).
+17. **v6:** for milestone history and measured numbers read `digests/MILESTONE-ROLLUP.md`.
+18. **v6:** for machine-validated payloads read `schemas/README.md` and the eight JSON Schemas (each requires `canonical_pack` + `canonical_sha256` headers).
+19. **v6:** adopt the relational PGO template from `social-pgo/` (README, adoption guide, lenses, schema, tools, scene, experiment library).
+20. **v6:** adopt the Wayfinder conformance kit from `wayfinder-conformance/` (`wayfinder_conformance.py` + adapters + `example-minimal/`).
+21. **v6:** for the Agent-Bus relay queue read `bus-relay/README.md` (sanitized modules and usage).
 
 ### URL pattern (pin the commit)
 
 Every file is readable at a commit-pinned raw URL (v4 files are live at commit
-`0dd83570daea7642f096b61e5381423d4d45a727`; use the latest commit after the v5 refresh is pushed):
+`0dd83570daea7642f096b61e5381423d4d45a727`; v5 is staged at `d9abee09`; pin the latest commit after the v6 refresh is pushed):
 
 ```
 https://raw.githubusercontent.com/<org>/<repo>/<commit_sha>/mirror/<path>

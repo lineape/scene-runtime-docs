@@ -1,7 +1,7 @@
-# Status, Provenance, and Caveats — Public Mirror Bundle (v5 refresh)
+# Status, Provenance, and Caveats — Public Mirror Bundle (v6 refresh)
 
 Status of this file: measured (build-time inventory generated from disk hashes)
-Built: 2026-12-21T08:08:45Z | Slug: `public-mirror-bundle-v5` | Cost: $0.00
+Built: 2026-12-21T08:08:45Z (v5) | v6 refresh built: 2026-12-21T08:49:44Z | Slug: `public-mirror-bundle-v6` | Cost: $0.00
 
 This file records, for every document in the mirror, its status tag, the sha256 of the origin
 file it was taken from, the sha256 of the bundled copy, its size, and its caveats. Origin shas
@@ -104,3 +104,19 @@ and the change is stated.
 - Wiki drafts: 6; all <= 170 lines, <= 6 ratified tags, zero bare wikilinks.
 - `tools/verify_bundle.py --self-test`: 13 passed, 0 failed (exit 0).
 - Policy scan: 0 hits. No paid calls, no Agent Bus posts, no network calls during curation.
+
+
+## v6 refresh changes (Gemini externalisation priorities, Bus 3144)
+
+1. Added `ENTRYPOINTS.md` — commit-pinned reading map (start-here + per-subsystem paths + publication rules).
+2. Added `cheat-cards/` — one-page cards: hourly-wayfinder, wayfinder-conformance, social-pgo, bus-relay, pgo-playbook, time-ladder, oracle-and-blockers, router-cache-and-social-beats (+ README index).
+3. Added `schemas/` — eight minimal JSON Schemas (draft 2020-12) with required `canonical_pack` + `canonical_sha256` headers: bus-envelope-1, social-edge-row-1, social-checkin-1, social-pgo-config, wayfinder-config, receipt-17, manifest-header, social-circle-registry (+ README).
+4. Added adopter packages: `social-pgo/` (template docs, config, schema, prereg templates, experiments library, scene, tools from `t1c-social-pgo-template-v1`, manifest 498e5377), `wayfinder-conformance/` (README, ADAPTER-INTERFACE, RATIFIED-TAGS, `wayfinder_conformance.py`, `example-minimal/`, wiki page from `t1c-wayfinder-template-v2-v2`, manifest 02436cee), `bus-relay/` (sanitized `bus_relay.py`, `relay_queue.py`, `relay_worker.py`, `router_probe.py` + README from `t1c-sandbox-router-relay-bus-v2`, manifest 7fc3cc78; example router host and LAN address replaced by placeholders `router.example.invalid` / `192.0.2.10`).
+5. Added `digests/MILESTONE-ROLLUP.md` + `.json` — v4 -> v5 -> v6 milestones, measured numbers, verdicts, caveats.
+6. Extended `digests/INDEX.md` and `README.md` to point at the v6 entrypoints.
+
+## v6 snapshot facts
+- Octane one-node smoke (direct engine, 22/22 HTTP 200, $0): exact-prompt warm 99.1/99.5/99.7% cached at 2/4/8 KB; varying suffix first call 0 cached; TTL 4 KB warm at +0/+10/+70 s; shared-prefix KV reuse REVERT/NULL (one node/model).
+- Relational PGO dogfood (metadata only): E1 -21.2% PROMOTE (directional), E3 -52.6% PROMOTE (n=19), E2 -1.6% ITERATE, E4-E6 INSUFFICIENT, E7 agreement/order 1.0 (n=8 shadow); social health 0.983 OK.
+- Paid red-team spend $0.0500 of a $0.20 cap (findings are hypotheses on condensed excerpts, n=1 per target).
+- v5 remains staged at commit `d9abee09`; v6 is commit-ready staging and not yet pushed. Operator push + raw-URL verification remain the next gate.

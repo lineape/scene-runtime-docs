@@ -1,0 +1,193 @@
+{
+  "$id": "https://mirror.example.invalid/schemas/social-circle-registry.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Derived social-circle registry from opt-in check-in rows; the digest variant is aggregate-only (no agent names).",
+  "not": {
+    "anyOf": [
+      {
+        "required": [
+          "body"
+        ]
+      },
+      {
+        "required": [
+          "message"
+        ]
+      },
+      {
+        "required": [
+          "text"
+        ]
+      },
+      {
+        "required": [
+          "raw"
+        ]
+      },
+      {
+        "required": [
+          "prompt"
+        ]
+      },
+      {
+        "required": [
+          "transcript"
+        ]
+      }
+    ]
+  },
+  "properties": {
+    "agents": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "bus_id": {
+            "type": "string"
+          },
+          "circles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bus_id"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "canonical_pack": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "canonical_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "circles": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "bridges": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "density": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "hub": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "pattern": "^c-[0-9a-f]{8}$",
+            "type": "string"
+          },
+          "members": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "members"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "edges": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "flags": {
+      "items": {
+        "enum": [
+          "STALE",
+          "ABSENT",
+          "WITHDRAWN",
+          "UNCONNECTED",
+          "BLOCKED",
+          "OVERLOADED",
+          "UNDERUSED",
+          "OPEN_ASKS",
+          "STALE_ASKS",
+          "DUPLICATE_CLAIMS",
+          "OVER_CAP",
+          "STALE_MEMBER",
+          "BLOCKED_MEMBER",
+          "IDLE_CAPACITY",
+          "HAS_OPEN_ASKS",
+          "HAS_BRIDGE"
+        ]
+      },
+      "type": "array"
+    },
+    "generated_utc": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{3}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "type": "string"
+    },
+    "schema": {
+      "enum": [
+        "social-circle-registry/1",
+        "social-circle-digest/1"
+      ]
+    },
+    "unregistered_participants": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "canonical_pack",
+    "canonical_sha256",
+    "schema",
+    "generated_utc"
+  ],
+  "title": "social-circle-registry/1 (derived) and aggregate digest",
+  "type": "object",
+  "x-canonical-pack": "t1c-bus-social-registry-spec-v1",
+  "x-canonical-sha256": "0923b60b7e6b27e78a30b92de3bb181fd40a313ad5f56d04b9f992dd7a319cb6"
+}

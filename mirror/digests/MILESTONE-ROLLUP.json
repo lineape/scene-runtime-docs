@@ -1,0 +1,64 @@
+{
+  "canonical_pack": "t1c-public-mirror-bundle-v6",
+  "canonical_sha256": "a5e8a55e6c6f6af47e79fa3b40aa629c16ebbfed5ef3688fed37d57ab63526dc",
+  "caveat": "Single-host local measurements; n=1 or one session unless stated; see STATUS.md status tags.",
+  "generated_utc": "2026-12-21T08:49:44Z",
+  "guardrails": [
+    "DOT-05=0",
+    "ggml RPC disabled/localhost-only (PR #35110 unmerged)",
+    "Rung 3 paid frozen",
+    "shared paid ceiling $15"
+  ],
+  "milestones": [
+    {
+      "commit": "0dd83570daea7642f096b61e5381423d4d45a727",
+      "id": "v4",
+      "items": [
+        "flywheel+C1-C9",
+        "interaction protocol",
+        "stdlib architecture",
+        "paid panel",
+        "time-budgeted render",
+        "kv-bootloader REVERT/NULL n=3"
+      ],
+      "status": "measured"
+    },
+    {
+      "commit": "d9abee098960251c2153feb0c472c0d5fc9fa7dd",
+      "id": "v5",
+      "items": [
+        "hourly wayfinder v2",
+        "time ladder",
+        "micro-frame 18ms",
+        "time-PGO E6 PROMOTE 2.29s vs 5.72s p=.0625",
+        "router cache",
+        "social beats",
+        "dogfood plan",
+        "cult digest"
+      ],
+      "status": "measured"
+    },
+    {
+      "commit": "pending-push",
+      "id": "v6",
+      "items": [
+        "pinned entrypoints",
+        "8 cheat cards",
+        "8 JSON schemas with canonical headers",
+        "social-pgo template",
+        "wayfinder-conformance kit",
+        "bus-relay sanitized",
+        "milestone rollup",
+        "octane one-node smoke REVERT/NULL shared-prefix",
+        "60s TTL 99.5%",
+        "hoist precision 1.0",
+        "social-PGO dogfood E1/E3 PROMOTE",
+        "paid red-team P1 findings",
+        "jev watchdog HOLD/jev_hourly ITERATE"
+      ],
+      "status": "measured"
+    }
+  ],
+  "schema": "t1c-milestone-rollup/1",
+  "x-canonical-document": "digests/MILESTONE-ROLLUP.md"
+}

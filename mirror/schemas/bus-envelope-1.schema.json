@@ -1,0 +1,130 @@
+{
+  "$id": "https://mirror.example.invalid/schemas/bus-envelope-1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Minimal envelope header for a single Agent-Bus message; <= 1900 bytes, DOT-05 clean.",
+  "not": {
+    "anyOf": [
+      {
+        "required": [
+          "body"
+        ]
+      },
+      {
+        "required": [
+          "message"
+        ]
+      },
+      {
+        "required": [
+          "text"
+        ]
+      },
+      {
+        "required": [
+          "raw"
+        ]
+      },
+      {
+        "required": [
+          "prompt"
+        ]
+      },
+      {
+        "required": [
+          "transcript"
+        ]
+      }
+    ]
+  },
+  "properties": {
+    "body_bytes": {
+      "maximum": 1900,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "canonical_pack": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "canonical_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "channel": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "dot05_hits": {
+      "const": 0
+    },
+    "expects_reply": {
+      "type": "boolean"
+    },
+    "id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,64}$",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "message",
+        "fleet-ack",
+        "checkin",
+        "notice",
+        "receipt",
+        "status"
+      ]
+    },
+    "purpose": {
+      "enum": [
+        "ask",
+        "status",
+        "ack",
+        "handoff",
+        "review-request",
+        "decision",
+        "fyi"
+      ]
+    },
+    "recipient": {
+      "maxLength": 120,
+      "minLength": 1,
+      "type": "string"
+    },
+    "refs": {
+      "items": {
+        "maxLength": 120,
+        "type": "string"
+      },
+      "maxItems": 16,
+      "type": "array"
+    },
+    "schema": {
+      "const": "t1c-bus-envelope/1"
+    },
+    "sender": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "canonical_pack",
+    "canonical_sha256",
+    "schema",
+    "id",
+    "channel",
+    "sender",
+    "recipient",
+    "kind",
+    "purpose",
+    "expects_reply",
+    "body_bytes"
+  ],
+  "title": "Agent-Bus message envelope (minimal)",
+  "type": "object",
+  "x-canonical-pack": "t1c-hourly-wayfinder-protocol-v2",
+  "x-canonical-sha256": "ad689d1427420000000000000000000000000000000000000000000000000000"
+}

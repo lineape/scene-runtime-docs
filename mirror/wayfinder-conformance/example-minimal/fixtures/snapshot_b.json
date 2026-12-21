@@ -1,0 +1,17 @@
+{
+ "ts": "2026-12-21T07:00:05Z",
+ "state_cursor": 103,
+ "bus_head": 104,
+ "unstaged_packs": ["pack-b", "pack-c"],
+ "pycache_in_sealed": ["pack-x"],
+ "anomalies": ["PYCACHE_IN_SEALED_PACKS:n=1"],
+ "anomaly_set_hash": "",
+ "services_ok": {"d1": true, "local_bulk": true},
+ "pids": {"bus_watch": 111, "library_intake": 333},
+ "disk_free_gib": 5.2,
+ "cgroup_used_gib": 5.1,
+ "ledger_cumulative_usd": 0.001,
+ "nudger_verdict": "PGO_THE_PGO",
+ "science_item": "D13-drift",
+ "follower_reports_count": 100
+}

@@ -1,6 +1,6 @@
 # Push + raw URL checklist — scene-runtime-docs (lineape/scene-runtime-docs, main)
 
-Status: v4 published at `0dd83570daea7642f096b61e5381423d4d45a727`; v5 refresh commit staged for a follow-up push | DOT-05: clean, public-safe only
+Status: v4 published at `0dd83570daea7642f096b61e5381423d4d45a727`; v5 staged at `d9abee09`; v6 refresh commit staged for a follow-up push | DOT-05: clean, public-safe only
 
 ## Preconditions (operator)
 
@@ -130,3 +130,11 @@ DOT-05=0, public-safe only, no secrets. Rung 3 paid frozen.
 Also fold the four `mirror/wiki-pages/` drafts into `canonical/wiki` per
 `mirror/PUBLISH-RUNBOOK.md` section (b) (destination map, ratified tags <= 6, no bare wikilinks);
 that wiki push uses its own credentialed flow and PR.
+
+## v6 refresh additions (same push procedure)
+
+The v6 commit adds `mirror/ENTRYPOINTS.md`, `mirror/cheat-cards/` (8 cards + index), `mirror/schemas/` (8 JSON
+Schemas + README), `mirror/social-pgo/` (template), `mirror/wayfinder-conformance/` (conformance kit),
+`mirror/bus-relay/` (sanitized relay modules), and `mirror/digests/MILESTONE-ROLLUP.md/.json`.
+After pushing, pin the resulting commit SHA and verify raw URLs for the new paths; `mirror/ENTRYPOINTS.md`
+is the canonical list of commit-pinned entrypoints.

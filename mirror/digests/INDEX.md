@@ -27,3 +27,12 @@ Totals: 7 digests, 12441 bytes; max digest 1787 bytes (limit 1800; Bus single-te
 Run `python3 -O -W error verify_digests.py` and `python3 -O -W error verify_digests.py --self-test`; then `sha256sum -c SHA256SUMS` and `python3 -O -W error <seal-pack>/pack_seal_v2.py verify .`.
 
 Status of every digest: ready (source docs sealed; OPEN/PROJECTED items are marked inside the digest text).
+
+
+## v6 refresh — commit-pinned entrypoints, cheat cards, schemas, milestone rollup
+
+- **Pinned reading map:** `ENTRYPOINTS.md` (every subsystem entrypoint; pin the commit SHA).
+- **Milestone rollup:** `digests/MILESTONE-ROLLUP.md` + `MILESTONE-ROLLUP.json` (v4 -> v5 -> v6, measured numbers and verdicts).
+- **Per-subsystem cheat cards:** `cheat-cards/README.md` and eight one-page cards (hourly-wayfinder, wayfinder-conformance, social-pgo, bus-relay, pgo-playbook, time-ladder, oracle-and-blockers, router-cache-and-social-beats).
+- **JSON contracts:** `schemas/README.md` + eight minimal JSON Schemas, each requiring `canonical_pack` + `canonical_sha256` headers.
+- **Adopter packages:** `social-pgo/`, `wayfinder-conformance/`, `bus-relay/`.

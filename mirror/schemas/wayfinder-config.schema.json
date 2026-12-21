@@ -1,0 +1,199 @@
+{
+  "$id": "https://mirror.example.invalid/schemas/wayfinder-config.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Config dials for a Wayfinder instance (tiers, budget caps, hard gates).",
+  "not": {
+    "anyOf": [
+      {
+        "required": [
+          "body"
+        ]
+      },
+      {
+        "required": [
+          "message"
+        ]
+      },
+      {
+        "required": [
+          "text"
+        ]
+      },
+      {
+        "required": [
+          "raw"
+        ]
+      },
+      {
+        "required": [
+          "prompt"
+        ]
+      },
+      {
+        "required": [
+          "transcript"
+        ]
+      }
+    ]
+  },
+  "properties": {
+    "budget": {
+      "additionalProperties": false,
+      "properties": {
+        "hourly_cap_usd": {
+          "maximum": 0.05,
+          "minimum": 0,
+          "type": "number"
+        },
+        "ledger": {
+          "maxLength": 160,
+          "type": "string"
+        },
+        "max_f5_per_hour": {
+          "maximum": 60,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "paid_fallback": {
+          "type": "boolean"
+        },
+        "renders_per_hour": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "shared_cap_usd": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "hourly_cap_usd",
+        "renders_per_hour",
+        "paid_fallback"
+      ],
+      "type": "object"
+    },
+    "cadence": {
+      "additionalProperties": false,
+      "properties": {
+        "cron": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "fast_frame_interval_sec": {
+          "maximum": 60,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "render_policy": {
+          "enum": [
+            "auto",
+            "hourly",
+            "delta",
+            "always",
+            "never"
+          ]
+        },
+        "tiers": {
+          "items": {
+            "enum": [
+              "micro_5s",
+              "fast_10s",
+              "std_20s",
+              "fast_15m",
+              "deep_hourly"
+            ]
+          },
+          "maxItems": 5,
+          "minItems": 5,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "tiers",
+        "cron",
+        "render_policy"
+      ],
+      "type": "object"
+    },
+    "canonical_pack": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "canonical_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "channel": {
+      "maxLength": 160,
+      "type": "string"
+    },
+    "description": {
+      "maxLength": 400,
+      "type": "string"
+    },
+    "gates": {
+      "items": {
+        "enum": [
+          "dot05_zero",
+          "stop_flag_respected",
+          "no_external_push",
+          "single_writer",
+          "seal_contract_v4"
+        ]
+      },
+      "minItems": 5,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "name": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema": {
+      "const": "wayfinder-template-config/1"
+    },
+    "tiers": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "max_wall_sec": {
+            "maximum": 3600,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "render": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "max_wall_sec"
+        ],
+        "type": "object"
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "canonical_pack",
+    "canonical_sha256",
+    "schema",
+    "name",
+    "cadence",
+    "budget",
+    "gates",
+    "tiers"
+  ],
+  "title": "Wayfinder instance config dials",
+  "type": "object",
+  "x-canonical-pack": "t1c-wayfinder-template-v2-v2",
+  "x-canonical-sha256": "02436cee00000000000000000000000000000000000000000000000000000000"
+}

@@ -1,0 +1,132 @@
+{
+  "$id": "https://mirror.example.invalid/schemas/receipt-17.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The 17-field receipt emitted per bounded action; cached_tokens <= prompt_tokens and cost == 0 for cold state.",
+  "properties": {
+    "cached_tokens": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "canonical_pack": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "canonical_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "chunk_size": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "completion_tokens": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "cost_usd": {
+      "minimum": 0,
+      "type": "number"
+    },
+    "cumulative_usd": {
+      "minimum": 0,
+      "type": "number"
+    },
+    "decode_tok_s": {
+      "minimum": 0,
+      "type": "number"
+    },
+    "finish_reason": {
+      "enum": [
+        "stop",
+        "length",
+        "error",
+        "skipped",
+        "none"
+      ]
+    },
+    "gpu_node": {
+      "maxLength": 120,
+      "minLength": 1,
+      "type": "string"
+    },
+    "model": {
+      "maxLength": 120,
+      "minLength": 1,
+      "type": "string"
+    },
+    "prefill_tok_s": {
+      "minimum": 0,
+      "type": "number"
+    },
+    "prefix_sha": {
+      "maxLength": 128,
+      "minLength": 8,
+      "type": "string"
+    },
+    "promote_or_revert": {
+      "enum": [
+        "PROMOTE",
+        "REVERT",
+        "ITERATE",
+        "HOLD",
+        "NONE"
+      ]
+    },
+    "prompt_tokens": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "scene_sha": {
+      "maxLength": 128,
+      "minLength": 8,
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "cold",
+        "warm",
+        "hot",
+        "unknown"
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "SKIP",
+        "BLOCKED"
+      ]
+    },
+    "wall_ms": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "canonical_pack",
+    "canonical_sha256",
+    "scene_sha",
+    "prefix_sha",
+    "gpu_node",
+    "chunk_size",
+    "cached_tokens",
+    "decode_tok_s",
+    "prefill_tok_s",
+    "finish_reason",
+    "cost_usd",
+    "cumulative_usd",
+    "verdict",
+    "promote_or_revert",
+    "model",
+    "state",
+    "wall_ms",
+    "prompt_tokens",
+    "completion_tokens"
+  ],
+  "title": "17-field action receipt",
+  "type": "object",
+  "x-canonical-pack": "t1c-wayfinder-template-v2-v2",
+  "x-canonical-sha256": "02436cee00000000000000000000000000000000000000000000000000000000"
+}

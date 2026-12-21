@@ -1,0 +1,43 @@
+{
+  "schema": "social-pgo-config/1",
+  "group": "example-group",
+  "origin_agents": ["lead"],
+  "draft_owner_agents": ["comms", "scribe"],
+  "caps_by_kind": {
+    "draft": 1200,
+    "status": 1200,
+    "verdict": 1200,
+    "gather": 1200,
+    "request": 1200,
+    "result": 1200,
+    "ping": 1200
+  },
+  "default_cap_bytes": 1800,
+  "weights": {
+    "w": {
+      "msgs_per_outcome": 0.30,
+      "kbytes_per_outcome": 0.20,
+      "idle_share": 0.15,
+      "turns_per_outcome": 0.20,
+      "origin_share": 0.15
+    },
+    "v": {
+      "close_rate": 0.35,
+      "value_per_outcome": 0.25,
+      "stale_free": 0.20,
+      "escalation_precision": 0.20
+    }
+  },
+  "promote": {
+    "work_factor": 0.80,
+    "value_slack": 0.02,
+    "min_outcomes": 5
+  },
+  "_notes": {
+    "origin_agents": "agent-name prefixes treated as the hub/lead; origin_share = share of rows sent by them (lower is better: more peer-to-peer routing)",
+    "draft_owner_agents": "agent prefixes expected to author kind=draft rows; draft_ownership dial measures this share",
+    "caps_by_kind": "byte cap per kind; anything larger counts against envelope_discipline",
+    "weights": "w and v must each sum to 1.0 and keep the exact key names",
+    "promote": "PROMOTE iff W_treat <= work_factor * W_base and V_treat >= V_base - value_slack, both windows have >= min_outcomes, and hard dials equal 0"
+  }
+}

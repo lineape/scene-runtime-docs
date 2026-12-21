@@ -1,0 +1,96 @@
+{
+ "generated_by": "wayfinder_conformance.snapshot_delta",
+ "out": {
+  "first_run": false,
+  "changed": true,
+  "changed_fields": [
+   "anomalies",
+   "bus_head",
+   "cgroup_used_gib",
+   "ledger_cumulative_usd",
+   "pids",
+   "pycache_in_sealed",
+   "state_cursor",
+   "ts",
+   "unstaged_packs"
+  ],
+  "deltas": {
+   "anomalies": {
+    "before": [
+     "UNSTAGED_PACKS:n=2"
+    ],
+    "after": [
+     "PYCACHE_IN_SEALED_PACKS:n=1"
+    ],
+    "added": [
+     "PYCACHE_IN_SEALED_PACKS:n=1"
+    ],
+    "removed": [
+     "UNSTAGED_PACKS:n=2"
+    ]
+   },
+   "bus_head": {
+    "before": 101,
+    "after": 104
+   },
+   "cgroup_used_gib": {
+    "before": 5.0,
+    "after": 5.1
+   },
+   "ledger_cumulative_usd": {
+    "before": 0.0,
+    "after": 0.001
+   },
+   "pids": {
+    "before": {
+     "bus_watch": 111,
+     "library_intake": 222
+    },
+    "after": {
+     "bus_watch": 111,
+     "library_intake": 333
+    }
+   },
+   "pycache_in_sealed": {
+    "before": [],
+    "after": [
+     "pack-x"
+    ],
+    "added": [
+     "pack-x"
+    ],
+    "removed": []
+   },
+   "state_cursor": {
+    "before": 100,
+    "after": 103
+   },
+   "ts": {
+    "before": "2026-12-21T07:00:00Z",
+    "after": "2026-12-21T07:00:05Z"
+   },
+   "unstaged_packs": {
+    "before": [
+     "pack-a",
+     "pack-b"
+    ],
+    "after": [
+     "pack-b",
+     "pack-c"
+    ],
+    "added": [
+     "pack-c"
+    ],
+    "removed": [
+     "pack-a"
+    ]
+   }
+  }
+ },
+ "unstaged_added": [
+  "pack-c"
+ ],
+ "unstaged_removed": [
+  "pack-a"
+ ]
+}

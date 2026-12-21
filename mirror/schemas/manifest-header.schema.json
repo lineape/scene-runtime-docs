@@ -1,0 +1,82 @@
+{
+  "$id": "https://mirror.example.invalid/schemas/manifest-header.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Minimal header for a sealed pack MANIFEST.json (contract v4); SHA256SUMS lists MANIFEST.json too.",
+  "properties": {
+    "canonical_pack": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "canonical_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "dot05": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "files": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "bytes": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "path": {
+            "maxLength": 300,
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "generated_utc": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "type": "string"
+    },
+    "pack": {
+      "maxLength": 120,
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema": {
+      "enum": [
+        "t1c-pack-manifest/4"
+      ]
+    },
+    "selftest": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "version": {
+      "maxLength": 32,
+      "type": "string"
+    }
+  },
+  "required": [
+    "canonical_pack",
+    "canonical_sha256",
+    "schema",
+    "pack",
+    "generated_utc",
+    "files"
+  ],
+  "title": "Sealed-pack manifest header (contract v4)",
+  "type": "object",
+  "x-canonical-pack": "t1c-seal-contract-v4-v2",
+  "x-canonical-sha256": "b9fb9e0f00000000000000000000000000000000000000000000000000000000"
+}

@@ -1,0 +1,131 @@
+{
+  "$id": "https://mirror.example.invalid/schemas/social-pgo-config.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Config for the relational PGO scorer; weights sum to 1.0 within work and value blocks.",
+  "properties": {
+    "canonical_pack": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "canonical_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "caps_by_kind": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "object"
+    },
+    "default_cap_bytes": {
+      "maximum": 4096,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "draft_owner_agents": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "group": {
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "origin_agents": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "promote": {
+      "additionalProperties": true,
+      "properties": {
+        "min_outcomes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "value_slack": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "work_reduction": {
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "work_reduction",
+        "value_slack",
+        "min_outcomes"
+      ],
+      "type": "object"
+    },
+    "schema": {
+      "const": "t1c-social-pgo-config/1"
+    },
+    "weights": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "value_sum": {
+          "type": "number"
+        },
+        "work": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "work_sum": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "work",
+        "value"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "canonical_pack",
+    "canonical_sha256",
+    "schema",
+    "group",
+    "origin_agents",
+    "caps_by_kind",
+    "default_cap_bytes",
+    "weights",
+    "promote"
+  ],
+  "title": "Social-PGO group config",
+  "type": "object",
+  "x-canonical-pack": "t1c-social-pgo-template-v1",
+  "x-canonical-sha256": "498e53772bca52fa79b208a91d848551280c8d2465a287b51bbd75aaec1438f"
+}
